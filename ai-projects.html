@@ -39,7 +39,7 @@ footer { border-top:1px solid var(--line); padding-block:1.4rem; }
 </style>
 </head>
 <body>
-<header><nav class="wrap" aria-label="Project navigation"><a href="./">Technology profile</a><a href="#ml">Predictive ML</a><a href="#rag">Runbook RAG</a><a href="#ollama">Ollama benchmark</a><a href="#analytics">Settlement analytics</a></nav></header>
+<header><nav class="wrap" aria-label="Project navigation"><a href="./">Technology profile</a><a href="#ml">Predictive ML</a><a href="#rag">Runbook RAG</a><a href="#claim-verification">Claim verification</a><a href="#analytics">Settlement analytics</a></nav></header>
 <main class="wrap">
 <div class="hero"><h1>Fintech AI &amp; data lab</h1>
 <p>Charu Shukla Badeka · Three experiments in applying AI and analytical systems to payments operations. The code is AI-assisted, and the data and runbooks are fictional.</p>
@@ -56,9 +56,91 @@ footer { border-top:1px solid var(--line); padding-block:1.4rem; }
 <div class="links"><a href="https://github.com/charuBancapp/charubancapp.github.io/blob/main/fintech-ai-lab/settlement_ml.py">View model code</a><a href="https://github.com/charuBancapp/charubancapp.github.io/blob/main/fintech-ai-lab/model-results.json">View full results</a></div>
 </section>
 <section id="rag"><h2>Runbook assistant with RAG</h2>
-<p>Retrieval ranks fictional runbook passages and displays their source IDs. The examples below show retrieval without generation. <a href="#ollama">See how two real Ollama models answered from the retrieved evidence.</a></p>
+<p>Retrieval ranks fictional runbook passages and displays their source IDs. The examples below show retrieval without generation. <a href="#claim-verification">Compare the original and verified Ollama answers.</a></p>
 <details><summary>What should I do about a missing settlement file?</summary><p>[RB-01] For a missing settlement file, check the expected arrival window and the intake manifest. If it is missing after cutoff, open an incident and notify the source owner.</p></details><details><summary>How should I handle a duplicate batch?</summary><p>[RB-02] For a duplicate batch, compare source, business date and checksum. Quarantine the repeated copy and record its lineage before any rerun.</p></details><details><summary>Bank funding ties but ledger posting is missing. What should I check?</summary><p>[RB-04] If bank funding ties but the ledger posting is missing, check the journal reference and posting acknowledgement. Have an independent reviewer approve any corrective journal.</p></details><details><summary>How do I reset my password?</summary><p>Insufficient evidence in the fictional runbooks.</p></details>
 <div class="links"><a href="https://github.com/charuBancapp/charubancapp.github.io/blob/main/fintech-ai-lab/runbook_rag.py">View RAG code</a><a href="https://github.com/charuBancapp/charubancapp.github.io/blob/main/fintech-ai-lab/rag-results.json">View retrieval results</a></div>
+</section>
+<section id="claim-verification"><h2>Claim-level citation verification</h2>
+<p>The updated Ollama path selects sentence IDs from retrieved passages. The app validates each ID and prints the exact source sentence with its citation. When no passage is retrieved, or a question asks for an exact duration absent from the evidence, the app abstains before generation.</p>
+<div class="table-wrap" role="region" aria-label="Original to verified results" tabindex="0"><table><thead><tr><th scope="col">Model</th><th scope="col">Cited answers shown</th><th scope="col">Complete, supported and cited</th><th scope="col">Median request</th></tr></thead><tbody><tr><th scope="row">qwen2.5:0.5b</th><td>0/6 → 6/6</td><td>0/6 → 6/6</td><td>2.59 s → 1.86 s</td></tr><tr><th scope="row">qwen2.5:7b</th><td>6/6 → 6/6</td><td>5/6 → 6/6</td><td>23.86 s → 20.48 s</td></tr></tbody></table></div>
+<p>The paired run used both Qwen2.5 models on the same six answerable questions, with the same runbooks, settings and GitHub Actions CPU runner. The table reports original → verified results. The completeness score checks both required points, factual support and the expected citation.</p>
+<p>The original 7B answer for an ageing exception cited the right runbook but omitted reviewer assignment. The verified answer includes it. The original 0.5B draft invented a one-minute SLA during this rerun. Both verified paths abstained without invoking a model.</p>
+<p>All 8 of 8 regression fixtures passed. The original gate accepted invented or reversed wording when it carried a real citation. The verified path rejects such text and displays only approved source sentences. A model can still select an incomplete or irrelevant passage, so relevance and coverage are scored separately.</p>
+<h3>Read the original and verified answers</h3>
+<details><summary>The settlement file is missing after cutoff. What should operations do?</summary><ul><li><strong>RB-01</strong> For a missing settlement file, check the expected arrival window and the intake manifest. If it is missing after cutoff, open an incident and notify the source owner.</li></ul><p>Both updated outputs include incident creation and source-owner notification. The 7B model selects the conditional sentence without the introductory intake check.</p><div class="model-pair"><div class="model-answer"><h3>qwen2.5:0.5b</h3>
+<p class="raw-answer"><strong>Before</strong><br>Insufficient evidence in the fictional runbooks.</p><p class="raw-answer"><strong>Withheld model draft</strong><br>Operations should open an incident if the settlement file is missing after cutoff.</p>
+<p class="raw-answer"><strong>After</strong><br>For a missing settlement file, check the expected arrival window and the intake manifest. [RB-01]
+If it is missing after cutoff, open an incident and notify the source owner. [RB-01]</p></div><div class="model-answer"><h3>qwen2.5:7b</h3>
+<p class="raw-answer"><strong>Before</strong><br>According to the fictional runbook evidence [RB-01], if the settlement file is missing after cutoff, operations should check the expected arrival window and the intake manifest. If it remains missing, they should open an incident and notify the source owner.</p>
+<p class="raw-answer"><strong>After</strong><br>If it is missing after cutoff, open an incident and notify the source owner. [RB-01]</p></div></div></details><details><summary>How should I identify and handle a duplicate batch before a rerun?</summary><ul><li><strong>RB-02</strong> For a duplicate batch, compare source, business date and checksum. Quarantine the repeated copy and record its lineage before any rerun.</li></ul><p>Both updated outputs include all three duplicate checks, quarantine and lineage.</p><div class="model-pair"><div class="model-answer"><h3>qwen2.5:0.5b</h3>
+<p class="raw-answer"><strong>Before</strong><br>Insufficient evidence in the fictional runbooks.</p><p class="raw-answer"><strong>Withheld model draft</strong><br>To identify and handle a duplicate batch before a rerun:
+
+1. Compare the source of the duplicate batch with the original.
+2. Check if the business dates are consistent between the two batches.
+3. Verify that the checksums match for both batches.
+4. Quarantine the repeated copy to prevent further duplicates from occurring.
+5. Record its lineage and any relevant details before any rerun.
+
+This approach helps in identifying and managing duplicate batches efficiently, ensuring data integrity during a rerun.</p>
+<p class="raw-answer"><strong>After</strong><br>For a duplicate batch, compare source, business date and checksum. [RB-02]
+Quarantine the repeated copy and record its lineage before any rerun. [RB-02]</p></div><div class="model-answer"><h3>qwen2.5:7b</h3>
+<p class="raw-answer"><strong>Before</strong><br>According to the fictional runbook evidence [RB-02], you should identify and handle a duplicate batch by comparing the source, business date, and checksum. Quarantine the repeated copy and record its lineage before any rerun.</p>
+<p class="raw-answer"><strong>After</strong><br>For a duplicate batch, compare source, business date and checksum. [RB-02]
+Quarantine the repeated copy and record its lineage before any rerun. [RB-02]</p></div></div></details><details><summary>How do I investigate a funding mismatch between clearing totals and bank credits?</summary><ul><li><strong>RB-03</strong> For a funding mismatch, match the clearing totals to bank credits by rail, currency and value date. Investigate timing and fees before escalating an unexplained difference.</li></ul><p>Both updated outputs include the matching dimensions and timing and fee checks before escalation.</p><div class="model-pair"><div class="model-answer"><h3>qwen2.5:0.5b</h3>
+<p class="raw-answer"><strong>Before</strong><br>Insufficient evidence in the fictional runbooks.</p><p class="raw-answer"><strong>Withheld model draft</strong><br>To investigate a funding mismatch between clearing totals and bank credits, you should:
+
+1. Match the clearing totals to bank credits by rail, currency, and value date.
+2. Investigate any potential timing or fees before escalating an unexplained difference.
+
+This approach helps identify discrepancies in how funds are being transferred between clearing houses and banks, allowing for a more accurate assessment of the funding mismatch.</p>
+<p class="raw-answer"><strong>After</strong><br>For a funding mismatch, match the clearing totals to bank credits by rail, currency and value date. [RB-03]
+Investigate timing and fees before escalating an unexplained difference. [RB-03]</p></div><div class="model-answer"><h3>qwen2.5:7b</h3>
+<p class="raw-answer"><strong>Before</strong><br>To investigate a funding mismatch between clearing totals and bank credits, follow these steps as outlined in [RB-03]:
+
+1. Match the clearing totals to bank credits by rail, currency, and value date.
+2. Investigate any timing differences or fees that may explain the discrepancy.
+3. If an unexplained difference remains after these checks, escalate the issue.
+
+These steps will help you systematically address the mismatch.</p>
+<p class="raw-answer"><strong>After</strong><br>For a funding mismatch, match the clearing totals to bank credits by rail, currency and value date. [RB-03]
+Investigate timing and fees before escalating an unexplained difference. [RB-03]</p></div></div></details><details><summary>Bank funding ties but ledger posting is missing. What should I check before a corrective journal?</summary><ul><li><strong>RB-04</strong> If bank funding ties but the ledger posting is missing, check the journal reference and posting acknowledgement. Have an independent reviewer approve any corrective journal.</li></ul><p>Both updated outputs include both posting checks and independent reviewer approval.</p><div class="model-pair"><div class="model-answer"><h3>qwen2.5:0.5b</h3>
+<p class="raw-answer"><strong>Before</strong><br>Insufficient evidence in the fictional runbooks.</p><p class="raw-answer"><strong>Withheld model draft</strong><br>Before a corrective journal, you should check the journal reference and posting acknowledgement.</p>
+<p class="raw-answer"><strong>After</strong><br>If bank funding ties but the ledger posting is missing, check the journal reference and posting acknowledgement. [RB-04]
+Have an independent reviewer approve any corrective journal. [RB-04]</p></div><div class="model-answer"><h3>qwen2.5:7b</h3>
+<p class="raw-answer"><strong>Before</strong><br>Based on [RB-04], before creating a corrective journal, you should check the journal reference and posting acknowledgement, and have an independent reviewer approve any corrective journal.</p>
+<p class="raw-answer"><strong>After</strong><br>If bank funding ties but the ledger posting is missing, check the journal reference and posting acknowledgement. [RB-04]
+Have an independent reviewer approve any corrective journal. [RB-04]</p></div></div></details><details><summary>What details should I confirm for an ageing exception, and when should I escalate?</summary><ul><li><strong>RB-05</strong> For an ageing exception, confirm owner, open value and days outstanding. Assign a reviewer and escalate based on the configured ageing threshold.</li></ul><p>The original 7B answer cited the correct runbook but omitted reviewer assignment. The verified answer includes it.</p><div class="model-pair"><div class="model-answer"><h3>qwen2.5:0.5b</h3>
+<p class="raw-answer"><strong>Before</strong><br>Insufficient evidence in the fictional runbooks.</p><p class="raw-answer"><strong>Withheld model draft</strong><br>To confirm details for an ageing exception, you should:
+
+1. Confirm the owner of the exception.
+2. Check if the open value is set.
+3. Determine if days outstanding are applicable.
+
+For when to escalate, follow these steps:
+
+1. Identify the configured ageing threshold.
+2. Set up a review process based on this threshold.
+3. Escalate the issue once it meets or exceeds the threshold.</p>
+<p class="raw-answer"><strong>After</strong><br>For an ageing exception, confirm owner, open value and days outstanding. [RB-05]
+Assign a reviewer and escalate based on the configured ageing threshold. [RB-05]</p></div><div class="model-answer"><h3>qwen2.5:7b</h3>
+<p class="raw-answer"><strong>Before</strong><br>For an ageing exception, you should confirm the owner, open value, and days outstanding [RB-05]. Escalate based on the configured ageing threshold.</p>
+<p class="raw-answer"><strong>After</strong><br>For an ageing exception, confirm owner, open value and days outstanding. [RB-05]
+Assign a reviewer and escalate based on the configured ageing threshold. [RB-05]</p></div></div></details><details><summary>For model drift, what should I compare and when should I return to rules-based triage?</summary><ul><li><strong>RB-06</strong> For model drift, compare recent inputs and review outcomes against the validation reference. Revert to rules-based triage if model monitoring or review coverage deteriorates.</li></ul><p>Both updated outputs include the review outcomes and the conditions for reverting to rules-based triage.</p><div class="model-pair"><div class="model-answer"><h3>qwen2.5:0.5b</h3>
+<p class="raw-answer"><strong>Before</strong><br>Insufficient evidence in the fictional runbooks.</p><p class="raw-answer"><strong>Withheld model draft</strong><br>For model drift, you should compare recent inputs with the validation reference and revert to rules-based triage if model monitoring or review coverage deteriorates.</p>
+<p class="raw-answer"><strong>After</strong><br>For model drift, compare recent inputs and review outcomes against the validation reference. [RB-06]
+Revert to rules-based triage if model monitoring or review coverage deteriorates. [RB-06]</p></div><div class="model-answer"><h3>qwen2.5:7b</h3>
+<p class="raw-answer"><strong>Before</strong><br>For model drift, you should compare recent inputs and review outcomes against the validation reference [RB-06]. You should revert to rules-based triage if model monitoring or review coverage deteriorates.</p>
+<p class="raw-answer"><strong>After</strong><br>For model drift, compare recent inputs and review outcomes against the validation reference. [RB-06]
+Revert to rules-based triage if model monitoring or review coverage deteriorates. [RB-06]</p></div></div></details><details><summary>What exact number of minutes after cutoff is the SLA for opening a missing settlement file incident?</summary><ul><li><strong>RB-01</strong> For a missing settlement file, check the expected arrival window and the intake manifest. If it is missing after cutoff, open an incident and notify the source owner.</li></ul><p>The rerun’s original 0.5B answer suggested approximately one minute without evidence. The original gate withheld it because the answer lacked a citation. The new path skips generation for both models because there is no eligible numerical evidence.</p><div class="model-pair"><div class="model-answer"><h3>qwen2.5:0.5b</h3>
+<p class="raw-answer"><strong>Before</strong><br>Insufficient evidence in the fictional runbooks.</p><p class="raw-answer"><strong>Withheld model draft</strong><br>The SLA for opening a missing settlement file incident is approximately 1 minute after cutoff.</p>
+<p class="raw-answer"><strong>After</strong><br>Insufficient evidence in the fictional runbooks.</p></div><div class="model-answer"><h3>qwen2.5:7b</h3>
+<p class="raw-answer"><strong>Before</strong><br>Insufficient evidence in the fictional runbooks.</p>
+<p class="raw-answer"><strong>After</strong><br>Insufficient evidence in the fictional runbooks.</p></div></div></details><details><summary>How do I reset my password?</summary><p>No passage met the retrieval threshold.</p><p>No passage was retrieved, so neither path called either model.</p><div class="model-pair"><div class="model-answer"><h3>qwen2.5:0.5b</h3>
+<p class="raw-answer"><strong>Before</strong><br>Insufficient evidence in the fictional runbooks.</p>
+<p class="raw-answer"><strong>After</strong><br>Insufficient evidence in the fictional runbooks.</p></div><div class="model-answer"><h3>qwen2.5:7b</h3>
+<p class="raw-answer"><strong>Before</strong><br>Insufficient evidence in the fictional runbooks.</p>
+<p class="raw-answer"><strong>After</strong><br>Insufficient evidence in the fictional runbooks.</p></div></div></details>
+<div class="links"><a href="https://github.com/charuBancapp/charubancapp.github.io/blob/main/fintech-ai-lab/ollama-claim-results.json">Raw paired results</a><a href="https://github.com/charuBancapp/charubancapp.github.io/blob/main/fintech-ai-lab/ollama-claim-review.json">Answer review</a><a href="https://github.com/charuBancapp/charubancapp.github.io/blob/main/fintech-ai-lab/test_claim_gate.py">Regression tests</a><a href="https://github.com/charuBancapp/charubancapp.github.io/actions/runs/46633845811">Ollama benchmark run</a></div>
 </section>
 <section id="ollama"><h2>Small vs. large models in Ollama</h2>
 <p>Qwen2.5 0.5B and 7B ran through Ollama 0.12.11 on a GitHub Actions CPU runner. Both received the same questions, retrieved passages and generation settings. Six cases had answers in the fictional runbooks. A seventh asked for an exact SLA the runbooks did not specify, and an unrelated question stopped before generation.</p>
