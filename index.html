@@ -160,21 +160,25 @@ body > header { background: #0b1420; }
 .review { color: #ffc78e; }
 .waiting { color: #c2bbff; }
 button:hover { background: var(--accent); color: #0b1420; }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .8rem; }
+.project-card { padding: 1.2rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--panel); }
+.project-card p { margin-bottom: .8rem; }
+.project-links { display: flex; flex-wrap: wrap; gap: .45rem 1rem; }
 </style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap">
 <a class="brand" href="#top"><span aria-hidden="true">CSB</span>Charu Shukla Badeka</a>
-<nav aria-label="Main navigation"><a href="#platform">Platform</a><a href="#work">Reconciliation</a><a href="#demo">Example</a><a href="#career">Background</a><a href="#board">Board profile</a><a href="#contact">Links</a></nav>
+<nav aria-label="Main navigation"><a href="#platform">Platform</a><a href="#work">Reconciliation</a><a href="#projects">Projects</a><a href="#career">Background</a><a href="#board">Board profile</a><a href="#contact">Links</a></nav>
 </div></header>
 <main id="main">
 <section class="wrap hero" aria-labelledby="hero-title">
   <div>
     <p class="kicker">Co-founder &amp; Head of Technology</p>
     <h1 id="hero-title">Charu Shukla<br>Badeka</h1>
-    <p class="lead">I lead the design and delivery of Reconsyde at Bancapp Automation. I work across finance, operations and engineering to build banking automation with traceable data, reconciliation rules and approval controls.</p>
-    <div class="hero-actions"><a class="action primary-link" href="board-profile.html">View board profile</a><a href="#demo">Explore the reconciliation example</a></div>
+    <p class="lead">I led the design and delivery of Reconsyde at Bancapp Automation. My work connects finance, operations and engineering through traceable data, reconciliation rules and approval controls.</p>
+    <div class="hero-actions"><a class="action primary-link" href="#projects">Explore projects</a><a href="board-profile.html">View board profile</a></div>
   </div>
   <aside class="hero-aside" aria-labelledby="thread-title">
     <img class="hero-portrait" src="profile-photo.jpg" width="640" height="800" alt="Charu Shukla Badeka">
@@ -275,11 +279,30 @@ button:hover { background: var(--accent); color: #0b1420; }
   </div>
 </section>
 
+<section class="wrap section" id="projects" aria-labelledby="projects-title">
+  <div class="section-heading">
+    <h2 id="projects-title">Hobby projects</h2>
+    <p>AI-assisted prototypes that illustrate payments and reconciliation concepts using fictional data.</p>
+  </div>
+  <div class="project-grid">
+    <article class="project-card">
+      <h3>Card settlement reconciliation</h3>
+      <p>Compare expected clearing totals with bank funding and ledger postings across six fictional Visa batches. See how cutoff timing changes the next step.</p>
+      <div class="project-links"><a href="#demo">Run the settlement demo</a><a href="https://github.com/charuBancapp/charubancapp.github.io/blob/main/index.html">Settlement demo source on GitHub</a></div>
+    </article>
+    <article class="project-card">
+      <h3>Transaction risk scoring lab</h3>
+      <p>Adjust sample transaction signals and see how an illustrative logistic score and its contributing factors change. Compare the results with a configurable review threshold.</p>
+      <div class="project-links"><a href="transaction-risk-lab.html">Try the risk scoring lab</a><a href="https://github.com/charuBancapp/charubancapp.github.io/blob/main/transaction-risk-lab.html">Risk scoring lab source on GitHub</a></div>
+    </article>
+  </div>
+</section>
+
 <section class="wrap section split" id="career" aria-labelledby="career-title">
   <div><h2 id="career-title">Background</h2><p>Embedded systems, full-stack engineering and fintech.</p></div>
   <ol class="timeline">
-    <li><span class="period">Since 2021</span><div><h3>Fintech co-founder and Head of Technology</h3><p>I lead the design and delivery of configurable tools for financial operations, from source integration and reconciliation logic to case handling, analytics and accounting handoffs.</p></div></li>
-    <li><span class="period">2015–2021</span><div><h3>Full-stack development and project leadership</h3><p>I led education software projects, including ERP applications, and helped modernize Oracle-based systems.</p></div></li>
+    <li><span class="period">Sep 2021–2026</span><div><h3>Co-founder and Head of Technology, Bancapp Automation Pvt. Ltd.</h3><p>I led the design and delivery of Reconsyde, covering payment and settlement workflows, configurable ETL and matching, exception management, analytics and accounting handoffs.</p></div></li>
+    <li><span class="period">Apr 2015–Aug 2021</span><div><h3>Project Manager and Full Stack Developer, Mahakal Institute of Technology</h3><p>I led educational ERP and gate-entry analytics projects and managed maintenance of 21 applications built on Oracle Forms, Reports and databases.</p></div></li>
     <li><span class="period">2010–2015</span><div><h3>Embedded engineering and R&amp;D</h3><p>I built firmware and Linux utilities for connected devices and building management.</p></div></li>
     <li><span class="period">Education</span><div><h3>Electronics and embedded systems</h3><p>I studied electronics and communication in Ujjain and earned a master’s in embedded systems at DAVV in Indore.</p></div></li>
   </ol>

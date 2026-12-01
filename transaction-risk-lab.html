@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A hands-on demonstration of transaction review thresholds using fictional data and illustrative logistic scoring.">
+<title>Transaction Risk Scoring Lab | Charu Shukla Badeka</title>
+<style>
+:root { color-scheme: dark; --bg: #0b1420; --card: #111f2e; --text: #eff5fb; --muted: #b2c1d0; --line: #395268; --accent: #82e3d4; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.55 system-ui, sans-serif; }
+main { max-width: 56rem; margin: auto; padding: 2rem 1rem 3rem; }
+a { color: var(--accent); text-underline-offset: .2em; }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; margin: 1.6rem 0 .75rem; letter-spacing: -.045em; }
+h2 { font-size: 1.3rem; margin: 0 0 .8rem; }
+p { margin: 0 0 1rem; color: var(--muted); }
+.workbench { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: .5rem; padding: 1.15rem; }
+.field { display: flex; flex-wrap: wrap; gap: .35rem 1rem; justify-content: space-between; align-items: center; margin: 0 0 .8rem; }
+.field output { color: var(--accent); font-variant-numeric: tabular-nums; }
+.range { width: 100%; margin: 0; accent-color: var(--accent); }
+.check { justify-content: start; }
+input[type="checkbox"] { accent-color: var(--accent); }
+button { font: inherit; font-weight: 700; background: var(--accent); color: var(--bg); border: 0; padding: .5rem .75rem; border-radius: .3rem; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.score { font-size: 2.2rem; line-height: 1; color: var(--accent); font-weight: 750; margin: 0 0 .6rem; }
+meter { width: 100%; height: 1.1rem; margin: .25rem 0 1rem; }
+.factors { padding-left: 1.2rem; margin: .45rem 0 0; color: var(--muted); }
+.factors li + li { margin-top: .3rem; }
+details { margin-top: 1.4rem; }
+summary { cursor: pointer; }
+details p { margin: .6rem 0 0; }
+@media (max-width: 43rem) { .workbench { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Portfolio navigation"><a href="index.html#projects">Back to hobby projects</a></nav>
+  <h1>Transaction Risk Scoring Lab</h1>
+  <p>Try sample inputs and see how a logistic score changes the simulated review decision. The transactions are fictional and the weights are illustrative.</p>
+  <div class="workbench">
+    <form class="panel" id="inputs">
+      <h2>Sample transaction</h2>
+      <div class="field">
+        <label for="amount">Amount relative to usual spend</label><output for="amount" id="amount-value"></output>
+        <input class="range" id="amount" type="range" min="1" max="8" step=".5" value="2">
+      </div>
+      <div class="field">
+        <label for="velocity">Other transactions in the last hour</label><output for="velocity" id="velocity-value"></output>
+        <input class="range" id="velocity" type="range" min="0" max="10" value="2">
+      </div>
+      <label class="field check"><input id="device" type="checkbox"> First use of this device</label>
+      <label class="field check"><input id="cross-border" type="checkbox"> Cross-border payment</label>
+      <div class="field">
+        <label for="threshold">Send for review at</label><output for="threshold" id="threshold-value"></output>
+        <input class="range" id="threshold" type="range" min="15" max="85" step="5" value="55">
+      </div>
+      <button type="reset">Reset sample</button>
+    </form>
+    <section class="panel" aria-labelledby="result-title">
+      <h2 id="result-title">Review decision</h2>
+      <div role="status">
+        <p class="score" id="score"></p>
+        <p id="decision"></p>
+      </div>
+      <meter id="score-meter" min="0" max="100" aria-label="Illustrative risk score"></meter>
+      <h2>Score drivers</h2>
+      <p>Each signal adds to the score. The numbers below are contributions before the logistic conversion.</p>
+      <ul class="factors" id="factors"></ul>
+    </section>
+  </div>
+  <details>
+    <summary>How scoring works</summary>
+    <p>The demo adds a baseline of −3 to four weighted signals and applies a logistic function to produce a score between 0 and 100. It uses fixed weights, no trained model, and no real transaction data. A flag sends the sample to simulated review. It does not block a payment.</p>
+  </details>
+  <noscript><p>Enable JavaScript to use the scoring controls.</p></noscript>
+</main>
+<script>
+function assess({ amount, velocity, newDevice, crossBorder, threshold }) {
+  const drivers = [
+    { label: 'Amount relative to usual spend', weight: (amount - 1) * .55 },
+    { label: 'Recent transaction count', weight: velocity * .23 },
+    { label: 'First use of this device', weight: newDevice ? 1.1 : 0 },
+    { label: 'Cross-border payment', weight: crossBorder ? .65 : 0 }
+  ];
+  const logOdds = drivers.reduce((total, driver) => total + driver.weight, -3);
+  const percentage = Math.round(100 / (1 + Math.exp(-logOdds)));
+  return { percentage, flagged: percentage >= threshold, drivers: drivers.sort((a, b) => b.weight - a.weight) };
+}
+
+const input = document.querySelector('#inputs');
+const field = (id) => document.getElementById(id);
+
+function render() {
+  const sample = {
+    amount: Number(field('amount').value),
+    velocity: Number(field('velocity').value),
+    newDevice: field('device').checked,
+    crossBorder: field('cross-border').checked,
+    threshold: Number(field('threshold').value)
+  };
+  const result = assess(sample);
+  field('amount-value').textContent = sample.amount + '×';
+  field('velocity-value').textContent = sample.velocity;
+  field('threshold-value').textContent = sample.threshold + '%';
+  field('score').textContent = result.percentage + '%';
+  field('score-meter').value = result.percentage;
+  field('decision').textContent = result.flagged ? 'Send for simulated review.' : 'Below the review threshold.';
+  field('factors').replaceChildren(...result.drivers.map(({ label, weight }) => {
+    const item = document.createElement('li');
+    item.textContent = label + ' +' + weight.toFixed(2);
+    return item;
+  }));
+}
+
+input.addEventListener('input', render);
+input.addEventListener('reset', () => requestAnimationFrame(render));
+render();
+</script>
+</body>
+</html>
