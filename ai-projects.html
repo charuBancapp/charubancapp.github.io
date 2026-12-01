@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Charu Shukla Badeka’s public fintech AI projects in predictive ML, runbook RAG and large-volume settlement analytics.">
+<title>Fintech AI &amp; Data Lab | Charu Shukla Badeka</title>
+<style>
+:root { color-scheme:dark; --bg:#101412; --surface:#18201b; --ink:#eef4ee; --muted:#beccc1; --line:#45554a; --accent:#b5efb2; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:1rem/1.65 system-ui,sans-serif; }
+.wrap { width:min(100% - 2.5rem, 68rem); margin-inline:auto; }
+header { border-bottom:1px solid var(--line); padding-block:1rem; }
+nav { display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; }
+a { color:var(--accent); text-underline-offset:.22em; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:.25rem; }
+.hero { padding-block:clamp(2.5rem, 7vw, 5rem) 2.4rem; }
+h1,h2,h3,p { margin:0 0 .8rem; }
+h1,h2 { font-family:Georgia,serif; font-weight:400; line-height:1.13; }
+h1 { font-size:clamp(2.8rem, 8vw, 5.4rem); letter-spacing:-.04em; }
+h2 { font-size:clamp(2rem, 5vw, 3.1rem); }
+p { color:var(--muted); max-width:78ch; }
+section { scroll-margin-top:1rem; border-top:1px solid var(--line); padding-block:2.5rem; }
+.links { display:flex; flex-wrap:wrap; gap:.5rem 1.2rem; margin:1.1rem 0; }
+.table-wrap { overflow:auto; margin:1rem 0 1.5rem; border:1px solid var(--line); border-radius:.5rem; }
+table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+th,td { padding:.55rem .85rem; text-align:right; white-space:nowrap; }
+th:first-child { text-align:left; }
+thead { background:var(--surface); }
+tbody tr + tr { border-top:1px solid var(--line); }
+details { border:1px solid var(--line); border-radius:.45rem; padding:.75rem 1rem; margin-block:.6rem; }
+summary { cursor:pointer; }
+details p { margin:.65rem 0 .15rem; }
+footer { border-top:1px solid var(--line); padding-block:1.4rem; }
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Project navigation"><a href="./">Technology profile</a><a href="#ml">Predictive ML</a><a href="#rag">Runbook RAG</a><a href="#analytics">Settlement analytics</a></nav></header>
+<main class="wrap">
+<div class="hero"><h1>Fintech AI &amp; data lab</h1>
+<p>Charu Shukla Badeka · Three experiments in applying AI and analytical systems to payments operations. The code is AI-assisted, and the data and runbooks are fictional.</p>
+<a href="https://github.com/charuBancapp/charubancapp.github.io/tree/main/fintech-ai-lab">Source code and run instructions on GitHub</a></div>
+<section id="ml"><h2>Settlement exception prediction</h2>
+<p>Estimate whether a batch will need exception review and how long it could take to resolve. All features are available at intake. The chronological split used 7,100 training, 2,400 validation and 2,500 test batches. Thresholds were selected on validation data using an illustrative cost model.</p>
+<h3>Classification</h3>
+<p>On the holdout, 4.3% of batches had exceptions. Exception rates were 3.4% for source delays of up to three hours and 8.6% for longer delays.</p>
+<div class="table-wrap" role="region" aria-label="Classification metrics" tabindex="0"><table><thead><tr><th scope="col">Classifier</th><th scope="col">Avg. precision</th><th scope="col">ROC AUC</th><th scope="col">Brier</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">Reviewed</th></tr></thead><tbody><tr><th scope="row">Prevalence baseline</th><td>0.043</td><td>0.500</td><td>0.041</td><td>0.0%</td><td>0.0%</td><td>0.0%</td></tr><tr><th scope="row">Logistic regression</th><td>0.158</td><td>0.742</td><td>0.039</td><td>16.5%</td><td>25.9%</td><td>6.8%</td></tr><tr><th scope="row">Gradient boosting</th><td>0.122</td><td>0.703</td><td>0.041</td><td>10.8%</td><td>25.0%</td><td>10.0%</td></tr></tbody></table></div>
+<p>Logistic regression ranked exceptions best in this run. At the selected cutoff it caught about one in four exceptions while sending about 7% of batches for review. That trade-off matters when staffing a review queue.</p>
+<h3>Regression</h3>
+<div class="table-wrap" role="region" aria-label="Regression metrics" tabindex="0"><table><thead><tr><th scope="col">Regressor</th><th scope="col">MAE (hours)</th><th scope="col">RMSE (hours)</th><th scope="col">R²</th></tr></thead><tbody><tr><th scope="row">Median baseline</th><td>2.33</td><td>3.50</td><td>-0.026</td></tr><tr><th scope="row">Ridge</th><td>1.24</td><td>1.59</td><td>0.789</td></tr><tr><th scope="row">Gradient boosting</th><td>1.17</td><td>1.48</td><td>0.818</td></tr></tbody></table></div>
+<p>For one example batch with three retries, a five-hour source delay and cross-border activity, logistic regression estimated a 39% exception probability. The boosted regressor estimated 13.6 hours to resolution. These figures reflect the fictional generator.</p>
+<div class="links"><a href="https://github.com/charuBancapp/charubancapp.github.io/blob/main/fintech-ai-lab/settlement_ml.py">View model code</a><a href="https://github.com/charuBancapp/charubancapp.github.io/blob/main/fintech-ai-lab/model-results.json">View full results</a></div>
+</section>
+<section id="rag"><h2>Runbook assistant with RAG</h2>
+<p>Retrieval ranks fictional runbook passages and displays the source IDs. The optional local generation stage supports small and large language models through Ollama. The public examples show tested retrieval and abstention behavior.</p>
+<details><summary>What should I do about a missing settlement file?</summary><p>[RB-01] For a missing settlement file, check the expected arrival window and the intake manifest. If it is missing after cutoff, open an incident and notify the source owner.</p></details><details><summary>How should I handle a duplicate batch?</summary><p>[RB-02] For a duplicate batch, compare source, business date and checksum. Quarantine the repeated copy and record its lineage before any rerun.</p></details><details><summary>Bank funding ties but ledger posting is missing. What should I check?</summary><p>[RB-04] If bank funding ties but the ledger posting is missing, check the journal reference and posting acknowledgement. Have an independent reviewer approve any corrective journal.</p></details><details><summary>How do I reset my password?</summary><p>Insufficient evidence in the fictional runbooks.</p></details>
+<div class="links"><a href="https://github.com/charuBancapp/charubancapp.github.io/blob/main/fintech-ai-lab/runbook_rag.py">View RAG code</a><a href="https://github.com/charuBancapp/charubancapp.github.io/blob/main/fintech-ai-lab/rag-results.json">View retrieval results</a></div>
+</section>
+<section id="analytics"><h2>Million-row settlement analytics</h2>
+<p>The pipeline generated 1,000,000 events across 20 daily Parquet partitions. DuckDB SQL and Polars lazy streaming queried the final half of the dates, starting 2026-01-11, and returned identical totals for all three rails.</p>
+<div class="table-wrap" role="region" aria-label="Reconciliation by payment rail" tabindex="0"><table><thead><tr><th scope="col">Payment rail</th><th scope="col">Events</th><th scope="col">Breaks</th><th scope="col">Gap (minor units)</th></tr></thead><tbody><tr><th scope="row">ACH</th><td>166,103</td><td>4,140</td><td>1,019,145</td></tr><tr><th scope="row">CARD</th><td>166,822</td><td>4,104</td><td>1,015,540</td></tr><tr><th scope="row">RTP</th><td>167,075</td><td>4,186</td><td>1,063,810</td></tr></tbody></table></div>
+<p>The files occupied 5.61 MiB in this synthetic run. Recorded times include DuckDB connection setup and Polars plan construction. Use them as a record of this run.</p>
+<div class="links"><a href="https://github.com/charuBancapp/charubancapp.github.io/blob/main/fintech-ai-lab/settlement_analytics.py">View analytics code</a><a href="https://github.com/charuBancapp/charubancapp.github.io/blob/main/fintech-ai-lab/analytics-results.json">View benchmark results</a></div>
+</section>
+</main>
+<footer><div class="wrap"><a href="./">Back to technology profile</a></div></footer>
+</body>
+</html>

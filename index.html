@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Charu Shukla Badeka, fintech co-founder and Head of Technology. ETL, reconciliation, dashboard design, anomaly detection and financial workflow automation.">
-<title>Charu Shukla Badeka | Fintech Technology Leadership</title>
+<meta name="description" content="Charu Shukla Badeka, fintech co-founder and technology leader. Payments architecture, banking automation, technology risk and applied AI for financial operations.">
+<title>Charu Shukla Badeka | Fintech Technology &amp; Applied AI</title>
 <style>
 :root {
   color-scheme: light;
@@ -170,15 +170,15 @@ button:hover { background: var(--accent); color: #0b1420; }
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap">
 <a class="brand" href="#top"><span aria-hidden="true">CSB</span>Charu Shukla Badeka</a>
-<nav aria-label="Main navigation"><a href="#platform">Platform</a><a href="#work">Reconciliation</a><a href="#projects">Projects</a><a href="#career">Background</a><a href="#board">Board profile</a><a href="#contact">Links</a></nav>
+<nav aria-label="Main navigation"><a href="#leadership">Leadership</a><a href="#platform">Platform</a><a href="#work">Reconciliation</a><a href="#projects">AI &amp; projects</a><a href="#career">Background</a><a href="#board">Board profile</a></nav>
 </div></header>
 <main id="main">
 <section class="wrap hero" aria-labelledby="hero-title">
   <div>
     <p class="kicker">Co-founder &amp; Head of Technology</p>
     <h1 id="hero-title">Charu Shukla<br>Badeka</h1>
-    <p class="lead">I led the design and delivery of Reconsyde at Bancapp Automation. My work connects finance, operations and engineering through traceable data, reconciliation rules and approval controls.</p>
-    <div class="hero-actions"><a class="action primary-link" href="#projects">Explore projects</a><a href="board-profile.html">View board profile</a></div>
+    <p class="lead">I led the design and delivery of Reconsyde at Bancapp Automation, connecting finance, operations and engineering through traceable data, configurable reconciliation and approval controls. I’m exploring how applied AI can reduce investigation time while preserving accountability for financial decisions.</p>
+    <div class="hero-actions"><a class="action primary-link" href="ai-projects.html">Explore my AI and data lab</a><a href="board-profile.html">View board profile</a></div>
   </div>
   <aside class="hero-aside" aria-labelledby="thread-title">
     <img class="hero-portrait" src="profile-photo.jpg" width="640" height="800" alt="Charu Shukla Badeka">
@@ -186,9 +186,22 @@ button:hover { background: var(--accent); color: #0b1420; }
     <ul>
       <li><a href="#platform">Banking automation and platform design</a></li>
       <li><a href="#work">Payments, settlement and ledger controls</a></li>
+      <li><a href="#projects">Applied AI and analytical data systems</a></li>
       <li><a href="#board">Technology risk and board oversight</a></li>
     </ul>
   </aside>
+</section>
+
+<section class="wrap section" id="leadership" aria-labelledby="leadership-title">
+  <div class="section-heading">
+    <h2 id="leadership-title">Technology leadership</h2>
+    <p>My work spans product architecture, engineering delivery and operational controls for financial workflows. I translate business rules into platform capabilities that teams can configure, operate and audit.</p>
+  </div>
+  <div class="project-grid">
+    <article class="project-card"><h3>Platform strategy</h3><p>I look across ingestion, matching, exceptions and posting to find capabilities that can be reused across feeds and payment rails. I keep source-specific rules configurable so a new integration does not require a separate product.</p></article>
+    <article class="project-card"><h3>Delivery and resilience</h3><p>I design for the handoff to operations. Validation, ownership of exceptions, safe reruns and evidence for approvals are part of how I assess whether a workflow is ready to run.</p></article>
+    <article class="project-card"><h3>Applied AI and emerging technology</h3><p>I’m exploring supervised learning for triage and time estimates, retrieval-augmented generation for runbook support, and local models where data residency and inference cost matter. I evaluate these ideas with baselines, source citations and explicit escalation paths.</p></article>
+  </div>
 </section>
 
 <section class="wrap section" id="platform" aria-labelledby="platform-title">
@@ -281,10 +294,25 @@ button:hover { background: var(--accent); color: #0b1420; }
 
 <section class="wrap section" id="projects" aria-labelledby="projects-title">
   <div class="section-heading">
-    <h2 id="projects-title">Hobby projects</h2>
-    <p>AI-assisted prototypes that illustrate payments and reconciliation concepts using fictional data.</p>
+    <h2 id="projects-title">Applied AI and data projects</h2>
+    <p>Public, AI-assisted prototypes that explore where machine learning, generative AI and analytical data systems can help payments operations. All datasets and runbooks are fictional.</p>
   </div>
   <div class="project-grid">
+    <article class="project-card">
+      <h3>Settlement exception prediction</h3>
+      <p>Supervised ML to classify exception risk and predict hours to resolution. Compare logistic regression, ridge and boosted trees with simple baselines on a chronological holdout.</p>
+      <div class="project-links"><a href="ai-projects.html#ml">View model results</a><a href="https://github.com/charuBancapp/charubancapp.github.io/blob/main/fintech-ai-lab/settlement_ml.py">GitHub source</a></div>
+    </article>
+    <article class="project-card">
+      <h3>Runbook assistant with RAG</h3>
+      <p>Retrieve evidence for an operations question, cite the runbook and abstain when coverage is weak. The same pipeline supports optional local generation with small or large language models through Ollama.</p>
+      <div class="project-links"><a href="ai-projects.html#rag">View runbook examples</a><a href="https://github.com/charuBancapp/charubancapp.github.io/blob/main/fintech-ai-lab/runbook_rag.py">GitHub source</a></div>
+    </article>
+    <article class="project-card">
+      <h3>Million-row settlement analytics</h3>
+      <p>Generate partitioned Parquet events, query them with DuckDB SQL and Polars, and verify that both engines produce the same reconciliation totals.</p>
+      <div class="project-links"><a href="ai-projects.html#analytics">View the benchmark</a><a href="https://github.com/charuBancapp/charubancapp.github.io/blob/main/fintech-ai-lab/settlement_analytics.py">GitHub source</a></div>
+    </article>
     <article class="project-card">
       <h3>Card settlement reconciliation</h3>
       <p>Compare expected clearing totals with bank funding and ledger postings across six fictional Visa batches. See how cutoff timing changes the next step.</p>
