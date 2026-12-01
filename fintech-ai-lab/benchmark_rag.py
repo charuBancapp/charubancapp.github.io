@@ -7,7 +7,10 @@ import platform
 from statistics import median
 from urllib.request import urlopen
 
-from runbook_rag import ABSTAIN, TOKEN, apply_citation_gate, generate, retrieve
+from runbook_rag import (
+    ABSTAIN, TOKEN, apply_citation_gate, apply_claim_gate, eligible_claims, generate, retrieve,
+)
+from test_claim_gate import regression_results
 
 CASES = (
     ("missing-file", "The settlement file is missing after cutoff. What should operations do?",
@@ -48,6 +51,7 @@ def run(models, output):
     results = {
         "run_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "ollama_version": version,
         "platform": platform.system(), "options": OPTIONS, "models": {}, "cases": cases,
+        "claim_gate_regressions": regression_results(),
     }
     for model in models:
         details = installed[model]
@@ -77,9 +81,28 @@ def run(models, output):
                 "shown_answer": gated["answer"], "shown_mode": gated["mode"],
                 "done_reason": raw.get("done_reason"), "output_tokens": raw.get("eval_count"),
                 "seconds": durations,
+                "verified": verify_case(case, model),
             }
         results["models"][model]["median_warm_request_seconds"] = round(median(warm_seconds), 3)
         output.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def verify_case(case, model):
+    evidence = case["evidence"]
+    candidates = eligible_claims(case["question"], evidence)
+    reply = generate(case["question"], evidence, model, OPTIONS, claims=candidates) if candidates else {}
+    selection = reply.get("response")
+    shown = apply_claim_gate(selection, candidates, evidence, model)
+    return {
+        "invoked": bool(reply),
+        "raw_selection": selection,
+        "eligible_claim_ids": list(candidates),
+        "shown_mode": shown["mode"],
+        "shown_answer": shown["answer"],
+        "shown_claims": shown["claims"],
+        "total_seconds": round(reply["total_duration"] / 1e9, 4) if reply else None,
+        "output_tokens": reply.get("eval_count"),
+    }
 
 
 if __name__ == "__main__":

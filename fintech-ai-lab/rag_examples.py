@@ -23,8 +23,8 @@ def evaluate():
             raise RuntimeError(f"Unexpected retrieval result: {question}: {actual}")
         cases.append({"question": question, **result})
     question = CASES[0][0]
-    for reference, mode in (("RB-01", "local_generation"), ("RB-99", "abstain")):
-        response = json.dumps({"response": f"Check the intake manifest [{reference}]."}).encode()
+    for reference, mode in (("RB-01:1", "verified_extraction"), ("RB-99:1", "abstain")):
+        response = json.dumps({"response": json.dumps({"claim_ids": [reference]})}).encode()
         with patch("runbook_rag.urlopen", return_value=BytesIO(response)):
             actual = answer(question, model="test-model")["mode"]
         if actual != mode:
