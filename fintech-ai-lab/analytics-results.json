@@ -1,0 +1,31 @@
+{
+  "synthetic": true,
+  "seed": 42,
+  "rows_generated": 1000000,
+  "partitions": 20,
+  "first_selected_day": "2026-01-11",
+  "files_mib": 5.61,
+  "duckdb_seconds": 0.709,
+  "polars_seconds": 0.035,
+  "engines_agree": true,
+  "rails": [
+    {
+      "rail": "ACH",
+      "events": 166103,
+      "breaks": 4140,
+      "gap_minor": 1019145
+    },
+    {
+      "rail": "CARD",
+      "events": 166822,
+      "breaks": 4104,
+      "gap_minor": 1015540
+    },
+    {
+      "rail": "RTP",
+      "events": 167075,
+      "breaks": 4186,
+      "gap_minor": 1063810
+    }
+  ]
+}

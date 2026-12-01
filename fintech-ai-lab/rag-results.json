@@ -1,0 +1,50 @@
+{
+  "cases": [
+    {
+      "question": "What should I do about a missing settlement file?",
+      "mode": "retrieval",
+      "answer": "[RB-01] For a missing settlement file, check the expected arrival window and the intake manifest. If it is missing after cutoff, open an incident and notify the source owner.",
+      "evidence": [
+        {
+          "id": "RB-01",
+          "title": "Missing settlement file",
+          "text": "For a missing settlement file, check the expected arrival window and the intake manifest. If it is missing after cutoff, open an incident and notify the source owner.",
+          "score": 0.678
+        }
+      ]
+    },
+    {
+      "question": "How should I handle a duplicate batch?",
+      "mode": "retrieval",
+      "answer": "[RB-02] For a duplicate batch, compare source, business date and checksum. Quarantine the repeated copy and record its lineage before any rerun.",
+      "evidence": [
+        {
+          "id": "RB-02",
+          "title": "Duplicate batch",
+          "text": "For a duplicate batch, compare source, business date and checksum. Quarantine the repeated copy and record its lineage before any rerun.",
+          "score": 0.594
+        }
+      ]
+    },
+    {
+      "question": "Bank funding ties but ledger posting is missing. What should I check?",
+      "mode": "retrieval",
+      "answer": "[RB-04] If bank funding ties but the ledger posting is missing, check the journal reference and posting acknowledgement. Have an independent reviewer approve any corrective journal.",
+      "evidence": [
+        {
+          "id": "RB-04",
+          "title": "Ledger posting",
+          "text": "If bank funding ties but the ledger posting is missing, check the journal reference and posting acknowledgement. Have an independent reviewer approve any corrective journal.",
+          "score": 0.684
+        }
+      ]
+    },
+    {
+      "question": "How do I reset my password?",
+      "mode": "abstain",
+      "answer": "Insufficient evidence in the fictional runbooks.",
+      "evidence": []
+    }
+  ],
+  "mocked_model_checks": 2
+}
