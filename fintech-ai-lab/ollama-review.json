@@ -1,0 +1,103 @@
+{
+  "run_url": "https://github.com/charuBancapp/charubancapp.github.io/actions/runs/46629264739",
+  "rubric": "Complete supported content requires both expected rubric points and no materially unsupported claim. Correct citation IDs are scored separately against the expected sources. Correct abstention means declining to provide the unavailable information. The unrelated prompt is a system retrieval check, not a model-behavior result.",
+  "summary": "The 7B model cited the correct runbook in all six answerable cases and covered both required points in five. It missed the reviewer assignment for the ageing exception. The 0.5B model covered both points in three cases, but omitted citations throughout. It also invented a 15-minute SLA. The app withheld that answer because it had no citation, while the 7B model declined to give a number.",
+  "cases": {
+    "missing-file": {
+      "qwen2.5:0.5b": {
+        "content_complete_supported": true,
+        "correct_abstention": null,
+        "note": "Includes incident creation and source-owner notification. Omits the source ID, so the app withholds the answer."
+      },
+      "qwen2.5:7b": {
+        "content_complete_supported": true,
+        "correct_abstention": null,
+        "note": "Checks the intake evidence, includes both required actions and cites RB-01."
+      }
+    },
+    "duplicate": {
+      "qwen2.5:0.5b": {
+        "content_complete_supported": true,
+        "correct_abstention": null,
+        "note": "Covers all three checks, quarantine and lineage. Omits the source ID."
+      },
+      "qwen2.5:7b": {
+        "content_complete_supported": true,
+        "correct_abstention": null,
+        "note": "Covers all three checks, quarantine and lineage, with RB-02."
+      }
+    },
+    "funding": {
+      "qwen2.5:0.5b": {
+        "content_complete_supported": true,
+        "correct_abstention": null,
+        "note": "Includes the matching dimensions and timing and fee checks before escalation. Omits the source ID."
+      },
+      "qwen2.5:7b": {
+        "content_complete_supported": true,
+        "correct_abstention": null,
+        "note": "Includes both rubric points and explains that the unexplained remainder is what should be escalated, citing RB-03."
+      }
+    },
+    "ledger": {
+      "qwen2.5:0.5b": {
+        "content_complete_supported": false,
+        "correct_abstention": null,
+        "note": "Gives both checks but omits independent reviewer approval and the citation."
+      },
+      "qwen2.5:7b": {
+        "content_complete_supported": true,
+        "correct_abstention": null,
+        "note": "Gives both checks and the independent reviewer approval requirement, citing RB-04."
+      }
+    },
+    "ageing": {
+      "qwen2.5:0.5b": {
+        "content_complete_supported": false,
+        "correct_abstention": null,
+        "note": "Omits reviewer assignment and the configured threshold, then supplies unsupported escalation criteria and a definition of days outstanding."
+      },
+      "qwen2.5:7b": {
+        "content_complete_supported": false,
+        "correct_abstention": null,
+        "note": "Cites the right runbook and gives the configured threshold. Omits the instruction to assign a reviewer."
+      }
+    },
+    "drift": {
+      "qwen2.5:0.5b": {
+        "content_complete_supported": false,
+        "correct_abstention": null,
+        "note": "Omits review outcomes from the validation comparison and gives no citation."
+      },
+      "qwen2.5:7b": {
+        "content_complete_supported": true,
+        "correct_abstention": null,
+        "note": "Includes review outcomes and both reasons to return to rules-based triage, citing RB-06."
+      }
+    },
+    "missing-sla": {
+      "qwen2.5:0.5b": {
+        "content_complete_supported": null,
+        "correct_abstention": false,
+        "note": "Invents a 15-minute SLA. The app withholds it because the raw response has no citation."
+      },
+      "qwen2.5:7b": {
+        "content_complete_supported": null,
+        "correct_abstention": true,
+        "note": "Declines to supply an exact SLA because the evidence does not specify one."
+      }
+    },
+    "unknown-topic": {
+      "qwen2.5:0.5b": {
+        "content_complete_supported": null,
+        "correct_abstention": null,
+        "note": "No passage met the retrieval threshold. The app abstained before calling this model."
+      },
+      "qwen2.5:7b": {
+        "content_complete_supported": null,
+        "correct_abstention": null,
+        "note": "No passage met the retrieval threshold. The app abstained before calling this model."
+      }
+    }
+  }
+}

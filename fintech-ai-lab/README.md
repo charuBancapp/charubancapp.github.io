@@ -26,6 +26,7 @@ To regenerate the public walkthrough from fresh results, run:
 python settlement_ml.py --output model-results.json
 python settlement_analytics.py --output analytics-results.json
 python rag_examples.py
+# Rebuild the HTML using those results and the committed Ollama benchmark/review.
 python build_showcase.py
 ```
 
@@ -44,7 +45,15 @@ TF-IDF retrieves up to three relevant runbooks. Retrieval mode prints passages a
 python runbook_rag.py "What should I do about a missing settlement file?" --model YOUR_LOCAL_MODEL
 ```
 
-This lets you compare a small language model (SLM) with a larger language model (LLM) using the same questions and evidence. Useful comparison criteria include answer support, correct citations, abstention, latency and memory footprint. The recorded checks cover four retrieval cases and two citation checks using simulated model responses. Live generation requires a model installed separately.
+The [recorded Ollama benchmark](ollama-results.json) compares Qwen2.5 0.5B with Qwen2.5 7B on the same eight questions. It records the raw answer, retrieved evidence, citations, display decision, token count and warm timing. The [answer review](ollama-review.json) checks completeness and grounding separately from the citation gate. The public comparison shows every answer beside its source.
+
+```sh
+ollama pull qwen2.5:0.5b
+ollama pull qwen2.5:7b
+python benchmark_rag.py --output my-ollama-results.json
+```
+
+Six prompts have an answer in the runbooks. The SLA prompt retrieves a relevant passage that lacks a numerical answer. The unrelated prompt stops before inference and is excluded from model timing. Models share a 2,048-token context, 160-token output cap, temperature zero and seed 42. One warm-up request per model is excluded. The content score checks both rubric points and any material unsupported claims. Citation IDs are scored separately. The recorded timings describe one GitHub Actions CPU run with fictional data.
 
 ## 3. Million-row settlement analytics
 

@@ -27,6 +27,61 @@ def link(file, label):
     return f'<a href="{REPO}/blob/main/fintech-ai-lab/{file}">{label}</a>'
 
 
+def render_ollama():
+    run = load("ollama-results.json")
+    review = load("ollama-review.json")
+    cases = run["cases"]
+    answerable = [case for case in cases if case["expected_sources"]]
+    rows = []
+    for model, metadata in run["models"].items():
+        responses = [case["responses"][model] for case in answerable]
+        required_ids = sum(
+            set(case["expected_sources"]) == set(response["citation_ids"])
+            for case, response in zip(answerable, responses)
+        )
+        complete = sum(review["cases"][case["id"]][model]["content_complete_supported"] for case in answerable)
+        gated = sum(response["shown_mode"] == "local_generation" for response in responses)
+        no_sla = review["cases"]["missing-sla"][model]["correct_abstention"]
+        rows.append((
+            model, metadata["quantization_level"], f"{required_ids}/{len(responses)}",
+            f"{complete}/{len(responses)}", f"{gated}/{len(responses)}",
+            "Yes" if no_sla else "No", f"{metadata['median_warm_request_seconds']:.2f} s",
+        ))
+    scorecard = table((
+        "Ollama model", "Quantization", "Correct source IDs", "Complete supported content",
+        "Passed citation gate", "Model abstained on missing SLA", "Median warm request",
+    ), rows, "Small and large Ollama model comparison")
+    details = []
+    for case in cases:
+        evidence = "".join(f"<li><strong>{escape(item['id'])}</strong> {escape(item['text'])}</li>" for item in case["evidence"])
+        sources = f"<ul>{evidence}</ul>" if evidence else "<p>No passage met the retrieval threshold.</p>"
+        answers = []
+        for model, response in case["responses"].items():
+            raw = response["raw_answer"]
+            text = escape(raw) if raw else ("Model was skipped before generation." if raw is None else "No answer text returned.")
+            citations = ", ".join(response["citation_ids"]) or "None"
+            app = ("Displayed the model answer." if response["shown_mode"] == "local_generation"
+                   else "Displayed an insufficient-evidence response.")
+            finding = escape(review["cases"][case["id"]][model]["note"])
+            answers.append(
+                f'<div class="model-answer"><h3>{escape(model)}</h3><p class="raw-answer">{text}</p>'
+                f"<p><strong>Source IDs</strong> {escape(citations)}. {app}</p><p><strong>Review</strong> {finding}</p></div>"
+            )
+        details.append(
+            f"<details><summary>{escape(case['question'])}</summary>{sources}"
+            f'<div class="model-pair">{"".join(answers)}</div></details>'
+        )
+    return f"""<section id="ollama"><h2>Small vs. large models in Ollama</h2>
+<p>Qwen2.5 0.5B and 7B ran through Ollama {escape(run["ollama_version"])} on a GitHub Actions CPU runner. Both received the same questions, retrieved passages and generation settings. Six cases had answers in the fictional runbooks. A seventh asked for an exact SLA the runbooks did not specify, and an unrelated question stopped before generation.</p>
+{scorecard}
+<p>{escape(review['summary'])}</p>
+<p>Correct source IDs measure whether the answer named the expected passage. The citation gate checks IDs against the retrieved evidence. The grounded review also checks whether every required point was present and the cited passage supported all substantive claims. Times are medians over seven requests per model after warm-up on one {escape(run["platform"])} CPU host. This small, single-run comparison does not establish production performance.</p>
+<h3>Compare every answer with its evidence</h3>
+{"".join(details)}
+<div class="links">{link('benchmark_rag.py', 'View benchmark code')}{link('ollama-results.json', 'View raw responses and settings')}{link('ollama-review.json', 'View per-answer scores')}<a href="{escape(review['run_url'], quote=True)}">View the GitHub Actions run</a></div>
+</section>"""
+
+
 def render():
     ml, analytics, rag = (load(name) for name in (
         "model-results.json", "analytics-results.json", "rag-results.json"
@@ -94,11 +149,15 @@ tbody tr + tr {{ border-top:1px solid var(--line); }}
 details {{ border:1px solid var(--line); border-radius:.45rem; padding:.75rem 1rem; margin-block:.6rem; }}
 summary {{ cursor:pointer; }}
 details p {{ margin:.65rem 0 .15rem; }}
+.model-pair {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 18rem),1fr)); gap:1rem; }}
+.model-answer {{ background:var(--surface); border-radius:.45rem; padding:1rem; }}
+.model-answer h3 {{ overflow-wrap:anywhere; }}
+.raw-answer {{ white-space:pre-wrap; overflow-wrap:anywhere; }}
 footer {{ border-top:1px solid var(--line); padding-block:1.4rem; }}
 </style>
 </head>
 <body>
-<header><nav class="wrap" aria-label="Project navigation"><a href="./">Technology profile</a><a href="#ml">Predictive ML</a><a href="#rag">Runbook RAG</a><a href="#analytics">Settlement analytics</a></nav></header>
+<header><nav class="wrap" aria-label="Project navigation"><a href="./">Technology profile</a><a href="#ml">Predictive ML</a><a href="#rag">Runbook RAG</a><a href="#ollama">Ollama benchmark</a><a href="#analytics">Settlement analytics</a></nav></header>
 <main class="wrap">
 <div class="hero"><h1>Fintech AI &amp; data lab</h1>
 <p>Charu Shukla Badeka · Three experiments in applying AI and analytical systems to payments operations. The code is AI-assisted, and the data and runbooks are fictional.</p>
@@ -115,10 +174,11 @@ footer {{ border-top:1px solid var(--line); padding-block:1.4rem; }}
 <div class="links">{link('settlement_ml.py', 'View model code')}{link('model-results.json', 'View full results')}</div>
 </section>
 <section id="rag"><h2>Runbook assistant with RAG</h2>
-<p>Retrieval ranks fictional runbook passages and displays the source IDs. The optional local generation stage supports small and large language models through Ollama. The public examples show tested retrieval and abstention behavior.</p>
+<p>Retrieval ranks fictional runbook passages and displays their source IDs. The examples below show retrieval without generation. <a href="#ollama">See how two real Ollama models answered from the retrieved evidence.</a></p>
 {questions}
 <div class="links">{link('runbook_rag.py', 'View RAG code')}{link('rag-results.json', 'View retrieval results')}</div>
 </section>
+{render_ollama()}
 <section id="analytics"><h2>Million-row settlement analytics</h2>
 <p>The pipeline generated {analytics['rows_generated']:,} events across {analytics['partitions']} daily Parquet partitions. DuckDB SQL and Polars lazy streaming queried the final half of the dates, starting {analytics['first_selected_day']}, and returned identical totals for all three rails.</p>
 {rails}
