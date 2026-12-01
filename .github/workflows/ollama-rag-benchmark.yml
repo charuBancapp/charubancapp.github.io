@@ -1,0 +1,47 @@
+name: Ollama RAG benchmark
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OLLAMA_HOST: 127.0.0.1:11434
+      OLLAMA_NO_CLOUD: "1"
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      CUDA_VISIBLE_DEVICES: "-1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Python and the pinned Ollama runtime
+        run: |
+          python3 -m venv "$RUNNER_TEMP/rag-venv"
+          "$RUNNER_TEMP/rag-venv/bin/pip" install numpy==2.3.5 scipy==1.16.3 scikit-learn==1.7.2
+          runtime="$RUNNER_TEMP/ollama-runtime"
+          mkdir -p "$runtime"
+          curl --fail --silent --show-error --location --retry 3 https://github.com/ollama/ollama/releases/download/v0.12.11/ollama-linux-amd64.tgz -o "$runtime/ollama.tgz"
+          echo "fb140ea4243706d0087b0108418ee5c6f74edcebf5f14e2f289b8e36bd303d0f  $runtime/ollama.tgz" | sha256sum -c -
+          tar -xzf "$runtime/ollama.tgz" -C "$runtime" --exclude='*cuda*' --exclude='*rocm*' --exclude='*vulkan*'
+          echo "$runtime/bin" >> "$GITHUB_PATH"
+      - name: Run both models on the same evidence
+        run: |
+          export OLLAMA_MODELS="$RUNNER_TEMP/ollama-models"
+          ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &
+          benchmark_server=$!
+          trap 'kill "$benchmark_server" 2>/dev/null || true' EXIT
+          if ! curl --fail --silent --retry 20 --retry-connrefused http://127.0.0.1:11434/api/version; then
+            cat "$RUNNER_TEMP/ollama.log"
+            exit 1
+          fi
+          ollama pull qwen2.5:0.5b
+          ollama pull qwen2.5:7b
+          "$RUNNER_TEMP/rag-venv/bin/python" fintech-ai-lab/benchmark_rag.py --output ollama-results.json
+          cat ollama-results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ollama-rag-results
+          path: ollama-results.json
+          if-no-files-found: error
