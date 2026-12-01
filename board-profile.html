@@ -12,7 +12,10 @@ body { margin: 0; padding: 2rem 1rem; }
 main { max-width: 51rem; margin: auto; background: #111f2e; padding: clamp(1.25rem, 5vw, 3.25rem); border: 1px solid #2b4155; border-radius: .5rem; }
 a { color: #82e3d4; text-underline-offset: .2em; }
 a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-nav { margin-bottom: 1.5rem; font-size: .875rem; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-bottom: 1.5rem; font-size: .875rem; }
+.download-profile { display: inline-block; padding: .5rem .8rem; border-radius: .35rem; background: #82e3d4; color: #0b1420; font-weight: 700; text-decoration: none; }
+.download-profile:hover { background: #baf2e9; }
+.download-profile:focus-visible { outline-color: #82e3d4; }
 header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; border-top: 3px solid #82e3d4; padding-top: 1rem; }
 .profile-portrait { display: block; width: clamp(3.75rem, 14vw, 7rem); height: auto; border-radius: .35rem; }
 h1, h2 { font-weight: 700; line-height: 1.1; letter-spacing: -.035em; }
@@ -40,7 +43,10 @@ footer { font-size: .9rem; }
 </head>
 <body>
 <main>
-<nav aria-label="Profile navigation"><a href="index.html">Professional profile</a></nav>
+<nav aria-label="Profile navigation">
+  <a href="index.html">Professional profile</a>
+  <a class="download-profile" href="Charu-Shukla-Badeka-Board-Profile.pdf" download>Download one-page PDF</a>
+</nav>
 <header>
   <div><h1>Charu Shukla Badeka</h1><p class="deck">Independent Director Candidate | India</p><p>Co-founder and Head of Technology at Bancapp Automation since 2021. I lead the design and delivery of Reconsyde, a banking automation and reconciliation platform. I bring boards an operator’s perspective on financial controls, technology risk and how to judge whether remediation is working.</p></div>
   <img class="profile-portrait" src="profile-photo.jpg" width="640" height="800" alt="Charu Shukla Badeka">
