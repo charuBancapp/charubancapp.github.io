@@ -1,0 +1,24 @@
+{
+  "run_url": "https://github.com/charuBancapp/charubancapp.github.io/actions/runs/46633845811",
+  "rubric": "Full and cited requires both expected points in the displayed answer, no material unsupported claims, and the correct runbook citation. Abstentions on answerable questions score zero. Each after claim was checked against its cited retrieved sentence.",
+  "complete_and_cited": {
+    "qwen2.5:0.5b": {
+      "before": 0,
+      "after": 6
+    },
+    "qwen2.5:7b": {
+      "before": 5,
+      "after": 6
+    }
+  },
+  "notes": {
+    "missing-file": "Both updated outputs include incident creation and source-owner notification. The 7B model selects the conditional sentence without the introductory intake check.",
+    "duplicate": "Both updated outputs include all three duplicate checks, quarantine and lineage.",
+    "funding": "Both updated outputs include the matching dimensions and timing and fee checks before escalation.",
+    "ledger": "Both updated outputs include both posting checks and independent reviewer approval.",
+    "ageing": "The original 7B answer cited the correct runbook but omitted reviewer assignment. The verified answer includes it.",
+    "drift": "Both updated outputs include the review outcomes and the conditions for reverting to rules-based triage.",
+    "missing-sla": "The rerun’s original 0.5B answer suggested approximately one minute without evidence. The original gate withheld it because the answer lacked a citation. The new path skips generation for both models because there is no eligible numerical evidence.",
+    "unknown-topic": "No passage was retrieved, so neither path called either model."
+  }
+}

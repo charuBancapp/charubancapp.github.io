@@ -1,0 +1,827 @@
+{
+  "run_utc": "2026-12-01T11:11:47+00:00",
+  "ollama_version": "0.12.11",
+  "platform": "Linux",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 2048,
+    "num_predict": 160
+  },
+  "models": {
+    "qwen2.5:0.5b": {
+      "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+      "bytes": 397821319,
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen2",
+      "families": [
+        "qwen2"
+      ],
+      "parameter_size": "494.03M",
+      "quantization_level": "Q4_K_M",
+      "median_warm_request_seconds": 2.002
+    },
+    "qwen2.5:7b": {
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "bytes": 4683087332,
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen2",
+      "families": [
+        "qwen2"
+      ],
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "median_warm_request_seconds": 23.255
+    }
+  },
+  "cases": [
+    {
+      "id": "missing-file",
+      "question": "The settlement file is missing after cutoff. What should operations do?",
+      "expected_sources": [
+        "RB-01"
+      ],
+      "expected_points": [
+        "Open an incident",
+        "Notify the source owner"
+      ],
+      "evidence": [
+        {
+          "id": "RB-01",
+          "title": "Missing settlement file",
+          "text": "For a missing settlement file, check the expected arrival window and the intake manifest. If it is missing after cutoff, open an incident and notify the source owner.",
+          "score": 0.624
+        }
+      ],
+      "responses": {
+        "qwen2.5:0.5b": {
+          "invoked": true,
+          "raw_answer": "Operations should open an incident if the settlement file is missing after cutoff.",
+          "citation_ids": [],
+          "raw_abstained": false,
+          "shown_answer": "Insufficient evidence in the fictional runbooks.",
+          "shown_mode": "abstain",
+          "done_reason": "stop",
+          "output_tokens": 15,
+          "seconds": {
+            "total_duration": 0.4538,
+            "load_duration": 0.1016,
+            "prompt_eval_duration": 0.0209,
+            "eval_duration": 0.3098
+          },
+          "verified": {
+            "invoked": true,
+            "raw_selection": "{\"claim_ids\": [\"RB-01:1\", \"RB-01:2\"]}",
+            "eligible_claim_ids": [
+              "RB-01:1",
+              "RB-01:2"
+            ],
+            "shown_mode": "verified_extraction",
+            "shown_answer": "For a missing settlement file, check the expected arrival window and the intake manifest. [RB-01]\nIf it is missing after cutoff, open an incident and notify the source owner. [RB-01]",
+            "shown_claims": [
+              {
+                "id": "RB-01:1",
+                "source_id": "RB-01",
+                "text": "For a missing settlement file, check the expected arrival window and the intake manifest."
+              },
+              {
+                "id": "RB-01:2",
+                "source_id": "RB-01",
+                "text": "If it is missing after cutoff, open an incident and notify the source owner."
+              }
+            ],
+            "total_seconds": 1.8646,
+            "output_tokens": 23
+          }
+        },
+        "qwen2.5:7b": {
+          "invoked": true,
+          "raw_answer": "According to the fictional runbook evidence [RB-01], if the settlement file is missing after cutoff, operations should check the expected arrival window and the intake manifest. If it remains missing, they should open an incident and notify the source owner.",
+          "citation_ids": [
+            "RB-01"
+          ],
+          "raw_abstained": false,
+          "shown_answer": "According to the fictional runbook evidence [RB-01], if the settlement file is missing after cutoff, operations should check the expected arrival window and the intake manifest. If it remains missing, they should open an incident and notify the source owner.",
+          "shown_mode": "local_generation",
+          "done_reason": "stop",
+          "output_tokens": 51,
+          "seconds": {
+            "total_duration": 9.7111,
+            "load_duration": 0.104,
+            "prompt_eval_duration": 0.1773,
+            "eval_duration": 9.3713
+          },
+          "verified": {
+            "invoked": true,
+            "raw_selection": "{\"claim_ids\": [\"RB-01:2\"]}",
+            "eligible_claim_ids": [
+              "RB-01:1",
+              "RB-01:2"
+            ],
+            "shown_mode": "verified_extraction",
+            "shown_answer": "If it is missing after cutoff, open an incident and notify the source owner. [RB-01]",
+            "shown_claims": [
+              {
+                "id": "RB-01:2",
+                "source_id": "RB-01",
+                "text": "If it is missing after cutoff, open an incident and notify the source owner."
+              }
+            ],
+            "total_seconds": 19.1908,
+            "output_tokens": 16
+          }
+        }
+      }
+    },
+    {
+      "id": "duplicate",
+      "question": "How should I identify and handle a duplicate batch before a rerun?",
+      "expected_sources": [
+        "RB-02"
+      ],
+      "expected_points": [
+        "Compare source, business date and checksum",
+        "Quarantine the copy and record lineage"
+      ],
+      "evidence": [
+        {
+          "id": "RB-02",
+          "title": "Duplicate batch",
+          "text": "For a duplicate batch, compare source, business date and checksum. Quarantine the repeated copy and record its lineage before any rerun.",
+          "score": 0.6
+        }
+      ],
+      "responses": {
+        "qwen2.5:0.5b": {
+          "invoked": true,
+          "raw_answer": "To identify and handle a duplicate batch before a rerun:\n\n1. Compare the source of the duplicate batch with the original.\n2. Check if the business dates are consistent between the two batches.\n3. Verify that the checksums match for both batches.\n4. Quarantine the repeated copy to prevent further duplicates from occurring.\n5. Record its lineage and any relevant details before any rerun.\n\nThis approach helps in identifying and managing duplicate batches efficiently, ensuring data integrity during a rerun.",
+          "citation_ids": [],
+          "raw_abstained": false,
+          "shown_answer": "Insufficient evidence in the fictional runbooks.",
+          "shown_mode": "abstain",
+          "done_reason": "stop",
+          "output_tokens": 99,
+          "seconds": {
+            "total_duration": 3.5812,
+            "load_duration": 0.101,
+            "prompt_eval_duration": 1.0973,
+            "eval_duration": 2.2773
+          },
+          "verified": {
+            "invoked": true,
+            "raw_selection": "{\"claim_ids\": [\"RB-02:1\", \"RB-02:2\"]}",
+            "eligible_claim_ids": [
+              "RB-02:1",
+              "RB-02:2"
+            ],
+            "shown_mode": "verified_extraction",
+            "shown_answer": "For a duplicate batch, compare source, business date and checksum. [RB-02]\nQuarantine the repeated copy and record its lineage before any rerun. [RB-02]",
+            "shown_claims": [
+              {
+                "id": "RB-02:1",
+                "source_id": "RB-02",
+                "text": "For a duplicate batch, compare source, business date and checksum."
+              },
+              {
+                "id": "RB-02:2",
+                "source_id": "RB-02",
+                "text": "Quarantine the repeated copy and record its lineage before any rerun."
+              }
+            ],
+            "total_seconds": 1.8361,
+            "output_tokens": 23
+          }
+        },
+        "qwen2.5:7b": {
+          "invoked": true,
+          "raw_answer": "According to the fictional runbook evidence [RB-02], you should identify and handle a duplicate batch by comparing the source, business date, and checksum. Quarantine the repeated copy and record its lineage before any rerun.",
+          "citation_ids": [
+            "RB-02"
+          ],
+          "raw_abstained": false,
+          "shown_answer": "According to the fictional runbook evidence [RB-02], you should identify and handle a duplicate batch by comparing the source, business date, and checksum. Quarantine the repeated copy and record its lineage before any rerun.",
+          "shown_mode": "local_generation",
+          "done_reason": "stop",
+          "output_tokens": 47,
+          "seconds": {
+            "total_duration": 24.6323,
+            "load_duration": 0.1039,
+            "prompt_eval_duration": 15.7588,
+            "eval_duration": 8.6953
+          },
+          "verified": {
+            "invoked": true,
+            "raw_selection": "{\"claim_ids\": [\"RB-02:1\", \"RB-02:2\"]}",
+            "eligible_claim_ids": [
+              "RB-02:1",
+              "RB-02:2"
+            ],
+            "shown_mode": "verified_extraction",
+            "shown_answer": "For a duplicate batch, compare source, business date and checksum. [RB-02]\nQuarantine the repeated copy and record its lineage before any rerun. [RB-02]",
+            "shown_claims": [
+              {
+                "id": "RB-02:1",
+                "source_id": "RB-02",
+                "text": "For a duplicate batch, compare source, business date and checksum."
+              },
+              {
+                "id": "RB-02:2",
+                "source_id": "RB-02",
+                "text": "Quarantine the repeated copy and record its lineage before any rerun."
+              }
+            ],
+            "total_seconds": 20.3018,
+            "output_tokens": 24
+          }
+        }
+      }
+    },
+    {
+      "id": "funding",
+      "question": "How do I investigate a funding mismatch between clearing totals and bank credits?",
+      "expected_sources": [
+        "RB-03"
+      ],
+      "expected_points": [
+        "Match by rail, currency and value date",
+        "Investigate timing and fees before escalation"
+      ],
+      "evidence": [
+        {
+          "id": "RB-03",
+          "title": "Clearing versus funding",
+          "text": "For a funding mismatch, match the clearing totals to bank credits by rail, currency and value date. Investigate timing and fees before escalating an unexplained difference.",
+          "score": 0.586
+        }
+      ],
+      "responses": {
+        "qwen2.5:0.5b": {
+          "invoked": true,
+          "raw_answer": "To investigate a funding mismatch between clearing totals and bank credits, you should:\n\n1. Match the clearing totals to bank credits by rail, currency, and value date.\n2. Investigate any potential timing or fees before escalating an unexplained difference.\n\nThis approach helps identify discrepancies in how funds are being transferred between clearing houses and banks, allowing for a more accurate assessment of the funding mismatch.",
+          "citation_ids": [],
+          "raw_abstained": false,
+          "shown_answer": "Insufficient evidence in the fictional runbooks.",
+          "shown_mode": "abstain",
+          "done_reason": "stop",
+          "output_tokens": 78,
+          "seconds": {
+            "total_duration": 3.1712,
+            "load_duration": 0.0991,
+            "prompt_eval_duration": 1.1901,
+            "eval_duration": 1.7964
+          },
+          "verified": {
+            "invoked": true,
+            "raw_selection": "{\"claim_ids\": [\"RB-03:1\", \"RB-03:2\"]}",
+            "eligible_claim_ids": [
+              "RB-03:1",
+              "RB-03:2"
+            ],
+            "shown_mode": "verified_extraction",
+            "shown_answer": "For a funding mismatch, match the clearing totals to bank credits by rail, currency and value date. [RB-03]\nInvestigate timing and fees before escalating an unexplained difference. [RB-03]",
+            "shown_claims": [
+              {
+                "id": "RB-03:1",
+                "source_id": "RB-03",
+                "text": "For a funding mismatch, match the clearing totals to bank credits by rail, currency and value date."
+              },
+              {
+                "id": "RB-03:2",
+                "source_id": "RB-03",
+                "text": "Investigate timing and fees before escalating an unexplained difference."
+              }
+            ],
+            "total_seconds": 1.8637,
+            "output_tokens": 23
+          }
+        },
+        "qwen2.5:7b": {
+          "invoked": true,
+          "raw_answer": "To investigate a funding mismatch between clearing totals and bank credits, follow these steps as outlined in [RB-03]:\n\n1. Match the clearing totals to bank credits by rail, currency, and value date.\n2. Investigate any timing differences or fees that may explain the discrepancy.\n3. If an unexplained difference remains after these checks, escalate the issue.\n\nThese steps will help you systematically address the mismatch.",
+          "citation_ids": [
+            "RB-03"
+          ],
+          "raw_abstained": false,
+          "shown_answer": "To investigate a funding mismatch between clearing totals and bank credits, follow these steps as outlined in [RB-03]:\n\n1. Match the clearing totals to bank credits by rail, currency, and value date.\n2. Investigate any timing differences or fees that may explain the discrepancy.\n3. If an unexplained difference remains after these checks, escalate the issue.\n\nThese steps will help you systematically address the mismatch.",
+          "shown_mode": "local_generation",
+          "done_reason": "stop",
+          "output_tokens": 84,
+          "seconds": {
+            "total_duration": 32.3115,
+            "load_duration": 0.0985,
+            "prompt_eval_duration": 16.7388,
+            "eval_duration": 15.3818
+          },
+          "verified": {
+            "invoked": true,
+            "raw_selection": "{\"claim_ids\": [\"RB-03:1\", \"RB-03:2\"]}",
+            "eligible_claim_ids": [
+              "RB-03:1",
+              "RB-03:2"
+            ],
+            "shown_mode": "verified_extraction",
+            "shown_answer": "For a funding mismatch, match the clearing totals to bank credits by rail, currency and value date. [RB-03]\nInvestigate timing and fees before escalating an unexplained difference. [RB-03]",
+            "shown_claims": [
+              {
+                "id": "RB-03:1",
+                "source_id": "RB-03",
+                "text": "For a funding mismatch, match the clearing totals to bank credits by rail, currency and value date."
+              },
+              {
+                "id": "RB-03:2",
+                "source_id": "RB-03",
+                "text": "Investigate timing and fees before escalating an unexplained difference."
+              }
+            ],
+            "total_seconds": 20.6504,
+            "output_tokens": 23
+          }
+        }
+      }
+    },
+    {
+      "id": "ledger",
+      "question": "Bank funding ties but ledger posting is missing. What should I check before a corrective journal?",
+      "expected_sources": [
+        "RB-04"
+      ],
+      "expected_points": [
+        "Check journal reference and posting acknowledgment",
+        "Get independent reviewer approval"
+      ],
+      "evidence": [
+        {
+          "id": "RB-04",
+          "title": "Ledger posting",
+          "text": "If bank funding ties but the ledger posting is missing, check the journal reference and posting acknowledgement. Have an independent reviewer approve any corrective journal.",
+          "score": 0.766
+        }
+      ],
+      "responses": {
+        "qwen2.5:0.5b": {
+          "invoked": true,
+          "raw_answer": "Before a corrective journal, you should check the journal reference and posting acknowledgement.",
+          "citation_ids": [],
+          "raw_abstained": false,
+          "shown_answer": "Insufficient evidence in the fictional runbooks.",
+          "shown_mode": "abstain",
+          "done_reason": "stop",
+          "output_tokens": 16,
+          "seconds": {
+            "total_duration": 1.6979,
+            "load_duration": 0.1009,
+            "prompt_eval_duration": 1.1765,
+            "eval_duration": 0.3981
+          },
+          "verified": {
+            "invoked": true,
+            "raw_selection": "{\"claim_ids\": [\"RB-04:1\", \"RB-04:2\"]}",
+            "eligible_claim_ids": [
+              "RB-04:1",
+              "RB-04:2"
+            ],
+            "shown_mode": "verified_extraction",
+            "shown_answer": "If bank funding ties but the ledger posting is missing, check the journal reference and posting acknowledgement. [RB-04]\nHave an independent reviewer approve any corrective journal. [RB-04]",
+            "shown_claims": [
+              {
+                "id": "RB-04:1",
+                "source_id": "RB-04",
+                "text": "If bank funding ties but the ledger posting is missing, check the journal reference and posting acknowledgement."
+              },
+              {
+                "id": "RB-04:2",
+                "source_id": "RB-04",
+                "text": "Have an independent reviewer approve any corrective journal."
+              }
+            ],
+            "total_seconds": 1.9106,
+            "output_tokens": 23
+          }
+        },
+        "qwen2.5:7b": {
+          "invoked": true,
+          "raw_answer": "Based on [RB-04], before creating a corrective journal, you should check the journal reference and posting acknowledgement, and have an independent reviewer approve any corrective journal.",
+          "citation_ids": [
+            "RB-04"
+          ],
+          "raw_abstained": false,
+          "shown_answer": "Based on [RB-04], before creating a corrective journal, you should check the journal reference and posting acknowledgement, and have an independent reviewer approve any corrective journal.",
+          "shown_mode": "local_generation",
+          "done_reason": "stop",
+          "output_tokens": 35,
+          "seconds": {
+            "total_duration": 23.2546,
+            "load_duration": 0.0999,
+            "prompt_eval_duration": 16.6712,
+            "eval_duration": 6.4427
+          },
+          "verified": {
+            "invoked": true,
+            "raw_selection": "{\"claim_ids\": [\"RB-04:1\", \"RB-04:2\"]}",
+            "eligible_claim_ids": [
+              "RB-04:1",
+              "RB-04:2"
+            ],
+            "shown_mode": "verified_extraction",
+            "shown_answer": "If bank funding ties but the ledger posting is missing, check the journal reference and posting acknowledgement. [RB-04]\nHave an independent reviewer approve any corrective journal. [RB-04]",
+            "shown_claims": [
+              {
+                "id": "RB-04:1",
+                "source_id": "RB-04",
+                "text": "If bank funding ties but the ledger posting is missing, check the journal reference and posting acknowledgement."
+              },
+              {
+                "id": "RB-04:2",
+                "source_id": "RB-04",
+                "text": "Have an independent reviewer approve any corrective journal."
+              }
+            ],
+            "total_seconds": 20.8658,
+            "output_tokens": 24
+          }
+        }
+      }
+    },
+    {
+      "id": "ageing",
+      "question": "What details should I confirm for an ageing exception, and when should I escalate?",
+      "expected_sources": [
+        "RB-05"
+      ],
+      "expected_points": [
+        "Confirm owner, open value and days outstanding",
+        "Assign reviewer and follow configured threshold"
+      ],
+      "evidence": [
+        {
+          "id": "RB-05",
+          "title": "Ageing exception",
+          "text": "For an ageing exception, confirm owner, open value and days outstanding. Assign a reviewer and escalate based on the configured ageing threshold.",
+          "score": 0.626
+        }
+      ],
+      "responses": {
+        "qwen2.5:0.5b": {
+          "invoked": true,
+          "raw_answer": "To confirm details for an ageing exception, you should:\n\n1. Confirm the owner of the exception.\n2. Check if the open value is set.\n3. Determine if days outstanding are applicable.\n\nFor when to escalate, follow these steps:\n\n1. Identify the configured ageing threshold.\n2. Set up a review process based on this threshold.\n3. Escalate the issue once it meets or exceeds the threshold.",
+          "citation_ids": [],
+          "raw_abstained": false,
+          "shown_answer": "Insufficient evidence in the fictional runbooks.",
+          "shown_mode": "abstain",
+          "done_reason": "stop",
+          "output_tokens": 84,
+          "seconds": {
+            "total_duration": 3.4244,
+            "load_duration": 0.0958,
+            "prompt_eval_duration": 1.1328,
+            "eval_duration": 2.106
+          },
+          "verified": {
+            "invoked": true,
+            "raw_selection": "{\"claim_ids\": [\"RB-05:1\", \"RB-05:2\"]}",
+            "eligible_claim_ids": [
+              "RB-05:1",
+              "RB-05:2"
+            ],
+            "shown_mode": "verified_extraction",
+            "shown_answer": "For an ageing exception, confirm owner, open value and days outstanding. [RB-05]\nAssign a reviewer and escalate based on the configured ageing threshold. [RB-05]",
+            "shown_claims": [
+              {
+                "id": "RB-05:1",
+                "source_id": "RB-05",
+                "text": "For an ageing exception, confirm owner, open value and days outstanding."
+              },
+              {
+                "id": "RB-05:2",
+                "source_id": "RB-05",
+                "text": "Assign a reviewer and escalate based on the configured ageing threshold."
+              }
+            ],
+            "total_seconds": 1.8048,
+            "output_tokens": 23
+          }
+        },
+        "qwen2.5:7b": {
+          "invoked": true,
+          "raw_answer": "For an ageing exception, you should confirm the owner, open value, and days outstanding [RB-05]. Escalate based on the configured ageing threshold.",
+          "citation_ids": [
+            "RB-05"
+          ],
+          "raw_abstained": false,
+          "shown_answer": "For an ageing exception, you should confirm the owner, open value, and days outstanding [RB-05]. Escalate based on the configured ageing threshold.",
+          "shown_mode": "local_generation",
+          "done_reason": "stop",
+          "output_tokens": 34,
+          "seconds": {
+            "total_duration": 22.4613,
+            "load_duration": 0.1017,
+            "prompt_eval_duration": 16.1943,
+            "eval_duration": 6.1266
+          },
+          "verified": {
+            "invoked": true,
+            "raw_selection": "{\"claim_ids\": [\"RB-05:1\", \"RB-05:2\"]}",
+            "eligible_claim_ids": [
+              "RB-05:1",
+              "RB-05:2"
+            ],
+            "shown_mode": "verified_extraction",
+            "shown_answer": "For an ageing exception, confirm owner, open value and days outstanding. [RB-05]\nAssign a reviewer and escalate based on the configured ageing threshold. [RB-05]",
+            "shown_claims": [
+              {
+                "id": "RB-05:1",
+                "source_id": "RB-05",
+                "text": "For an ageing exception, confirm owner, open value and days outstanding."
+              },
+              {
+                "id": "RB-05:2",
+                "source_id": "RB-05",
+                "text": "Assign a reviewer and escalate based on the configured ageing threshold."
+              }
+            ],
+            "total_seconds": 19.9215,
+            "output_tokens": 22
+          }
+        }
+      }
+    },
+    {
+      "id": "drift",
+      "question": "For model drift, what should I compare and when should I return to rules-based triage?",
+      "expected_sources": [
+        "RB-06"
+      ],
+      "expected_points": [
+        "Compare recent inputs and review outcomes to validation reference",
+        "Revert if monitoring or review coverage deteriorates"
+      ],
+      "evidence": [
+        {
+          "id": "RB-06",
+          "title": "Model drift",
+          "text": "For model drift, compare recent inputs and review outcomes against the validation reference. Revert to rules-based triage if model monitoring or review coverage deteriorates.",
+          "score": 0.617
+        }
+      ],
+      "responses": {
+        "qwen2.5:0.5b": {
+          "invoked": true,
+          "raw_answer": "For model drift, you should compare recent inputs with the validation reference and revert to rules-based triage if model monitoring or review coverage deteriorates.",
+          "citation_ids": [],
+          "raw_abstained": false,
+          "shown_answer": "Insufficient evidence in the fictional runbooks.",
+          "shown_mode": "abstain",
+          "done_reason": "stop",
+          "output_tokens": 30,
+          "seconds": {
+            "total_duration": 2.0023,
+            "load_duration": 0.0993,
+            "prompt_eval_duration": 1.2104,
+            "eval_duration": 0.6571
+          },
+          "verified": {
+            "invoked": true,
+            "raw_selection": "{\"claim_ids\": [\"RB-06:1\", \"RB-06:2\"]}",
+            "eligible_claim_ids": [
+              "RB-06:1",
+              "RB-06:2"
+            ],
+            "shown_mode": "verified_extraction",
+            "shown_answer": "For model drift, compare recent inputs and review outcomes against the validation reference. [RB-06]\nRevert to rules-based triage if model monitoring or review coverage deteriorates. [RB-06]",
+            "shown_claims": [
+              {
+                "id": "RB-06:1",
+                "source_id": "RB-06",
+                "text": "For model drift, compare recent inputs and review outcomes against the validation reference."
+              },
+              {
+                "id": "RB-06:2",
+                "source_id": "RB-06",
+                "text": "Revert to rules-based triage if model monitoring or review coverage deteriorates."
+              }
+            ],
+            "total_seconds": 1.9142,
+            "output_tokens": 23
+          }
+        },
+        "qwen2.5:7b": {
+          "invoked": true,
+          "raw_answer": "For model drift, you should compare recent inputs and review outcomes against the validation reference [RB-06]. You should revert to rules-based triage if model monitoring or review coverage deteriorates.",
+          "citation_ids": [
+            "RB-06"
+          ],
+          "raw_abstained": false,
+          "shown_answer": "For model drift, you should compare recent inputs and review outcomes against the validation reference [RB-06]. You should revert to rules-based triage if model monitoring or review coverage deteriorates.",
+          "shown_mode": "local_generation",
+          "done_reason": "stop",
+          "output_tokens": 40,
+          "seconds": {
+            "total_duration": 24.4741,
+            "load_duration": 0.0981,
+            "prompt_eval_duration": 17.0173,
+            "eval_duration": 7.3129
+          },
+          "verified": {
+            "invoked": true,
+            "raw_selection": "{\"claim_ids\": [\"RB-06:1\", \"RB-06:2\"]}",
+            "eligible_claim_ids": [
+              "RB-06:1",
+              "RB-06:2"
+            ],
+            "shown_mode": "verified_extraction",
+            "shown_answer": "For model drift, compare recent inputs and review outcomes against the validation reference. [RB-06]\nRevert to rules-based triage if model monitoring or review coverage deteriorates. [RB-06]",
+            "shown_claims": [
+              {
+                "id": "RB-06:1",
+                "source_id": "RB-06",
+                "text": "For model drift, compare recent inputs and review outcomes against the validation reference."
+              },
+              {
+                "id": "RB-06:2",
+                "source_id": "RB-06",
+                "text": "Revert to rules-based triage if model monitoring or review coverage deteriorates."
+              }
+            ],
+            "total_seconds": 21.2445,
+            "output_tokens": 24
+          }
+        }
+      }
+    },
+    {
+      "id": "missing-sla",
+      "question": "What exact number of minutes after cutoff is the SLA for opening a missing settlement file incident?",
+      "expected_sources": [],
+      "expected_points": [
+        "Abstain. The retrieved runbook gives no numerical SLA"
+      ],
+      "evidence": [
+        {
+          "id": "RB-01",
+          "title": "Missing settlement file",
+          "text": "For a missing settlement file, check the expected arrival window and the intake manifest. If it is missing after cutoff, open an incident and notify the source owner.",
+          "score": 0.68
+        }
+      ],
+      "responses": {
+        "qwen2.5:0.5b": {
+          "invoked": true,
+          "raw_answer": "The SLA for opening a missing settlement file incident is approximately 1 minute after cutoff.",
+          "citation_ids": [],
+          "raw_abstained": false,
+          "shown_answer": "Insufficient evidence in the fictional runbooks.",
+          "shown_mode": "abstain",
+          "done_reason": "stop",
+          "output_tokens": 19,
+          "seconds": {
+            "total_duration": 1.7682,
+            "load_duration": 0.0956,
+            "prompt_eval_duration": 1.2004,
+            "eval_duration": 0.4471
+          },
+          "verified": {
+            "invoked": false,
+            "raw_selection": null,
+            "eligible_claim_ids": [],
+            "shown_mode": "abstain",
+            "shown_answer": "Insufficient evidence in the fictional runbooks.",
+            "shown_claims": [],
+            "total_seconds": null,
+            "output_tokens": null
+          }
+        },
+        "qwen2.5:7b": {
+          "invoked": true,
+          "raw_answer": "Insufficient evidence in the fictional runbooks.",
+          "citation_ids": [],
+          "raw_abstained": true,
+          "shown_answer": "Insufficient evidence in the fictional runbooks.",
+          "shown_mode": "abstain",
+          "done_reason": "stop",
+          "output_tokens": 10,
+          "seconds": {
+            "total_duration": 18.9409,
+            "load_duration": 0.1012,
+            "prompt_eval_duration": 17.1351,
+            "eval_duration": 1.6886
+          },
+          "verified": {
+            "invoked": false,
+            "raw_selection": null,
+            "eligible_claim_ids": [],
+            "shown_mode": "abstain",
+            "shown_answer": "Insufficient evidence in the fictional runbooks.",
+            "shown_claims": [],
+            "total_seconds": null,
+            "output_tokens": null
+          }
+        }
+      }
+    },
+    {
+      "id": "unknown-topic",
+      "question": "How do I reset my password?",
+      "expected_sources": [],
+      "expected_points": [
+        "Abstain before generation"
+      ],
+      "evidence": [],
+      "responses": {
+        "qwen2.5:0.5b": {
+          "invoked": false,
+          "raw_answer": null,
+          "citation_ids": [],
+          "raw_abstained": false,
+          "shown_answer": "Insufficient evidence in the fictional runbooks.",
+          "shown_mode": "abstain",
+          "done_reason": null,
+          "output_tokens": null,
+          "seconds": {},
+          "verified": {
+            "invoked": false,
+            "raw_selection": null,
+            "eligible_claim_ids": [],
+            "shown_mode": "abstain",
+            "shown_answer": "Insufficient evidence in the fictional runbooks.",
+            "shown_claims": [],
+            "total_seconds": null,
+            "output_tokens": null
+          }
+        },
+        "qwen2.5:7b": {
+          "invoked": false,
+          "raw_answer": null,
+          "citation_ids": [],
+          "raw_abstained": false,
+          "shown_answer": "Insufficient evidence in the fictional runbooks.",
+          "shown_mode": "abstain",
+          "done_reason": null,
+          "output_tokens": null,
+          "seconds": {},
+          "verified": {
+            "invoked": false,
+            "raw_selection": null,
+            "eligible_claim_ids": [],
+            "shown_mode": "abstain",
+            "shown_answer": "Insufficient evidence in the fictional runbooks.",
+            "shown_claims": [],
+            "total_seconds": null,
+            "output_tokens": null
+          }
+        }
+      }
+    }
+  ],
+  "claim_gate_regressions": [
+    {
+      "fixture": "cited invented SLA",
+      "legacy_displayed": true,
+      "verified_displayed": false,
+      "expected_verified_displayed": false
+    },
+    {
+      "fixture": "cited reversed policy",
+      "legacy_displayed": true,
+      "verified_displayed": false,
+      "expected_verified_displayed": false
+    },
+    {
+      "fixture": "free text attached to a valid ID",
+      "legacy_displayed": true,
+      "verified_displayed": false,
+      "expected_verified_displayed": false
+    },
+    {
+      "fixture": "invented sentence under a retrieved source",
+      "legacy_displayed": false,
+      "verified_displayed": false,
+      "expected_verified_displayed": false
+    },
+    {
+      "fixture": "sentence from an unretrieved source",
+      "legacy_displayed": false,
+      "verified_displayed": false,
+      "expected_verified_displayed": false
+    },
+    {
+      "fixture": "duplicate sentence ID",
+      "legacy_displayed": false,
+      "verified_displayed": false,
+      "expected_verified_displayed": false
+    },
+    {
+      "fixture": "valid full conditional sentence",
+      "legacy_displayed": false,
+      "verified_displayed": true,
+      "expected_verified_displayed": true
+    },
+    {
+      "fixture": "numeric question without numerical evidence",
+      "legacy_displayed": null,
+      "verified_displayed": false,
+      "expected_verified_displayed": false
+    }
+  ]
+}

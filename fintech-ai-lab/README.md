@@ -38,22 +38,23 @@ Logistic regression and histogram gradient boosting compete against a prevalence
 
 ## 2. Runbook assistant with RAG
 
-TF-IDF retrieves up to three relevant runbooks. Retrieval mode prints passages and source IDs directly. An out-of-scope query abstains. An installed Ollama model adds a generation stage using only retrieved excerpts in its context. The response must cite source IDs present in those excerpts. This check verifies the cited IDs. A reviewer must still verify the claims against the source text.
+TF-IDF retrieves up to three relevant runbooks. Retrieval mode prints passages and source IDs directly. With Ollama, the model selects sentence IDs through a constrained JSON schema. The application validates the IDs and renders complete, verbatim source sentences with citations. Unsupported free text, malformed selections, and unknown IDs cannot become displayed claims. The application skips generation when retrieval is empty or an exact duration has no matching numerical evidence. Source-level support is enforced by construction. Passage relevance, answer completeness and source authority remain distinct evaluation questions.
 
 ```sh
 # Ollama must already be running. Select a model shown by ollama list.
 python runbook_rag.py "What should I do about a missing settlement file?" --model YOUR_LOCAL_MODEL
 ```
 
-The [recorded Ollama benchmark](ollama-results.json) compares Qwen2.5 0.5B with Qwen2.5 7B on the same eight questions. It records the raw answer, retrieved evidence, citations, display decision, token count and warm timing. The [answer review](ollama-review.json) checks completeness and grounding separately from the citation gate. The public comparison shows every answer beside its source.
+The [paired Ollama benchmark](ollama-claim-results.json) runs both versions of the pipeline with Qwen2.5 0.5B and 7B on the same eight questions. The [per-answer review](ollama-claim-review.json) tracks completeness and source support. The [initial model comparison](ollama-results.json) is also available.
 
 ```sh
 ollama pull qwen2.5:0.5b
 ollama pull qwen2.5:7b
+python test_claim_gate.py
 python benchmark_rag.py --output my-ollama-results.json
 ```
 
-Six prompts have an answer in the runbooks. The SLA prompt retrieves a relevant passage that lacks a numerical answer. The unrelated prompt stops before inference and is excluded from model timing. Models share a 2,048-token context, 160-token output cap, temperature zero and seed 42. One warm-up request per model is excluded. The content score checks both rubric points and any material unsupported claims. Citation IDs are scored separately. The recorded timings describe one GitHub Actions CPU run with fictional data.
+Six prompts have an answer in the runbooks. The SLA prompt retrieves a relevant passage that lacks a numerical answer. The unrelated prompt stops before inference. Models share a 2,048-token context, 160-token output cap, temperature zero and seed 42. One warm-up request per model is excluded. The comparison uses the six answerable cases for its timing medians. Add a deterministic fixture for any citation failure that should stay fixed. Use the manual Ollama RAG benchmark workflow after material changes to retrieval, generation or claim selection.
 
 ## 3. Million-row settlement analytics
 

@@ -2,6 +2,7 @@
 from html import escape
 from pathlib import Path
 import json
+from statistics import median
 
 LAB = Path(__file__).resolve().parent
 REPO = "https://github.com/charuBancapp/charubancapp.github.io"
@@ -82,6 +83,57 @@ def render_ollama():
 </section>"""
 
 
+def render_claim_verification():
+    run = load("ollama-claim-results.json")
+    review = load("ollama-claim-review.json")
+    cases = run["cases"]
+    answerable = [case for case in cases if case["expected_sources"]]
+    count = len(answerable)
+    rows = []
+    for model in run["models"]:
+        responses = [case["responses"][model] for case in answerable]
+        before = sum(item["shown_mode"] == "local_generation" for item in responses)
+        after = sum(item["verified"]["shown_mode"] == "verified_extraction" for item in responses)
+        full = review["complete_and_cited"][model]
+        legacy_time = median(item["seconds"]["total_duration"] for item in responses)
+        updated_time = median(item["verified"]["total_seconds"] for item in responses)
+        rows.append((model, f"{before}/{count} → {after}/{count}",
+                     f"{full['before']}/{count} → {full['after']}/{count}",
+                     f"{legacy_time:.2f} s → {updated_time:.2f} s"))
+    scorecard = table(("Model", "Cited answers shown", "Complete, supported and cited", "Median request"),
+                      rows, "Original to verified results")
+    examples = []
+    for case in cases:
+        panels = []
+        for model, response in case["responses"].items():
+            baseline = response["shown_answer"]
+            raw = response["raw_answer"]
+            withheld = (f'<p class="raw-answer"><strong>Withheld model draft</strong><br>{escape(raw)}</p>'
+                        if raw and raw != baseline else "")
+            updated = response["verified"]["shown_answer"]
+            panels.append(f'''<div class="model-answer"><h3>{escape(model)}</h3>
+<p class="raw-answer"><strong>Before</strong><br>{escape(baseline)}</p>{withheld}
+<p class="raw-answer"><strong>After</strong><br>{escape(updated)}</p></div>''')
+        documents = "".join(f"<li><strong>{escape(item['id'])}</strong> {escape(item['text'])}</li>"
+                            for item in case["evidence"])
+        evidence = f"<ul>{documents}</ul>" if documents else "<p>No passage met the retrieval threshold.</p>"
+        examples.append(f"<details><summary>{escape(case['question'])}</summary>{evidence}"
+                        f"<p>{escape(review['notes'][case['id']])}</p>"
+                        f'<div class="model-pair">{"".join(panels)}</div></details>')
+    fixtures = run["claim_gate_regressions"]
+    passes = sum(item["verified_displayed"] == item["expected_verified_displayed"] for item in fixtures)
+    return f'''<section id="claim-verification"><h2>Claim-level citation verification</h2>
+<p>The updated Ollama path selects sentence IDs from retrieved passages. The app validates each ID and prints the exact source sentence with its citation. When no passage is retrieved, or a question asks for an exact duration absent from the evidence, the app abstains before generation.</p>
+{scorecard}
+<p>The paired run used both Qwen2.5 models on the same six answerable questions, with the same runbooks, settings and GitHub Actions CPU runner. The table reports original → verified results. The completeness score checks both required points, factual support and the expected citation.</p>
+<p>The original 7B answer for an ageing exception cited the right runbook but omitted reviewer assignment. The verified answer includes it. The original 0.5B draft invented a one-minute SLA during this rerun. Both verified paths abstained without invoking a model.</p>
+<p>All {passes} of {len(fixtures)} regression fixtures passed. The original gate accepted invented or reversed wording when it carried a real citation. The verified path rejects such text and displays only approved source sentences. A model can still select an incomplete or irrelevant passage, so relevance and coverage are scored separately.</p>
+<h3>Read the original and verified answers</h3>
+{"".join(examples)}
+<div class="links">{link('ollama-claim-results.json', 'Raw paired results')}{link('ollama-claim-review.json', 'Answer review')}{link('test_claim_gate.py', 'Regression tests')}<a href="{escape(review['run_url'], quote=True)}">Ollama benchmark run</a></div>
+</section>'''
+
+
 def render():
     ml, analytics, rag = (load(name) for name in (
         "model-results.json", "analytics-results.json", "rag-results.json"
@@ -157,7 +209,7 @@ footer {{ border-top:1px solid var(--line); padding-block:1.4rem; }}
 </style>
 </head>
 <body>
-<header><nav class="wrap" aria-label="Project navigation"><a href="./">Technology profile</a><a href="#ml">Predictive ML</a><a href="#rag">Runbook RAG</a><a href="#ollama">Ollama benchmark</a><a href="#analytics">Settlement analytics</a></nav></header>
+<header><nav class="wrap" aria-label="Project navigation"><a href="./">Technology profile</a><a href="#ml">Predictive ML</a><a href="#rag">Runbook RAG</a><a href="#claim-verification">Claim verification</a><a href="#analytics">Settlement analytics</a></nav></header>
 <main class="wrap">
 <div class="hero"><h1>Fintech AI &amp; data lab</h1>
 <p>Charu Shukla Badeka · Three experiments in applying AI and analytical systems to payments operations. The code is AI-assisted, and the data and runbooks are fictional.</p>
@@ -174,10 +226,11 @@ footer {{ border-top:1px solid var(--line); padding-block:1.4rem; }}
 <div class="links">{link('settlement_ml.py', 'View model code')}{link('model-results.json', 'View full results')}</div>
 </section>
 <section id="rag"><h2>Runbook assistant with RAG</h2>
-<p>Retrieval ranks fictional runbook passages and displays their source IDs. The examples below show retrieval without generation. <a href="#ollama">See how two real Ollama models answered from the retrieved evidence.</a></p>
+<p>Retrieval ranks fictional runbook passages and displays their source IDs. The examples below show retrieval without generation. <a href="#claim-verification">Compare the original and verified Ollama answers.</a></p>
 {questions}
 <div class="links">{link('runbook_rag.py', 'View RAG code')}{link('rag-results.json', 'View retrieval results')}</div>
 </section>
+{render_claim_verification()}
 {render_ollama()}
 <section id="analytics"><h2>Million-row settlement analytics</h2>
 <p>The pipeline generated {analytics['rows_generated']:,} events across {analytics['partitions']} daily Parquet partitions. DuckDB SQL and Polars lazy streaming queried the final half of the dates, starting {analytics['first_selected_day']}, and returned identical totals for all three rails.</p>
