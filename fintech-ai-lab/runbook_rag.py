@@ -19,22 +19,19 @@ ABSTAIN = "Insufficient evidence in the fictional runbooks."
 TOKEN = re.compile(r"\[RB-\d{2}\]")
 
 
-def answer(question, model=None):
+def retrieve(question):
     vectorizer = TfidfVectorizer(stop_words="english", ngram_range=(1, 2))
     index = vectorizer.fit_transform([f"{title} {body}" for title, body in RUNBOOKS.values()])
     relevance = (index @ vectorizer.transform([question]).T).toarray().ravel()
-    evidence = [
+    return [
         {"id": key, "title": title, "text": body, "score": round(float(score), 3)}
         for key, (title, body), score in sorted(
             zip(RUNBOOKS, RUNBOOKS.values(), relevance), key=lambda item: -item[2]
         ) if score >= .17
     ][:3]
-    if not evidence:
-        return {"mode": "abstain", "answer": ABSTAIN, "evidence": []}
-    if model is None:
-        return {"mode": "retrieval", "answer": " ".join(
-            f"[{item['id']}] {item['text']}" for item in evidence
-        ), "evidence": evidence}
+
+
+def generate(question, evidence, model, options=None):
     request = Request("http://127.0.0.1:11434/api/generate", data=json.dumps({
         "model": model, "stream": False,
         "system": (
@@ -43,15 +40,30 @@ def answer(question, model=None):
             f"If the evidence is insufficient, reply exactly: {ABSTAIN}"
         ),
         "prompt": json.dumps({"question": question, "evidence": evidence}, ensure_ascii=False),
-        "options": {"temperature": 0},
+        "options": {"temperature": 0, **(options or {})},
     }).encode("utf-8"), headers={"Content-Type": "application/json"})
     with urlopen(request, timeout=120) as response:
-        generated = json.load(response)["response"].strip()
+        return json.load(response)
+
+
+def apply_citation_gate(generated, evidence, model):
     references = set(TOKEN.findall(generated))
     allowed = {f"[{item['id']}]" for item in evidence}
     if not references or not references <= allowed:
         return {"mode": "abstain", "answer": ABSTAIN, "evidence": evidence}
     return {"mode": "local_generation", "model": model, "answer": generated, "evidence": evidence}
+
+
+def answer(question, model=None):
+    evidence = retrieve(question)
+    if not evidence:
+        return {"mode": "abstain", "answer": ABSTAIN, "evidence": []}
+    if model is None:
+        return {"mode": "retrieval", "answer": " ".join(
+            f"[{item['id']}] {item['text']}" for item in evidence
+        ), "evidence": evidence}
+    result = generate(question, evidence, model)
+    return apply_citation_gate(result["response"].strip(), evidence, model)
 
 
 if __name__ == "__main__":
