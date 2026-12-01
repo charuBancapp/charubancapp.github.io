@@ -128,24 +128,62 @@ footer { border-block-start: 1px solid var(--line); border-block-end: 0; color: 
 .demo-controls details { max-width: 100%; }
 .inputs { min-width: 300px; margin: .4rem 0 0; }
 .inputs th, .inputs td { padding-inline: .55rem; }
+
+:root {
+  color-scheme: dark;
+  --bg: #0b1420;
+  --panel: #111f2e;
+  --ink: #eff5fb;
+  --muted: #b2c1d0;
+  --line: #2b4155;
+  --accent: #82e3d4;
+  --serif: system-ui, sans-serif;
+}
+body > header { background: #0b1420; }
+.hero { align-items: center; padding-block: clamp(3rem, 7vw, 6rem); }
+.hero h1 { font-weight: 740; letter-spacing: -.065em; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; margin-top: 1.6rem; }
+.primary-link { background: var(--accent); color: #0b1420; padding: .55rem .9rem; border-radius: .35rem; text-decoration: none; }
+.primary-link:hover { background: #baf2e9; color: #0b1420; }
+.hero-aside { padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-top: 2px solid var(--accent); background: var(--panel); border-radius: .5rem; }
+.hero-portrait { display: block; width: min(100%, 10rem); height: auto; margin: 0 0 1rem; border-radius: .35rem; }
+.hero-aside ul { padding: 0; margin: .8rem 0 0; list-style: none; }
+.hero-aside li { padding: .55rem 0; border-top: 1px solid var(--line); }
+.hero-aside li:last-child { padding-bottom: 0; }
+.hero-aside li a { font-family: var(--mono); font-size: .875rem; }
+.platform-grid { gap: .8rem; }
+.platform-grid > div, .demo, .matrix-scroll { background: var(--panel); border: 1px solid var(--line); border-radius: .5rem; }
+.platform-grid > div { padding: 1.1rem; }
+.matrix thead, .process-flow li { background: #162638; }
+.matrix tr:nth-child(even) { background: #142334; }
+.process-flow { border-radius: .5rem; overflow: hidden; }
+.review { color: #ffc78e; }
+.waiting { color: #c2bbff; }
+button:hover { background: var(--accent); color: #0b1420; }
 </style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap">
 <a class="brand" href="#top"><span aria-hidden="true">CSB</span>Charu Shukla Badeka</a>
-<nav aria-label="Main navigation"><a href="#platform">Platform</a><a href="#work">Reconciliation</a><a href="#demo">Example</a><a href="#career">Background</a><a href="#contact">Links</a></nav>
+<nav aria-label="Main navigation"><a href="#platform">Platform</a><a href="#work">Reconciliation</a><a href="#demo">Example</a><a href="#career">Background</a><a href="#board">Board profile</a><a href="#contact">Links</a></nav>
 </div></header>
 <main id="main">
 <section class="wrap hero" aria-labelledby="hero-title">
   <div>
     <p class="kicker">Co-founder &amp; Head of Technology</p>
     <h1 id="hero-title">Charu Shukla<br>Badeka</h1>
-    <p class="lead">I design fintech automation platforms from scratch. I work across finance, operations and engineering to turn a financial process into data contracts, executable rules, approval workflows and reporting that ties back to the source.</p>
+    <p class="lead">I lead the design and delivery of Reconsyde at Bancapp Automation. I work across finance, operations and engineering to build banking automation with traceable data, reconciliation rules and approval controls.</p>
+    <div class="hero-actions"><a class="action primary-link" href="board-profile.html">View board profile</a><a href="#demo">Explore the reconciliation example</a></div>
   </div>
   <aside class="hero-aside" aria-labelledby="thread-title">
-    <h2 id="thread-title">Platform design</h2>
-    <p>ETL, a reconciliation builder, a dashboard builder, models for insights and anomaly detection, and a notification engine. I’ve also applied these patterns in the design of multiple internal management tools.</p>
+    <img class="hero-portrait" src="profile-photo.jpg" width="640" height="800" alt="Charu Shukla Badeka">
+    <h2 id="thread-title">Areas of work</h2>
+    <ul>
+      <li><a href="#platform">Banking automation and platform design</a></li>
+      <li><a href="#work">Payments, settlement and ledger controls</a></li>
+      <li><a href="#board">Technology risk and board oversight</a></li>
+    </ul>
   </aside>
 </section>
 
@@ -245,6 +283,11 @@ footer { border-block-start: 1px solid var(--line); border-block-end: 0; color: 
     <li><span class="period">2010–2015</span><div><h3>Embedded engineering and R&amp;D</h3><p>I built firmware and Linux utilities for connected devices and building management.</p></div></li>
     <li><span class="period">Education</span><div><h3>Electronics and embedded systems</h3><p>I studied electronics and communication in Ujjain and earned a master’s in embedded systems at DAVV in Indore.</p></div></li>
   </ol>
+</section>
+<section class="wrap section split" id="board" aria-labelledby="board-title">
+  <div><h2 id="board-title">Board profile</h2><p>Independent director candidate in India.</p></div>
+  <div><p>At Reconsyde, I work on controls from file intake to ledger posting, including maker-checker approvals, exception queues and audit trails. I also work with engineering and operations on release readiness, security remediation, production incidents and migration risks. I bring that experience to board discussions on which risks matter, who owns them and what evidence should support sign-off.</p>
+  <p><a class="action" href="board-profile.html">View my one-page board profile</a></p></div>
 </section>
 <section class="wrap section contact" id="contact" aria-labelledby="contact-title">
   <h2 id="contact-title">Elsewhere</h2>
