@@ -1,0 +1,60 @@
+/* Print: the brief, on white paper. The colour tokens
+   from styles.css are swapped for ink on paper, the app shell is left out and the
+   page is set tight, like a one-sheet resume. Sizes are px (1px prints as 0.75pt).
+
+   styles.css pulls this file in with a print-only @import, which has to sit at the
+   top of that file. So these rules come first in the cascade, and each selector
+   starts with :root to outrank the screen rule it replaces. */
+@media print {
+  /* A complete light theme: every surface token is paper, so no dark surface can sit under the ink.
+     "html:root" outranks the ":root" token block in styles.css. */
+  html:root { color-scheme: light; --bg: #FFFFFF; --chrome: #FFFFFF; --panel: #FFFFFF; --raise: #FFFFFF; --line: #C9CEC9; --line-soft: #DDE1DD; --text: #10161A; --text-2: #26302B; --muted: #55605A; --copper: #8F551D; --mint: #0A6B50; --mint-tint: #FFFFFF; --amber: #8A4A08; --amber-tint: #FFFFFF; --gold: #7A5C14; --gold-deep: #7A5C14; --on-accent: #FFFFFF; }
+  @page { margin: 10mm; }
+  :root *, :root *::before, :root *::after { transition: none !important; animation: none !important; }
+  html, body { background: none; }
+  :root body { font-size: 12px; line-height: 1.4; letter-spacing: 0; }
+
+  /* Left out on paper: the shell, anything interactive, drawings and repeated captions. */
+  :root .titlebar, :root .sidebar, :root .tabs, :root .statusbar, :root .toast, :root .palette, :root .cta-row, :root .recon, :root #match, :root .medal-btn, :root .specimen, :root .preview, :root .log-act, :root .thesis, :root .skip-link, :root .localtime, :root .trace, :root .pane-sub, :root .posted, :root .st-gloss, :root .stratum .ico, :root .double-rule, :root .fineprint { display: none !important; }
+  :root .pane.overview::before { display: none; }
+  :root.js [data-reveal] { opacity: 1 !important; translate: none !important; }
+  :root .st-body[hidden] { display: block !important; }
+
+  :root .app { display: block; }
+  :root .pane { padding: 4px 0 !important; content-visibility: visible; }
+  :root .pane.overview { padding-top: 0 !important; }
+  :root h2 { font-size: 15px; }
+  :root h3 { font-size: 13px; }
+
+  :root .h1-phrase { margin-top: 4px; font-size: 26px; }
+  :root .overview-grid { grid-template-columns: minmax(0, 1fr) 64px; align-items: start; gap: 16px; margin-top: 8px; }
+  :root .plain { font-size: 14px; }
+  :root .lede { margin-top: 4px; max-width: none; }
+  :root .portrait { order: 0; display: block; }
+  :root .portrait-frame { width: 64px; border-radius: 6px; }
+  :root .portrait figcaption { display: none; }
+
+  :root .ledger-grid, :root .strata, :root .audit-grid, :root .log-contact { margin-top: 4px; }
+  :root .entry { padding: 4px 0; break-inside: avoid; }
+  :root .entry-head { grid-template-columns: 96px minmax(0, 1fr); }
+  :root .entry-when { grid-column: 1; font-size: 11px; }
+  :root .entry-role { margin-top: 0; font-size: 12px; }
+  :root .entry > p, :root .entry > p:not(.entry-role):not(.tools) { margin: 0 0 0 112px; max-width: none; }
+  :root .tools { font-size: 11px; }
+
+  /* Layers in two columns, name and detail only. */
+  :root .strata { columns: 2; column-gap: 24px; }
+  :root .strata li { border: 0; break-inside: avoid; }
+  :root .stratum { grid-template-columns: 20px minmax(0, 1fr); min-height: 0; padding: 4px 0 0; }
+  :root .st-name { font-size: 12px; }
+  :root .st-body { padding: 0 0 0 32px; font-size: 11px; }
+
+  :root .log li { grid-template-columns: 96px minmax(0, 1fr) auto; padding: 4px 0; }
+  :root .log-when { grid-column: 1; font-size: 11px; }
+  :root .log-what { font-size: 11px; }
+  /* Award and institution on one line. */
+  :root .log-what b { display: inline; font-size: 12px; }
+  :root .log-what b::after { content: ". "; }
+  :root .log-fig { font-size: 11px; }
+  :root .contact h2 { max-width: none; }
+}

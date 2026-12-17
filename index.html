@@ -2,417 +2,425 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Charu Shukla Badeka, fintech co-founder and technology leader. Payments architecture, banking automation, technology risk and applied AI for financial operations.">
-<title>Charu Shukla Badeka | Fintech Technology &amp; Applied AI</title>
-<style>
-:root {
-  color-scheme: light;
-  --bg: #f5f8f7;
-  --panel: #fff;
-  --ink: #172522;
-  --muted: #465b55;
-  --line: #c9d7d1;
-  --accent: #155d50;
-  --serif: Georgia, serif;
-  --mono: ui-monospace, Consolas, monospace;
-}
-*, *::before, *::after { box-sizing: border-box; }
-[hidden] { display: none !important; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; }
-a { color: var(--accent); text-underline-offset: .28em; }
-a:hover { color: var(--ink); }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
-.skip { position: absolute; left: .75rem; top: .75rem; transform: translateY(-220%); background: var(--panel); padding: .5rem 1rem; z-index: 2; }
-.skip:focus { transform: none; }
-.wrap { width: min(1080px, calc(100% - 3.5rem)); margin-inline: auto; }
-header, footer { border-block-end: 1px solid var(--line); }
-header .wrap, footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; padding-block: 1rem; }
-.brand { color: var(--ink); text-decoration: none; font-weight: 700; }
-.brand span { color: var(--accent); font: 700 .875rem var(--mono); padding-right: .7rem; }
-nav, .contact-links { display: flex; flex-wrap: wrap; gap: .5rem 1.35rem; }
-nav a { text-decoration: none; font-size: .9375rem; }
-nav a:hover { text-decoration: underline; }
-.hero { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, .75fr); align-items: end; gap: 2rem 4rem; padding-block: clamp(3rem, 8vw, 7.5rem); }
-.kicker, .period { color: var(--accent); font: .875rem/1.5 var(--mono); margin: 0 0 .9rem; }
-.kicker { letter-spacing: .09em; text-transform: uppercase; }
-h1, h2, h3, p { margin-top: 0; }
-h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.045em; }
-h1 { font-size: clamp(2.95rem, 7.8vw, 6.65rem); line-height: .95; margin-bottom: 1.45rem; }
-h2 { font-size: clamp(2.15rem, 4.25vw, 3.8rem); line-height: 1.03; margin-bottom: .85rem; }
-h3, dt { font-size: 1.075rem; line-height: 1.4; font-weight: 670; margin-bottom: .3rem; }
-p, dd { color: var(--muted); }
-.lead { max-width: 49ch; font-size: clamp(1.075rem, 1.8vw, 1.22rem); margin-bottom: 0; }
-.hero-aside { border-top: 2px solid var(--accent); padding-top: 1.15rem; }
-.hero-aside h2 { font: 670 1.05rem/1.4 system-ui, sans-serif; letter-spacing: normal; margin-bottom: .5rem; }
-.hero-aside p { margin-bottom: 0; }
-.section { padding-block: clamp(2.5rem, 5.5vw, 4.25rem); border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
-.split { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.45fr); gap: 1.1rem 4.6rem; }
-.timeline li { border-top: 1px solid var(--line); padding: .9rem 0; }
-.timeline li:last-child { padding-bottom: 0; }
-.timeline { list-style: none; margin: 0; padding: 0; }
-.timeline li { display: grid; grid-template-columns: 7.25rem 1fr; gap: 1rem; }
-.timeline p { margin-bottom: 0; }
-.period { margin: .1rem 0 0; }
-.demo { background: var(--panel); border: 1px solid var(--line); padding: clamp(.75rem, 3vw, 1.5rem); }
-table { width: 100%; border-collapse: collapse; text-align: left; margin-bottom: 1rem; }
-th, td { border-bottom: 1px solid var(--line); padding: .5rem .25rem; font-variant-numeric: tabular-nums; }
-thead th { font-size: .875rem; font-weight: 600; color: var(--muted); }
-.matched, .review { font-weight: 670; }
-.matched { color: var(--accent); }
-.review { color: #884714; }
-button { background: var(--panel); color: var(--accent); border: 1px solid var(--accent); padding: .52rem .8rem; font: 650 .9375rem/1.5 system-ui, sans-serif; cursor: pointer; }
-button:hover { background: var(--accent); color: #fff; }
-.demo-output { min-height: 1.65em; margin: .75rem 0 0; }
-.contact { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-.contact h2 { margin: 0; }
-.action { font-weight: 650; }
-footer { border-block-start: 1px solid var(--line); border-block-end: 0; color: var(--muted); font-size: .9375rem; }
-@media (max-width: 740px) {
-  .hero, .split { grid-template-columns: 1fr; }
-  .hero-aside { max-width: 39rem; }
-}
-@media (max-width: 420px) {
-  .wrap { width: calc(100% - 1.75rem); }
-  .timeline li { grid-template-columns: 1fr; gap: .25rem; }
-  th, td { font-size: .875rem; }
-}
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charu Shukla Badeka | Silicon to Settlement, Fintech Architect</title>
+<meta name="description" content="Charu Shukla Badeka: from embedded firmware to fintech co-founder. Product &amp; Solution Architect and Head of Technology at BancApp Automation, maker of Reconsyde.">
+<meta name="author" content="Charu Shukla Badeka">
+<meta name="theme-color" content="#101815">
+<link rel="canonical" href="https://charubancapp.github.io/">
 
-.section-heading { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: .8rem 3rem; margin-bottom: 1.5rem; }
-.section-heading p { max-width: 50ch; margin-bottom: 0; }
-.platform-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1.6rem; margin: 0; }
-.platform-grid > div { padding: 1.1rem 0 1.3rem; border-top: 2px solid var(--accent); }
-.platform-grid dd { margin: 0; }
-.platform-grid dt { margin-bottom: .55rem; }
-.matrix-scroll { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); }
-.matrix-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.matrix { min-width: 760px; margin: 0; line-height: 1.52; }
-.matrix thead { background: #e8efec; }
-.matrix th, .matrix td { padding: .9rem 1rem; vertical-align: top; }
-.matrix thead th { color: var(--ink); }
-.matrix tbody th { width: 23%; text-align: left; }
-.matrix tbody th span { display: block; margin-top: .35rem; color: var(--muted); font-size: .91rem; font-weight: 500; }
-.matrix td { width: 38.5%; color: var(--muted); }
-.matrix tr:nth-child(even) { background: #f6f9f7; }
-.matrix tbody tr:last-child > * { border-bottom: 0; }
-.table-guide { display: none; margin: 0 0 .5rem; }
-.references { display: flex; flex-wrap: wrap; column-gap: 1rem; row-gap: .35rem; margin: .95rem 0 0; font-size: .9375rem; }
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-.example-scroll { overflow-x: auto; }
-.example-formula { margin-bottom: .6rem; }
-.process-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0; margin: 0 0 1.75rem; list-style: none; gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.process-flow li { background: #e8efec; padding: .62rem .7rem; font-size: .92rem; font-weight: 650; color: var(--accent); }
-.demo-controls { display: flex; align-items: flex-start; flex-wrap: wrap; gap: .65rem 1.1rem; }
-.demo-controls details { padding: .43rem 0; font-size: .9375rem; }
-.demo-controls summary { cursor: pointer; color: var(--accent); }
-@media (max-width: 740px) { .process-flow { grid-template-columns: repeat(auto-fit, minmax(119px, 1fr)); } }
-@media (max-width: 820px) {
-  .platform-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .table-guide { display: block; }
-}
-@media (max-width: 600px) {
-  .section-heading, .platform-grid { grid-template-columns: 1fr; }
-  .section-heading h2 { margin-bottom: 0; }
-}
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Charu Shukla Badeka">
+<meta property="og:title" content="Charu Shukla Badeka | Silicon to Settlement">
+<meta property="og:description" content="Embedded engineer to fintech co-founder. Sixteen years from firmware on a microcontroller to reconciliation platforms for financial institutions.">
+<meta property="og:url" content="https://charubancapp.github.io/">
+<meta property="og:image" content="https://charubancapp.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Silicon to Settlement. Charu Shukla Badeka, Product and Solution Architect.">
+<meta property="og:locale" content="en_IN">
+<meta property="profile:first_name" content="Charu">
+<meta property="profile:last_name" content="Shukla Badeka">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Charu Shukla Badeka | Silicon to Settlement">
+<meta name="twitter:description" content="Embedded engineer to fintech co-founder. Sixteen years from firmware to reconciliation platforms.">
+<meta name="twitter:image" content="https://charubancapp.github.io/assets/img/og.png">
 
-.example { min-width: 760px; margin-block: .9rem 1rem; }
-.example th, .example td { padding: .72rem .55rem; vertical-align: top; }
-.example td:nth-child(n+2):nth-child(-n+4), .inputs td { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.example .batch-status { width: 37%; }
-.batch-window, .status-detail { display: block; margin-top: .24rem; color: var(--muted); font-size: .91rem; line-height: 1.45; font-weight: 400; }
-.no-entry { color: var(--muted); }
-.waiting { color: #4b507c; font-weight: 670; }
-.example-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.demo-controls details { max-width: 100%; }
-.inputs { min-width: 300px; margin: .4rem 0 0; }
-.inputs th, .inputs td { padding-inline: .55rem; }
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>(function(d,w){var c=d.documentElement.classList;c.add('js');if(!w.matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('motion');w.setTimeout(function(){if(!w.__portfolioReady){c.remove('js');c.remove('motion')}},4000)})(document,window)</script>
+<script src="assets/js/main.js" defer></script>
 
-:root {
-  color-scheme: dark;
-  --bg: #0b1420;
-  --panel: #111f2e;
-  --ink: #eff5fb;
-  --muted: #b2c1d0;
-  --line: #2b4155;
-  --accent: #82e3d4;
-  --serif: system-ui, sans-serif;
-}
-body > header { background: #0b1420; }
-.hero { align-items: center; padding-block: clamp(3rem, 7vw, 6rem); }
-.hero h1 { font-weight: 740; letter-spacing: -.065em; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; margin-top: 1.6rem; }
-.primary-link { background: var(--accent); color: #0b1420; padding: .55rem .9rem; border-radius: .35rem; text-decoration: none; }
-.primary-link:hover { background: #baf2e9; color: #0b1420; }
-.hero-aside { padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-top: 2px solid var(--accent); background: var(--panel); border-radius: .5rem; }
-.hero-portrait { display: block; width: min(100%, 10rem); height: auto; margin: 0 0 1rem; border-radius: .35rem; }
-.hero-aside ul { padding: 0; margin: .8rem 0 0; list-style: none; }
-.hero-aside li { padding: .55rem 0; border-top: 1px solid var(--line); }
-.hero-aside li:last-child { padding-bottom: 0; }
-.hero-aside li a { font-family: var(--mono); font-size: .875rem; }
-.platform-grid { gap: .8rem; }
-.platform-grid > div, .demo, .matrix-scroll { background: var(--panel); border: 1px solid var(--line); border-radius: .5rem; }
-.platform-grid > div { padding: 1.1rem; }
-.matrix thead, .process-flow li { background: #162638; }
-.matrix tr:nth-child(even) { background: #142334; }
-.process-flow { border-radius: .5rem; overflow: hidden; }
-.review { color: #ffc78e; }
-.waiting { color: #c2bbff; }
-button:hover { background: var(--accent); color: #0b1420; }
-.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .8rem; }
-.project-card { padding: 1.2rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--panel); }
-.project-card p { margin-bottom: .8rem; }
-.project-links { display: flex; flex-wrap: wrap; gap: .45rem 1rem; }
-</style>
-</head>
-<body id="top">
-<a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap">
-<a class="brand" href="#top"><span aria-hidden="true">CSB</span>Charu Shukla Badeka</a>
-<nav aria-label="Main navigation"><a href="#leadership">Leadership</a><a href="#platform">Platform</a><a href="#work">Reconciliation</a><a href="#projects">AI &amp; projects</a><a href="#career">Background</a><a href="#board">Board profile</a></nav>
-</div></header>
-<main id="main">
-<section class="wrap hero" aria-labelledby="hero-title">
-  <div>
-    <p class="kicker">Co-founder &amp; Head of Technology</p>
-    <h1 id="hero-title">Charu Shukla<br>Badeka</h1>
-    <p class="lead">I led the design and delivery of Reconsyde at Bancapp Automation, connecting finance, operations and engineering through traceable data, configurable reconciliation and approval controls. I’m exploring how applied AI can reduce investigation time while preserving accountability for financial decisions.</p>
-    <div class="hero-actions"><a class="action primary-link" href="ai-projects.html">Explore my AI and data lab</a><a href="Charu-Shukla-Badeka-Technology-Leadership-Profile.pdf" download>Download technology profile (PDF)</a><a href="board-profile.html">View board profile</a></div>
-  </div>
-  <aside class="hero-aside" aria-labelledby="thread-title">
-    <img class="hero-portrait" src="profile-photo.jpg" width="640" height="800" alt="Charu Shukla Badeka">
-    <h2 id="thread-title">Areas of work</h2>
-    <ul>
-      <li><a href="#platform">Banking automation and platform design</a></li>
-      <li><a href="#work">Payments, settlement and ledger controls</a></li>
-      <li><a href="#projects">Applied AI and analytical data systems</a></li>
-      <li><a href="#board">Technology risk and board oversight</a></li>
-    </ul>
-  </aside>
-</section>
-
-<section class="wrap section" id="leadership" aria-labelledby="leadership-title">
-  <div class="section-heading">
-    <h2 id="leadership-title">Technology leadership</h2>
-    <p>My work spans product architecture, engineering delivery and operational controls for financial workflows. I translate business rules into platform capabilities that teams can configure, operate and audit.</p>
-  </div>
-  <div class="project-grid">
-    <article class="project-card"><h3>Platform strategy</h3><p>I look across ingestion, matching, exceptions and posting to find capabilities that can be reused across feeds and payment rails. I keep source-specific rules configurable so a new integration does not require a separate product.</p></article>
-    <article class="project-card"><h3>Delivery and resilience</h3><p>I design for the handoff to operations. Validation, ownership of exceptions, safe reruns and evidence for approvals are part of how I assess whether a workflow is ready to run.</p></article>
-    <article class="project-card"><h3>Applied AI and emerging technology</h3><p>I’m exploring supervised learning for triage and time estimates, retrieval-augmented generation for runbook support, and local models where data residency and inference cost matter. I evaluate these ideas with baselines, source citations and explicit escalation paths.</p></article>
-  </div>
-</section>
-
-<section class="wrap section" id="platform" aria-labelledby="platform-title">
-  <div class="section-heading"><h2 id="platform-title">What I design</h2><p>I start with the financial event, the system that records it and the control that proves it was handled correctly. I then decide what belongs in the platform and what teams should be able to configure for each process.</p></div>
-  <ol class="process-flow" aria-label="Financial workflow stages"><li>Ingest and validate</li><li>Match and explain</li><li>Review and approve</li><li>Confirm posting</li><li>Monitor and alert</li></ol>
-  <dl class="platform-grid">
-    <div><dt>ETL builder</dt><dd>I define source adapters and configurable mappings for files, APIs and tables. Processing rules cover fixed-width and delimited layouts, record types, business dates, currency precision and debit/credit signs. I design validation, rejected-record handling and batch controls so operators can account for what entered the pipeline and safely rerun it.</dd></div>
-    <div><dt>Reconciliation builder</dt><dd>I design how teams configure source priority, match keys, date windows, tolerances and one-to-one or grouped matching. The design keeps candidate selection, the match decision and exception handling distinct, so an operator can inspect the rule and records behind a result.</dd></div>
-    <div><dt>Dashboard builder</dt><dd>I design configurable dimensions, measures and filters for match rates, open value, ageing and intake health. Each summary needs a path back to the records it counts, with clear definitions for denominators, business dates and currencies.</dd></div>
-    <div><dt>Models for insights and anomaly detection</dt><dd>I design signals for unusual break volumes, amount shifts, late files and changes in recurring mismatch patterns. I compare signals with the usual range for the source and cycle so expected volume changes do not dominate the review queue. Models help prioritize investigation. Matching and accounting decisions follow the configured rules and approval controls.</dd></div>
-    <div><dt>Notification engine</dt><dd>I design event triggers, recipients and escalation rules around operational events such as missing inputs, failed runs, pending approvals and ageing exceptions. In-app and email notifications should point to the affected run or work item so the recipient has enough context to act.</dd></div>
-    <div><dt>Internal management tools</dt><dd>I design operational workspaces around file readiness, run status, work queues and maker-checker approval. Operators need to know what is pending, who owns it and what changed. Reviewers need the evidence behind a rerun, override or posting decision.</dd></div>
-  </dl>
-</section>
-
-<section class="wrap section" id="work" aria-labelledby="work-title">
-  <div class="section-heading"><h2 id="work-title">Card reconciliation, from clearing to ledger</h2><p>Visa is the worked example. I check that clearing records are complete, tie the resulting position to settlement, then confirm what reached the ledger. Mastercard and bank reporting feeds require different comparisons, shown alongside it.</p></div>
-  <p class="table-guide" id="table-guide">On smaller screens, scroll the table horizontally.</p>
-  <div class="matrix-scroll" role="region" aria-label="Reconciliation design matrix" aria-describedby="table-guide" tabindex="0">
-    <table class="matrix">
-      <caption class="sr-only">Reconciliation sources, comparison logic and operational controls</caption>
-      <thead><tr><th scope="col">Process and feeds</th><th scope="col">Comparison and matching level</th><th scope="col">Controls and exceptions</th></tr></thead>
-      <tbody>
-        <tr><th scope="row"><strong>Visa clearing intake</strong><span>CTF · Edit Package (EP) files and reports</span></th><td>Compare processor records with the relevant incoming or outgoing clearing population. Check file and batch counts before joining transaction records. Use the acquirer reference number (ARN) or retrieval reference number (RRN) where available, with transaction type, direction and dates to disambiguate repeated references.</td><td>Track rejected records separately from records that failed to match. Isolate missing or duplicate batches, late presentments, and refunds or reversals that cannot be tied back to the original activity.</td></tr>
-        <tr><th scope="row"><strong>Visa settlement</strong><span>Accepted clearing · settlement reports · funding statement</span></th><td>Aggregate accepted activity by settlement cycle, currency and direction. Bridge gross clearing to net settlement using the relevant fees, adjustments and reversals, then compare the result with the funding movement.</td><td>Keep transaction and settlement currencies distinct. Separate cutoff and FX differences from missing funding, unexpected adjustments and unexplained net variances.</td></tr>
-        <tr><th scope="row"><strong>Visa accounting</strong><span>Approved outcomes · TTUM / GEFU · core banking / GL</span></th><td>Trace approved adjustments from the reconciliation result through the TTUM or GEFU handoff where applicable. Reconcile submissions against host acknowledgements and the entries actually booked in the ledger.</td><td>Check expected debit and credit legs, counts and amounts. Capture accepted and rejected rows separately and investigate missing or duplicate postings before closing the batch.</td></tr>
-        <tr><th scope="row"><strong>Mastercard clearing and settlement</strong><span>Mastercard TT files · IPM · processor records</span></th><td>Compare transaction detail in the TT and IPM feeds against processor activity according to each feed’s layout and reporting period. Compare the resulting totals with settlement records at the relevant cycle and currency level.</td><td>Separate presentments, refunds and adjustments. Check duplicates and cutoff differences, and explain the difference between transaction totals and net settlement.</td></tr>
-        <tr><th scope="row"><strong>Bank statement and cash reconciliation</strong><span>SWIFT MT940 / MT950 · ISO 20022 MX camt.053 · ledger</span></th><td>Map each statement format to a common view of account, entry reference, amount, direction and dates. Match entries to the cash ledger and reconcile opening and closing balances by account and currency.</td><td>Keep booking date and value date distinct. Flag missing or duplicate entries, split or aggregated bookings, and closing-balance differences that survive the roll-forward check.</td></tr>
-        <tr><th scope="row"><strong>UPI settlement cycles</strong><span>Network transaction and settlement files · switch · core banking</span></th><td>Match the three transaction populations where references are available, then verify the net amount for the settlement cycle against bank records.</td><td>Separate timing across cycles from reversals, adjustments and true missing legs. Keep cycle-level breaks traceable to individual transactions.</td></tr>
-        <tr><th scope="row"><strong>Contract-linked reconciliation</strong><span>Statement · contract data · GL</span></th><td>Use a shared transaction reference to enrich statement entries with contract identifiers, then check the corresponding postings at the appropriate transaction or contract level.</td><td>Route missing or ambiguous references for review. Flag cases where the amounts agree in total but are posted against the wrong contract.</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="references">Format references
-    <a href="https://cis.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf">Visa public rules</a>
-    <a href="https://www.mastercard.com/content/dam/public/mastercardcom/na/global-site/documents/dynamic-currency-conversion-may-2021.pdf">Mastercard IPM reference</a>
-    <a href="https://www.swift.com/iso-20022-standards">Swift ISO 20022 standards</a>
-  </p>
-</section>
-
-<section class="wrap section" id="demo" aria-labelledby="demo-title">
-  <div class="section-heading"><h2 id="demo-title">From card settlement to the ledger</h2><p>Six fictional Visa batches show how I distinguish a funding break from a posting break, and a late item from one that is still within its processing window.</p></div>
-  <div class="demo">
-    <p class="example-formula"><strong>Expected net settlement</strong> = gross clearing − refunds − fees in this example. All amounts are in USD.</p>
-    <div class="example-scroll" role="region" aria-label="Settlement comparison" tabindex="0"><table class="example">
-      <caption class="sr-only">Fictional Visa batches with expected settlement, bank funding and ledger postings in USD</caption>
-      <thead><tr><th scope="col">Batch and timing</th><th scope="col">Expected net</th><th scope="col">Bank funded</th><th scope="col">Ledger posted</th><th scope="col">Status and next step</th></tr></thead>
-      <tbody>
-        <tr data-gross="18425075" data-refunds="352025" data-fees="188450" data-funded="17884600" data-posted="17884600" data-due="true">
-          <th scope="row">V-2401<span class="batch-window">Past funding cutoff</span></th><td>178,846.00</td><td>178,846.00</td><td>178,846.00</td><td class="batch-status">Not checked</td>
-        </tr>
-        <tr data-gross="9678040" data-refunds="121560" data-fees="80480" data-funded="9463500" data-posted="9463500" data-due="true">
-          <th scope="row">V-2402<span class="batch-window">Past funding cutoff</span></th><td>94,760.00</td><td>94,635.00</td><td>94,635.00</td><td class="batch-status">Not checked</td>
-        </tr>
-        <tr data-gross="13250000" data-refunds="475000" data-fees="125000" data-funded="12650000" data-posted="" data-due="true">
-          <th scope="row">V-2403<span class="batch-window">Posting window open</span></th><td>126,500.00</td><td>126,500.00</td><td><span class="no-entry">No entry</span></td><td class="batch-status">Not checked</td>
-        </tr>
-        <tr data-gross="6825000" data-refunds="112500" data-fees="62500" data-funded="6650000" data-posted="6680000" data-due="true">
-          <th scope="row">V-2404<span class="batch-window">Posting confirmed</span></th><td>66,500.00</td><td>66,500.00</td><td>66,800.00</td><td class="batch-status">Not checked</td>
-        </tr>
-        <tr data-gross="5120000" data-refunds="100000" data-fees="65000" data-funded="" data-posted="" data-due="false">
-          <th scope="row">V-2405<span class="batch-window">Before funding cutoff</span></th><td>49,550.00</td><td><span class="no-entry">No entry</span></td><td><span class="no-entry">No entry</span></td><td class="batch-status">Not checked</td>
-        </tr>
-        <tr data-gross="7475000" data-refunds="62500" data-fees="37500" data-funded="" data-posted="" data-due="true">
-          <th scope="row">V-2406<span class="batch-window">Past funding cutoff</span></th><td>73,750.00</td><td><span class="no-entry">No entry</span></td><td><span class="no-entry">No entry</span></td><td class="batch-status">Not checked</td>
-        </tr>
-      </tbody>
-    </table></div>
-    <div class="demo-controls">
-      <button id="run" type="button" hidden>Run checks</button>
-      <details><summary>View clearing inputs</summary>
-        <div class="example-scroll"><table class="inputs">
-          <caption class="sr-only">Fictional gross clearing, refunds and fees in USD</caption>
-          <thead><tr><th scope="col">Batch</th><th scope="col">Gross clearing</th><th scope="col">Refunds</th><th scope="col">Fees</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">V-2401</th><td>184,250.75</td><td>3,520.25</td><td>1,884.50</td></tr>
-            <tr><th scope="row">V-2402</th><td>96,780.40</td><td>1,215.60</td><td>804.80</td></tr>
-            <tr><th scope="row">V-2403</th><td>132,500.00</td><td>4,750.00</td><td>1,250.00</td></tr>
-            <tr><th scope="row">V-2404</th><td>68,250.00</td><td>1,125.00</td><td>625.00</td></tr>
-            <tr><th scope="row">V-2405</th><td>51,200.00</td><td>1,000.00</td><td>650.00</td></tr>
-            <tr><th scope="row">V-2406</th><td>74,750.00</td><td>625.00</td><td>375.00</td></tr>
-          </tbody>
-        </table></div>
-      </details>
-    </div>
-    <p id="result" class="demo-output" role="status"></p>
-    <noscript><p>Enable JavaScript to run the checks and see the status of each batch.</p></noscript>
-  </div>
-</section>
-
-<section class="wrap section" id="projects" aria-labelledby="projects-title">
-  <div class="section-heading">
-    <h2 id="projects-title">Applied AI and data projects</h2>
-    <p>Public, AI-assisted prototypes that explore where machine learning, generative AI and analytical data systems can help payments operations. All datasets and runbooks are fictional.</p>
-  </div>
-  <div class="project-grid">
-    <article class="project-card">
-      <h3>Settlement exception prediction</h3>
-      <p>Supervised ML to classify exception risk and predict hours to resolution. Compare logistic regression, ridge and boosted trees with simple baselines on a chronological holdout.</p>
-      <div class="project-links"><a href="ai-projects.html#ml">View model results</a><a href="https://github.com/charuBancapp/charubancapp.github.io/blob/main/fintech-ai-lab/settlement_ml.py">GitHub source</a></div>
-    </article>
-    <article class="project-card">
-      <h3>Runbook assistant with RAG</h3>
-      <p>Retrieve runbook evidence and verify every displayed claim against its cited sentence. Compare Qwen2.5 0.5B and 7B before and after the change, including answers withheld for insufficient evidence.</p>
-      <div class="project-links"><a href="ai-projects.html#claim-verification">See the before-and-after Ollama benchmark</a><a href="https://github.com/charuBancapp/charubancapp.github.io/blob/main/fintech-ai-lab/runbook_rag.py">GitHub source</a></div>
-    </article>
-    <article class="project-card">
-      <h3>Million-row settlement analytics</h3>
-      <p>Generate partitioned Parquet events, query them with DuckDB SQL and Polars, and verify that both engines produce the same reconciliation totals.</p>
-      <div class="project-links"><a href="ai-projects.html#analytics">View the benchmark</a><a href="https://github.com/charuBancapp/charubancapp.github.io/blob/main/fintech-ai-lab/settlement_analytics.py">GitHub source</a></div>
-    </article>
-    <article class="project-card">
-      <h3>Card settlement reconciliation</h3>
-      <p>Compare expected clearing totals with bank funding and ledger postings across six fictional Visa batches. See how cutoff timing changes the next step.</p>
-      <div class="project-links"><a href="#demo">Run the settlement demo</a><a href="https://github.com/charuBancapp/charubancapp.github.io/blob/main/index.html">Settlement demo source on GitHub</a></div>
-    </article>
-    <article class="project-card">
-      <h3>Transaction risk scoring lab</h3>
-      <p>Adjust sample transaction signals and see how an illustrative logistic score and its contributing factors change. Compare the results with a configurable review threshold.</p>
-      <div class="project-links"><a href="transaction-risk-lab.html">Try the risk scoring lab</a><a href="https://github.com/charuBancapp/charubancapp.github.io/blob/main/transaction-risk-lab.html">Risk scoring lab source on GitHub</a></div>
-    </article>
-  </div>
-</section>
-
-<section class="wrap section split" id="career" aria-labelledby="career-title">
-  <div><h2 id="career-title">Background</h2><p>Embedded systems, full-stack engineering and fintech.</p></div>
-  <ol class="timeline">
-    <li><span class="period">Sep 2021–2026</span><div><h3>Co-founder and Head of Technology, Bancapp Automation Pvt. Ltd.</h3><p>I led the design and delivery of Reconsyde, covering payment and settlement workflows, configurable ETL and matching, exception management, analytics and accounting handoffs.</p></div></li>
-    <li><span class="period">Apr 2015–Aug 2021</span><div><h3>Project Manager and Full Stack Developer, Mahakal Institute of Technology</h3><p>I led educational ERP and gate-entry analytics projects and managed maintenance of 21 applications built on Oracle Forms, Reports and databases.</p></div></li>
-    <li><span class="period">2010–2015</span><div><h3>Embedded engineering and R&amp;D</h3><p>I built firmware and Linux utilities for connected devices and building management.</p></div></li>
-    <li><span class="period">Education</span><div><h3>Electronics and embedded systems</h3><p>I studied electronics and communication in Ujjain and earned a master’s in embedded systems at DAVV in Indore.</p></div></li>
-  </ol>
-</section>
-<section class="wrap section split" id="board" aria-labelledby="board-title">
-  <div><h2 id="board-title">Board profile</h2><p>Independent director candidate in India.</p></div>
-  <div><p>At Reconsyde, I work on controls from file intake to ledger posting, including maker-checker approvals, exception queues and audit trails. I also work with engineering and operations on release readiness, security remediation, production incidents and migration risks. I bring that experience to board discussions on which risks matter, who owns them and what evidence should support sign-off.</p>
-  <p><a class="action" href="board-profile.html">View my one-page board profile</a></p></div>
-</section>
-<section class="wrap section contact" id="contact" aria-labelledby="contact-title">
-  <h2 id="contact-title">Elsewhere</h2>
-  <div class="contact-links"><a class="action" href="https://www.linkedin.com/in/charu-shukla-997b64aa/">LinkedIn</a><a class="action" href="https://github.com/charuBancapp">GitHub</a></div>
-</section>
-</main>
-<footer><div class="wrap"><span>Charu Shukla Badeka</span><a href="#top">Back to top</a></div></footer>
-<script>
-const runButton = document.querySelector('#run');
-const batches = document.querySelectorAll('tr[data-gross]');
-const result = document.querySelector('#result');
-const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
-let checked = false;
-
-function describeBatch(batch) {
-  const { gross, refunds, fees, funded, posted, due } = batch.dataset;
-  const expected = Number(gross) - Number(refunds) - Number(fees);
-
-  if (funded === '') {
-    if (due === 'true') {
-      return ['Overdue funding', 'Check the bank statement and escalate the missing settlement for this cycle.', 'review'];
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://charubancapp.github.io/#website",
+      "url": "https://charubancapp.github.io/",
+      "name": "Charu Shukla Badeka",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://charubancapp.github.io/#profilepage",
+      "url": "https://charubancapp.github.io/",
+      "name": "Charu Shukla Badeka | Silicon to Settlement, Fintech Architect",
+      "isPartOf": { "@id": "https://charubancapp.github.io/#website" },
+      "mainEntity": { "@id": "https://charubancapp.github.io/#person" },
+      "dateModified": "2026-12-17"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://charubancapp.github.io/#person",
+      "name": "Charu Shukla Badeka",
+      "alternateName": "Charu Shukla",
+      "url": "https://charubancapp.github.io/",
+      "jobTitle": "Product & Solution Architect, Co-Founder & Head of Technology",
+      "description": "Technology leader with 16+ years across embedded systems, IoT, enterprise applications, financial technology and intelligent automation.",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "BancApp Automation",
+        "url": "https://www.bancapp.in/"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Ujjain",
+        "addressRegion": "Madhya Pradesh",
+        "addressCountry": "IN"
+      },
+      "alumniOf": [
+        { "@type": "CollegeOrUniversity", "name": "Devi Ahilya Vishwavidyalaya" },
+        { "@type": "CollegeOrUniversity", "name": "Mahakal Institute of Technology, Ujjain" }
+      ],
+      "award": "Gold Medalist, M.Tech Embedded Systems, Devi Ahilya Vishwavidyalaya",
+      "knowsAbout": [
+        "Product architecture",
+        "Enterprise solution design",
+        "Financial reconciliation",
+        "Payment systems",
+        "Data engineering and ETL",
+        "Python",
+        "Django",
+        "SQL",
+        "Embedded systems",
+        "Internet of Things"
+      ],
+      "sameAs": ["https://www.linkedin.com/in/charu-shukla-997b64aa/"]
     }
-    return ['Awaiting funding', 'The funding cutoff is still ahead. Check again after the window closes.', 'waiting'];
-  }
-
-  const fundingDelta = Number(funded) - expected;
-  if (fundingDelta !== 0) {
-    const status = fundingDelta < 0 ? 'Short funding' : 'Excess funding';
-    const variance = dollars.format(Math.abs(fundingDelta) / 100);
-    return [status, variance + ' difference. Compare network adjustments and the bank credit.', 'review'];
-  }
-
-  if (posted === '') {
-    return ['Posting pending', 'Funding agrees. Check the host acknowledgement before closing the batch.', 'waiting'];
-  }
-
-  const postingDelta = Number(posted) - Number(funded);
-  if (postingDelta !== 0) {
-    const variance = dollars.format(Math.abs(postingDelta) / 100);
-    const direction = postingDelta < 0 ? 'under' : 'over';
-    return ['Ledger variance', variance + ' ' + direction + ' the funded amount. Review the booked entries.', 'review'];
-  }
-
-  return ['Closed', 'Expected net, bank funding and ledger posting agree.', 'matched'];
+  ]
 }
-
-runButton.hidden = false;
-runButton.addEventListener('click', () => {
-  checked = !checked;
-  const totals = { matched: 0, review: 0, waiting: 0 };
-
-  for (const batch of batches) {
-    const cell = batch.lastElementChild;
-    cell.textContent = 'Not checked';
-    cell.className = 'batch-status';
-
-    if (checked) {
-      const [label, guidance, type] = describeBatch(batch);
-      totals[type] += 1;
-      const status = document.createElement('strong');
-      status.textContent = label;
-      status.className = type;
-      const detail = document.createElement('span');
-      detail.textContent = guidance;
-      detail.className = 'status-detail';
-      cell.replaceChildren(status, detail);
-    }
-  }
-
-  result.textContent = checked
-    ? totals.matched + ' closed · ' + totals.review + ' need investigation · ' + totals.waiting + ' awaiting processing'
-    : 'Checks reset.';
-  runButton.textContent = checked ? 'Reset checks' : 'Run checks';
-});
 </script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg width="0" height="0" aria-hidden="true" hidden>
+  <symbol id="i-check" viewBox="0 0 12 12"><path d="M2 6.4 4.6 9 10 3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 12 12"><path d="M6 2.2v4.6M6 9.3v.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-out" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 3v3h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5V4A1.5 1.5 0 0 0 9 2.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5"/></g></symbol>
+  <symbol id="i-hand" viewBox="0 0 16 16"><path d="M5 9V3.6a1.1 1.1 0 0 1 2.2 0V8m0-1.4a1.1 1.1 0 0 1 2.2 0V8m0-.6a1.1 1.1 0 0 1 2.2 0v3.1A3.9 3.9 0 0 1 7.7 14.4 4 4 0 0 1 4.6 13L2.7 10.3a1.1 1.1 0 0 1 1.8-1.2L5 9.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></symbol>
+  <symbol id="i-search" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.2"/><path d="m10.2 10.2 3.3 3.3"/></g></symbol>
+  <symbol id="i-file" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M3.8 1.8h5.4l3 3.1v9.3H3.8z"/><path d="M9.2 1.8v3.1h3"/></g></symbol>
+  <symbol id="i-chev" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="titlebar" id="top">
+    <a class="brand" href="#overview">
+      <svg class="seal" viewBox="0 0 40 40" aria-hidden="true">
+        <circle class="seal-disc" cx="20" cy="20" r="16"/>
+        <path class="seal-arc" d="M26.4 13.6A9 9 0 1 0 26.4 26.4"/>
+        <circle class="seal-dot" cx="27.6" cy="20" r="2.2"/>
+      </svg>
+      <span class="brand-name">Charu Shukla Badeka</span>
+    </a>
+    <button class="command" type="button" data-palette><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span>Jump to a section</span><kbd>Ctrl K</kbd></button>
+    <div class="toolbar">
+      <button class="tool" type="button" data-run><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Run</span></button>
+      <button class="tool tool-wide" type="button" data-print><span>Brief</span></button>
+      <a class="tool tool-primary" href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <!-- Sidebar: the sections as files. On a phone it is one strip of plain names. -->
+  <div class="sidebar">
+    <nav class="explorer" aria-label="Sections">
+      <p class="side-title" aria-hidden="true">Files</p>
+      <p class="side-root" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg>charu-shukla-badeka</p>
+      <ul>
+        <li><a href="#overview" aria-current="true"><svg class="file" aria-hidden="true"><use href="#i-file"/></svg><span class="nav-app">overview.md</span><span class="nav-human">About</span><span class="peek" aria-hidden="true"><b>overview.md</b>Who I am, on one screen.</span></a></li>
+        <li><a href="#ledger"><svg class="file" aria-hidden="true"><use href="#i-file"/></svg><span class="nav-app">career.ledger</span><span class="nav-human">Career</span><span class="peek" aria-hidden="true"><b>career.ledger</b>Four entries, 2005 to now.</span></a></li>
+        <li><a href="#layers"><svg class="file" aria-hidden="true"><use href="#i-file"/></svg><span class="nav-app">skills.stack</span><span class="nav-human">Skills</span><span class="peek" aria-hidden="true"><b>skills.stack</b>Seven layers, silicon up to settlement.</span></a></li>
+        <li><a href="#match"><svg class="file" aria-hidden="true"><use href="#i-file"/></svg><span class="nav-app">match.recon</span><span class="nav-human">Demo</span><span class="peek" aria-hidden="true"><b>match.recon</b>Five sample rows to reconcile yourself.</span></a></li>
+        <li><a href="#audit"><svg class="file" aria-hidden="true"><use href="#i-file"/></svg><span class="nav-app">education.log</span><span class="nav-human">Education</span><span class="peek" aria-hidden="true"><b>education.log</b>Degrees, GATE and a gold medal.</span></a></li>
+        <li><a href="#contact"><svg class="file" aria-hidden="true"><use href="#i-file"/></svg><span class="nav-app">contact.card</span><span class="nav-human">Reach me</span><span class="peek" aria-hidden="true"><b>contact.card</b>Email and LinkedIn.</span></a></li>
+      </ul>
+    </nav>
+    <nav class="outline" aria-label="Career timeline">
+      <p class="side-title" aria-hidden="true">Timeline</p>
+      <ol>
+        <li style="--i:0"><a href="#roots"><span class="ol-name">Roots</span><span class="ol-when">2005</span></a></li>
+        <li style="--i:1"><a href="#silicon"><span class="ol-name">Silicon</span><span class="ol-when">2010</span></a></li>
+        <li style="--i:2"><a href="#systems"><span class="ol-name">Systems</span><span class="ol-when">2015</span></a></li>
+        <li style="--i:3"><a href="#settlement"><span class="ol-name">Settlement</span><span class="ol-when">2021</span></a></li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- Editor tabs: a mouse shortcut that mirrors the explorer, so it is hidden from assistive tech. -->
+  <div class="tabs" aria-hidden="true">
+    <a href="#overview" tabindex="-1" class="is-active"><svg class="file"><use href="#i-file"/></svg>overview.md</a>
+    <a href="#ledger" tabindex="-1"><svg class="file"><use href="#i-file"/></svg>career.ledger</a>
+    <a href="#layers" tabindex="-1"><svg class="file"><use href="#i-file"/></svg>skills.stack</a>
+    <a href="#match" tabindex="-1"><svg class="file"><use href="#i-file"/></svg>match.recon</a>
+    <a href="#audit" tabindex="-1"><svg class="file"><use href="#i-file"/></svg>education.log</a>
+    <a href="#contact" tabindex="-1"><svg class="file"><use href="#i-file"/></svg>contact.card</a>
+  </div>
+
+  <main id="main" class="workspace">
+
+    <!-- OVERVIEW -->
+    <section class="pane overview" id="overview" aria-labelledby="hero-title">
+      <h1 id="hero-title">
+        <span class="h1-name">Charu Shukla Badeka</span>
+        <span class="h1-phrase" data-phrase>
+          <span class="w-silicon">Silicon</span> <span class="w-to">to</span> <span class="w-settlement">Settlement.</span>
+          <!-- The phrase, drawn: copper board traces that straighten into an accountant's double rule. -->
+          <svg class="trace" viewBox="0 0 640 44" aria-hidden="true" focusable="false">
+            <g class="cu">
+              <path pathLength="1" d="M8 6H98l14 14H300"/>
+              <path pathLength="1" d="M8 38H142l8-8H300"/>
+              <path pathLength="1" d="M8 22H58l8 8h36"/>
+              <circle cx="5" cy="6" r="3"/><circle cx="5" cy="22" r="3"/><circle cx="5" cy="38" r="3"/><circle cx="105" cy="30" r="3"/>
+            </g>
+            <g class="rule">
+              <path pathLength="1" d="M300 20H636"/>
+              <path pathLength="1" d="M300 30H636"/>
+            </g>
+          </svg>
+        </span>
+      </h1>
+      <div class="overview-grid">
+        <div class="overview-copy">
+          <p class="plain">Embedded engineer to fintech co&#8209;founder.</p>
+          <p class="lede">I started out writing firmware for microcontrollers. Today, as Co-Founder and Head of Technology at BancApp Automation, I lead Reconsyde, a platform that helps financial institutions trace money from a payment or settlement through to the ledger.</p>
+          <div class="cta-row">
+            <a class="btn btn-ink" href="#contact">Get in touch</a>
+            <a class="btn btn-line" href="https://www.linkedin.com/in/charu-shukla-997b64aa/" target="_blank" rel="noopener">LinkedIn <svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
+            <button class="btn btn-quiet" type="button" data-copy="charushukla4u@gmail.com" data-copied="Email address copied"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>Copy email</button>
+            <a class="btn btn-quiet" href="Charu-Shukla-Badeka-Technology-Leadership-Profile.pdf" download>Download profile (PDF)</a>
+          </div>
+        </div>
+        <figure class="portrait">
+          <div class="portrait-frame">
+            <!-- Portrait: assets/img/charu.jpg, cropped 4:5 with the face in the upper half. See README. -->
+            <img src="assets/img/charu.jpg" width="640" height="800" alt="Charu Shukla Badeka" fetchpriority="high" decoding="async">
+          </div>
+          <figcaption>
+            <span class="portrait-role">Co-Founder &amp; Head of Technology, BancApp Automation.</span>
+            <span class="localtime">Ujjain, India<span data-clock-wrap hidden>, <span class="clock" data-clock><span data-clock-text>IST</span></span> IST</span></span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <figure class="thesis" data-reveal>
+        <div class="thesis-side thesis-a">
+          <p class="thesis-label">Where I started</p>
+          <p class="thesis-value">Firmware, IoT and devices</p>
+        </div>
+        <div class="thesis-link" aria-hidden="true"><span></span></div>
+        <div class="thesis-side thesis-b">
+          <p class="thesis-label">Where I am</p>
+          <p class="thesis-value">Reconciliation for financial institutions</p>
+        </div>
+        <figcaption>From embedded engineering to financial infrastructure.</figcaption>
+      </figure>
+    </section>
+
+    <!-- LEDGER -->
+    <section class="pane" id="ledger" aria-labelledby="ledger-title">
+      <header class="pane-head" data-reveal>
+        <h2 id="ledger-title">Ledger</h2>
+        <p class="pane-sub">My career, oldest entry first. Each entry widens the scale of the work.</p>
+      </header>
+
+      <div class="ledger-grid">
+        <ol class="entries">
+          <li class="entry is-posted" id="roots" data-scale="foundations" data-scale-n="0.08" data-reveal>
+            <header class="entry-head">
+              <span class="entry-when">From 2005</span>
+              <h3>Roots</h3>
+              <span class="posted"><svg aria-hidden="true"><use href="#i-check"/></svg>Posted</span>
+            </header>
+            <p class="entry-role">Electronics &amp; Communication, then Embedded Systems</p>
+            <p>I studied Electronics &amp; Communication in Ujjain, then took a master&rsquo;s in Embedded Systems at DAVV, Indore.</p>
+            <figure class="specimen">
+              <svg viewBox="0 0 240 150" role="img" aria-label="Three signal waves of rising frequency"><g class="sp"><path pathLength="1" d="M10 40q27.5-40 55 0t55 0 55 0 55 0"/><path pathLength="1" d="M10 80q8-20 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0"/><path pathLength="1" d="M10 118q5-12 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0"/></g></svg>
+              <figcaption>Scale of the work: foundations</figcaption>
+            </figure>
+          </li>
+          <li class="entry is-posted" id="silicon" data-scale="one device, one building" data-scale-n="0.32" data-reveal>
+            <header class="entry-head">
+              <span class="entry-when">2010 to 2015</span>
+              <h3>Silicon</h3>
+              <span class="posted"><svg aria-hidden="true"><use href="#i-check"/></svg>Posted</span>
+            </header>
+            <p class="entry-role">Executive Technology (R&amp;D), Crompton &amp; Greaves, Mumbai</p>
+            <p>I built embedded and IoT systems for building management and smart devices, including Linux-based utilities that upgraded firmware remotely.</p>
+            <p class="tools">Embedded C, C, C++, Linux</p>
+            <figure class="specimen">
+              <svg viewBox="0 0 240 150" role="img" aria-label="A microchip with pins on four sides"><g class="sp"><rect pathLength="1" x="72" y="27" width="96" height="96" rx="8"/><rect pathLength="1" x="99" y="54" width="42" height="42" rx="3"/><path pathLength="1" d="M87 27V14M104 27V14M120 27V14M136 27V14M153 27V14"/><path pathLength="1" d="M87 123v13M104 123v13M120 123v13M136 123v13M153 123v13"/><path pathLength="1" d="M72 42H59M72 59H59M72 75H59M72 91H59M72 108H59"/><path pathLength="1" d="M168 42h13M168 59h13M168 75h13M168 91h13M168 108h13"/></g></svg>
+              <figcaption>Scale of the work: one device, one building</figcaption>
+            </figure>
+          </li>
+          <li class="entry is-posted" id="systems" data-scale="one institution" data-scale-n="0.6" data-reveal>
+            <header class="entry-head">
+              <span class="entry-when">2015 to 2021</span>
+              <h3>Systems</h3>
+              <span class="posted"><svg aria-hidden="true"><use href="#i-check"/></svg>Posted</span>
+            </header>
+            <p class="entry-role">Project Manager &amp; Full Stack Developer, Mahakal Institute of Technology, Ujjain</p>
+            <p>I led educational ERP and internal applications, and kept Oracle-based systems running while we modernized them. Alongside: IoT solutioning at Nitya Innovations LLP, freelance full-stack builds, and teaching Python and AI/ML at WhiteHat Jr.</p>
+            <p class="tools">PHP, JavaScript, Oracle, SQL</p>
+            <figure class="specimen">
+              <svg viewBox="0 0 240 150" role="img" aria-label="Four stacked layers of a software system"><g class="sp"><path pathLength="1" d="M120 10l84 26-84 26-84-26z"/><path pathLength="1" d="M36 58l84 26 84-26"/><path pathLength="1" d="M36 80l84 26 84-26"/><path pathLength="1" d="M36 102l84 26 84-26"/><path pathLength="1" d="M36 36v66M204 36v66M120 62v66"/></g></svg>
+              <figcaption>Scale of the work: one institution</figcaption>
+            </figure>
+          </li>
+          <li class="entry is-posted" id="settlement" data-scale="financial institutions" data-scale-n="1" data-reveal>
+            <header class="entry-head">
+              <span class="entry-when">2021 to now</span>
+              <h3>Settlement</h3>
+              <span class="posted"><svg aria-hidden="true"><use href="#i-check"/></svg>Posted</span>
+            </header>
+            <p class="entry-role">Co-Founder &amp; Head of Technology, BancApp Automation</p>
+            <p>I lead product strategy, architecture, engineering and client delivery for <a href="https://www.reconsyde.io/" target="_blank" rel="noopener">Reconsyde</a>. My work spans card and UPI settlement, bank statement and general ledger reconciliation, and the controls that connect financial operations to accounting.</p>
+            <p><strong>Platform and delivery.</strong> I design reusable data adapters, validation and matching rules, and exception workflows. I work with engineering and client teams on deployment, migration, release readiness and the evidence needed to sign off. For financial adjustments, that means recording who approved the change and verifying what the ledger actually booked.</p>
+            <p><strong>Current focus.</strong> I’m building no-code configuration and testing ways to use AI for narration and reference extraction, probable-match suggestions and anomaly triage. The assistant can explain evidence and suggest next steps; approval for rule changes, exception closure and posting stays with authorised users.</p>
+            <p><a id="projects" href="ai-projects.html">Explore the applied AI lab</a> · <a href="portfolio-details.html">See the full technology portfolio</a></p>
+            <p class="tools">Python, Django, SQL, Pandas, PostgreSQL, Docker, AWS</p>
+            <figure class="specimen">
+              <svg viewBox="0 0 240 150" role="img" aria-label="Ledger rows joined in pairs and closed with a double rule"><g class="sp"><path pathLength="1" d="M16 22h70M16 44h70M16 66h70M16 88h70M16 110h70"/><path pathLength="1" d="M154 22h70M154 44h70M154 66h70M154 88h70M154 110h70"/><path pathLength="1" d="M94 22h52M94 44h52M94 66h52M94 88h52M94 110h52"/><path pathLength="1" d="M16 132h208M16 139h208"/></g></svg>
+              <figcaption>Scale of the work: financial institutions</figcaption>
+            </figure>
+          </li>
+        </ol>
+
+        <aside class="preview" aria-hidden="true">
+          <div class="preview-pin">
+            <p class="preview-title">Preview</p>
+            <div class="sculpture" id="sculpture"></div>
+            <p class="scale-label">Scale of the work</p>
+            <p class="scale-value" data-scale-value>foundations</p>
+            <div class="scale-bar"><span data-scale-bar></span></div>
+            <p class="scale-hint">Drag the shape to turn it.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- LAYERS -->
+    <section class="pane" id="layers" aria-labelledby="layers-title">
+      <header class="pane-head" data-reveal>
+        <h2 id="layers-title">Layers</h2>
+        <p class="pane-sub">My skills, as the stack I climbed. I started at the bottom and kept going up.</p>
+      </header>
+      <ol class="strata" id="strata" data-reveal>
+        <li style="--n:7"><button class="stratum" type="button" aria-expanded="true" aria-controls="st-7"><span class="st-n">07</span><span class="st-name">Settlement</span><span class="st-gloss">money that has to match</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button><div class="st-body" id="st-7"><p>Financial reconciliation and payment systems, product architecture and roadmap, enterprise solution design, security, compliance and auditability, Agile delivery and team leadership.</p></div></li>
+        <li style="--n:6"><button class="stratum" type="button" aria-expanded="false" aria-controls="st-6"><span class="st-n">06</span><span class="st-name">Platform</span><span class="st-gloss">running it at scale</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button><div class="st-body" id="st-6" hidden><p>Python, API integration, AWS, Docker, distributed processing, cloud and on-premise deployment.</p></div></li>
+        <li style="--n:5"><button class="stratum" type="button" aria-expanded="false" aria-controls="st-5"><span class="st-n">05</span><span class="st-name">Data</span><span class="st-gloss">where the records live</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button><div class="st-body" id="st-5" hidden><p>SQL, Oracle, PostgreSQL, MySQL, Pandas, data engineering and ETL, AI/ML use cases.</p></div></li>
+        <li style="--n:4"><button class="stratum" type="button" aria-expanded="false" aria-controls="st-4"><span class="st-n">04</span><span class="st-name">Applications</span><span class="st-gloss">what people use</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button><div class="st-body" id="st-4" hidden><p>Django, PHP, JavaScript, React JS, HTML/CSS, MVC.</p></div></li>
+        <li style="--n:3"><button class="stratum" type="button" aria-expanded="false" aria-controls="st-3"><span class="st-n">03</span><span class="st-name">Devices</span><span class="st-gloss">machines that talk</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button><div class="st-body" id="st-3" hidden><p>IoT, Linux, networking fundamentals.</p></div></li>
+        <li style="--n:2"><button class="stratum" type="button" aria-expanded="false" aria-controls="st-2"><span class="st-n">02</span><span class="st-name">Firmware</span><span class="st-gloss">code inside the machine</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button><div class="st-body" id="st-2" hidden><p>Embedded C, C, C++.</p></div></li>
+        <li style="--n:1"><button class="stratum" type="button" aria-expanded="false" aria-controls="st-1"><span class="st-n">01</span><span class="st-name">Silicon</span><span class="st-gloss">the chip itself</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button><div class="st-body" id="st-1" hidden><p>Electronics and Communication, embedded systems, microcontrollers.</p></div></li>
+      </ol>
+    </section>
+
+    <!-- MATCH -->
+    <section class="pane" id="match" aria-labelledby="match-title">
+      <header class="pane-head" data-reveal>
+        <h2 id="match-title">Match</h2>
+        <p class="pane-sub">What reconciliation means, in five rows of sample data. Most of my real work is confidential, so this is an illustration and not Reconsyde&rsquo;s logic.</p>
+      </header>
+      <figure class="recon" id="recon" data-state="done" data-reveal>
+        <figcaption class="recon-head">
+          <span class="recon-title">Bank statement against books</span>
+          <span class="recon-status" data-status>4 matched, 1 flagged</span>
+        </figcaption>
+        <p class="recon-hint" data-hint hidden>Pick a bank entry, then the book entry it belongs to.</p>
+        <ol class="pairs">
+          <li class="pair is-matched" style="--shift:2"><span class="need">UPI &#8377;1,240.00</span><span class="link" aria-hidden="true"></span><span class="sol">&#8377;1,240.00 <small>INV-1042</small></span><span class="chip chip-ok"><svg aria-hidden="true"><use href="#i-check"/></svg>Matched</span></li>
+          <li class="pair is-matched" style="--shift:-1"><span class="need">Card &#8377;8,999.00</span><span class="link" aria-hidden="true"></span><span class="sol">&#8377;8,999.00 <small>INV-1043</small></span><span class="chip chip-ok"><svg aria-hidden="true"><use href="#i-check"/></svg>Matched</span></li>
+          <li class="pair is-matched" style="--shift:2"><span class="need">IMPS &#8377;560.50</span><span class="link" aria-hidden="true"></span><span class="sol">&#8377;560.50 <small>INV-1044</small></span><span class="chip chip-ok"><svg aria-hidden="true"><use href="#i-check"/></svg>Matched</span></li>
+          <li class="pair pair-x is-exc" style="--shift:-2"><span class="need">NEFT &#8377;4,500.00</span><span class="link" aria-hidden="true"></span><span class="sol">&#8377;4,050.00 <small>INV-1045</small></span><span class="chip chip-exc"><svg aria-hidden="true"><use href="#i-alert"/></svg>Flagged</span></li>
+          <li class="pair is-matched" style="--shift:-1"><span class="need">UPI &#8377;12,000.00</span><span class="link" aria-hidden="true"></span><span class="sol">&#8377;12,000.00 <small>INV-1046</small></span><span class="chip chip-ok"><svg aria-hidden="true"><use href="#i-check"/></svg>Matched</span></li>
+        </ol>
+        <div class="recon-foot">
+          <div class="meter" aria-hidden="true"><span data-meter></span></div>
+          <div class="recon-actions">
+            <button class="recon-btn replay" type="button" data-replay><svg class="ico" aria-hidden="true"><use href="#i-replay"/></svg>Replay</button>
+            <button class="recon-btn try" type="button" data-try><svg class="ico" aria-hidden="true"><use href="#i-hand"/></svg>Try it</button>
+          </div>
+        </div>
+        <p class="recon-caption">Four entries agree. One has two digits swapped, so it is flagged for a person to review, never forced to match.</p>
+      </figure>
+    </section>
+
+    <!-- AUDIT TRAIL -->
+    <section class="pane" id="audit" aria-labelledby="audit-title">
+      <header class="pane-head" data-reveal>
+        <h2 id="audit-title">Audit trail</h2>
+        <p class="pane-sub">My academic record in electronics and embedded systems, with GATE and Oracle SQL credentials.</p>
+      </header>
+      <div class="audit-grid" data-reveal>
+        <ul class="log">
+          <li><span class="log-when">2005 to 2009</span><span class="log-what"><b>B.E., Electronics &amp; Communication</b>Mahakal Institute of Technology, Ujjain (RGPV)</span><span class="log-fig">78.8%</span></li>
+          <li><span class="log-when">2009</span><span class="log-what"><b>GATE qualified</b>Electronics &amp; Communication</span><span class="log-fig">89.18 percentile</span></li>
+          <li class="log-gold"><span class="log-when">M.Tech</span><span class="log-what"><b>M.Tech in Embedded Systems, Gold Medalist</b>Devi Ahilya Vishwavidyalaya (DAVV), Indore</span><span class="log-fig">9.89 CGPA</span></li>
+          <li><span class="log-when">2015</span><span class="log-what"><b>Oracle SQL Fundamentals Certification</b>Oracle</span><span class="log-fig">85th percentile</span></li>
+        </ul>
+        <button class="medal-btn" type="button" data-medal title="Tap to spin">
+          <svg class="medal" viewBox="0 0 140 140">
+            <defs><path id="ring" d="M70 70m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs>
+            <circle class="medal-edge" cx="70" cy="70" r="67"/>
+            <text class="medal-text"><textPath href="#ring" textLength="304" lengthAdjust="spacing">GOLD MEDALIST, EMBEDDED SYSTEMS, DAVV,</textPath></text>
+            <circle class="medal-disc" cx="70" cy="70" r="38"/>
+            <text x="70" y="76" text-anchor="middle" class="medal-num">9.89</text>
+            <text x="70" y="88" text-anchor="middle" class="medal-unit">CGPA</text>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="pane contact" id="contact" aria-labelledby="contact-title">
+      <header class="pane-head" data-reveal>
+        <h2 id="contact-title">Have records that refuse to agree? Let&rsquo;s talk.</h2>
+      </header>
+      <ul class="log log-contact" data-reveal>
+        <li><span class="log-when">Email</span><span class="log-what"><a href="mailto:charushukla4u@gmail.com">charushukla4u@gmail.com</a></span><button class="log-act" type="button" data-copy="charushukla4u@gmail.com" data-copied="Email copied">Copy</button></li>
+        <li><span class="log-when">LinkedIn</span><span class="log-what"><a href="https://www.linkedin.com/in/charu-shukla-997b64aa/" target="_blank" rel="noopener">linkedin.com/in/charu-shukla-997b64aa</a></span></li>
+        <li><span class="log-when">Based in</span><span class="log-what">Ujjain, Madhya Pradesh, India</span></li>
+      </ul>
+      <div class="double-rule" aria-hidden="true"></div>
+      <div class="cta-row" data-reveal>
+        <a class="btn btn-ink" href="mailto:charushukla4u@gmail.com">Email me</a>
+        <button class="btn btn-quiet" type="button" data-print>Print a one-page brief</button>
+      </div>
+      <p class="fineprint">&copy; 2026 Charu Shukla Badeka. <abbr title="Errors and omissions excepted">E. &amp; O. E.</abbr></p>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <p class="status-main"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-status-text>Ready</span></p>
+    <p data-status-section>overview.md</p>
+    <p class="status-right">Ujjain, India</p>
+    <p class="status-clock" data-clock-wrap hidden><span class="clock" data-clock><span data-clock-text>IST</span></span> IST</p>
+  </footer>
+</div>
+
+<dialog class="palette" id="palette" aria-label="Jump to">
+  <input id="palette-input" type="text" placeholder="Type career, skills, payments, contact" autocomplete="off" aria-label="Search sections and actions">
+  <ul class="palette-list">
+    <li><button class="palette-item" type="button" data-go="#overview" data-keys="about who overview home name">Overview <small>who I am</small></button></li>
+    <li><button class="palette-item" type="button" data-go="#ledger" data-keys="career experience jobs work history ledger firmware iot embedded erp">Ledger <small>career</small></button></li>
+    <li><button class="palette-item" type="button" data-go="#layers" data-keys="skills stack tools python django sql aws layers">Layers <small>skills</small></button></li>
+    <li><button class="palette-item" type="button" data-go="#match" data-keys="demo match reconciliation payments upi bank try">Match <small>try a reconciliation</small></button></li>
+    <li><button class="palette-item" type="button" data-go="#audit" data-keys="education degree gate medal certificate audit">Audit trail <small>education</small></button></li>
+    <li><button class="palette-item" type="button" data-go="#contact" data-keys="contact email linkedin hire reach">Contact <small>reach me</small></button></li>
+    <li><button class="palette-item" type="button" data-do="copy" data-keys="copy email address">Copy email address</button></li>
+    <li><button class="palette-item" type="button" data-do="print" data-keys="print brief pdf export resume">Print a one-page brief</button></li>
+  </ul>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
