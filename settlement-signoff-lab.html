@@ -168,114 +168,53 @@ button:hover { background: var(--accent); color: #0b1420; }
 .lab-status{margin:1.4rem 0;padding:1rem;border-left:3px solid var(--accent);background:var(--panel)}
 .lab-status p:last-child{margin-bottom:0}
 .lab-rows{font-family:var(--mono);padding-inline-start:1.15rem;overflow-wrap:anywhere}
+.review-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.review-rows {list-style:none;padding:0;margin:0}
+.review-rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem .7rem;align-items:start;padding:.6rem 0;border-top:1px solid var(--line)}
+.review-rows small{grid-column:1/-1;color:var(--muted)}
+.review-rows span{font-variant-numeric:tabular-nums}
+#workbench details{border-top:1px solid var(--line);padding-block:1rem}
+#workbench summary{cursor:pointer;color:var(--accent)}
+#workbench summary+p{margin-top:1rem}
+@media(max-width:620px){.review-pair{grid-template-columns:1fr}}
 </style></head><body><a class="skip" href="#main">Skip to main</a>
 <header><div class="wrap"><a class="brand" href="index.html#settlement"><span>01</span>Silicon to Settlement</a><nav aria-label="Portfolio navigation"><a href="portfolio-details.html#projects">All projects</a></nav></div></header>
 <main id="main" class="wrap"><section class="lab-hero">
 <p class="kicker">Portfolio lab / Reconciliation controls</p><h1>Can we sign off?</h1>
 <p class="lead">Totals can agree while transactions are missing. Test what a finance team can conclude from references, cycle cutoffs and evidence of delivery.</p>
 <p>Independent browser demo with fictional inputs. It does not use client data, production code or a live banking connection, and it does not post transactions.</p>
-</section><section class="section" aria-labelledby="workbench-title" id="workbench">
-<div class="section-heading"><p class="kicker">Silicon to Settlement / Interactive workbench</p><h2 id="workbench-title">Follow the money, not just the total.</h2>
-<p>Select a reconciliation and inspect the evidence behind the result. All records, accounts and amounts are synthetic.</p></div>
+</section><section class="section" id="workbench" aria-labelledby="review-title">
+<p class="kicker">Silicon to Settlement / Reconciliation workbench</p>
+<h2 id="review-title">Review the evening cycle</h2>
+<p>Choose a reconciliation and a scenario. The left and right panels show what each side knows at the cutoff. All records are fictional.</p>
 <div class="project-grid">
 <div><label for="wb-flow"><strong>Reconciliation</strong></label><select class="lab-select" id="wb-flow"></select></div>
+<div id="wb-rail-box" hidden><label for="wb-rail"><strong>Network type</strong></label><select class="lab-select" id="wb-rail"></select></div>
 <div><label for="wb-case"><strong>Scenario</strong></label><select class="lab-select" id="wb-case"></select></div>
 <div id="wb-date-box" hidden><label for="wb-cycle"><strong>As of</strong></label><select class="lab-select" id="wb-cycle"><option value="now">Original cycle</option><option value="later">Later cycle</option></select></div>
 </div>
-<p id="wb-sources"></p><p id="wb-keys"></p>
-<div class="lab-status" role="status" aria-atomic="true"><h3 id="wb-state"></h3><p id="wb-note"></p><p id="wb-balances"></p></div>
-<div class="matrix-scroll" role="region" aria-label="Reconciliation detail" tabindex="0"><table class="example">
-<caption id="wb-caption"></caption><thead id="wb-head"></thead><tbody id="wb-body"></tbody></table></div>
-<h3>Posting proposal / TTUM and GEFU</h3>
-<p>Preview a balanced draft for one verified-looking break in the fixture. A real workflow must verify the accounts and amounts, record maker-checker approval, map to the bank’s accepted schema, and confirm the CBS acknowledgment. This demo never sends or posts anything.</p>
+<noscript><p>Enable JavaScript to use the reconciliation scenarios.</p></noscript>
+<p id="wb-keys"></p>
+<div class="review-pair" aria-label="Parallel reconciliation evidence">
+<article class="project-card"><h3 id="wb-left-title"></h3><p class="lab-number" id="wb-left-total"></p><ul class="review-rows" id="wb-left-rows"></ul></article>
+<article class="project-card"><h3 id="wb-right-title"></h3><p class="lab-number" id="wb-right-total"></p><ul class="review-rows" id="wb-right-rows"></ul></article>
+</div>
+<div class="lab-status" role="status" aria-atomic="true"><h3 id="wb-state"></h3><p id="wb-note"></p><p id="wb-diff"></p></div>
+<details id="wb-posting"><summary><strong>Review posting proposal · TTUM / GEFU</strong></summary>
+<p>Preview only. A real posting requires a bank-approved mapping, maker-checker approval and a verified CBS acknowledgment. The same synthetic event keeps the same proposal ID when switching adapters.</p>
 <label for="wb-format"><strong>Target adapter</strong></label><select class="lab-select" id="wb-format"><option value="TTUM">Finacle TTUM</option><option value="GEFU">Oracle FLEXCUBE GEFU</option></select>
-<p id="wb-post-summary"></p><div class="matrix-scroll" role="region" aria-label="Posting preview" tabindex="0"><table class="example"><caption id="wb-post-caption"></caption><thead id="wb-post-head"></thead><tbody id="wb-post"></tbody></table></div>
-<details><summary><strong>What keeps a rerun from posting twice?</strong></summary><p>Keep a stable proposal ID for the original evidence and business event. Replaying the same inputs returns the same proposal. If its state is approved, exported or acknowledged, look up the existing record rather than issuing another adjustment. A different payload for the same event needs review. The preview does not persist state or enforce this outside the browser.</p></details>
-</section>
-<section class="section" aria-labelledby="narration-title" id="narration-lab">
-<p class="kicker">Probable matching / Explainable evidence</p><h2 id="narration-title">The narration rarely arrives in the same language.</h2>
-<p>For this synthetic candidate set, amount, currency and business date are already equal. Try aliases such as “trf” and “transfer,” or “rev” and “reversal.” The browser shows an explainable vocabulary-overlap baseline; mismatched financial event types go to review, not to posting.</p>
-<div class="project-grid">
-<label for="wb-narr-a"><strong>Narration A</strong><input id="wb-narr-a" class="lab-select" value="NEFT trf rent"></label>
-<label for="wb-narr-b"><strong>Narration B</strong><input id="wb-narr-b" class="lab-select" value="NEFT transfer rent"></label>
-</div><p id="wb-narr-result" role="status"></p>
-<p><a href="splink-narration-demo.py">Download the Python Splink example</a> · <a href="https://moj-analytical-services.github.io/splink/getting_started.html">Splink documentation</a></p>
-<p>The Python example uses Splink for probabilistic candidate ranking. A separate vocabulary step maps known aliases to an intent; it is not a meaning-aware embedding model. Run locally after installing <code>splink&gt;=4,&lt;5</code> and <code>pandas</code>. Its synthetic comparison weights are not calibrated for production.</p>
-</section>
-<section class="section" aria-labelledby="test-title"><h2 id="test-title">Review the evening cycle</h2>
-<label for="scenario"><strong>Choose a test case</strong></label><select class="lab-select" id="scenario"></select>
-<noscript><p>Enable JavaScript to run the sample scenarios.</p></noscript>
-<div class="project-grid">
-<article class="project-card"><h3>Expected</h3><p class="lab-number" id="expected"></p><ul class="lab-rows" id="expected-rows"></ul></article>
-<article class="project-card"><h3>Accepted evidence</h3><p class="lab-number" id="actual"></p><ul class="lab-rows" id="actual-rows"></ul></article>
-</div><div class="lab-status" role="status" aria-atomic="true"><h3 id="decision"></h3><p id="why"></p><p id="evidence"></p></div>
-<p><strong>Design boundary:</strong> This sample uses a single mandatory feed, one currency, exact matches and an explicit cycle label. It tests readiness for review, not actual approval or ledger acceptance.</p>
+<p id="wb-post-summary"></p>
+<div class="review-pair" aria-label="Balanced posting proposal">
+<article class="project-card"><h3 id="wb-dr-label">Debit</h3><p id="wb-dr"></p></article>
+<article class="project-card"><h3 id="wb-cr-label">Credit</h3><p id="wb-cr"></p></article>
+</div></details>
+<details id="narration-lab"><summary><strong>Compare narrations · probable matching</strong></summary>
+<p>This synthetic pair has the same date, amount and currency. The browser shows vocabulary overlap, not a confirmed match. The separate <a href="splink-narration-demo.py">Splink Python example</a> ranks candidates with a transparent intent-normalization step; it does not use embeddings or post anything.</p>
+<div class="review-pair"><label for="wb-narr-a"><strong>Left narration</strong><input id="wb-narr-a" class="lab-select" value="NEFT trf rent"></label>
+<label for="wb-narr-b"><strong>Right narration</strong><input id="wb-narr-b" class="lab-select" value="NEFT transfer rent"></label></div>
+<p id="wb-narr-result" role="status"></p></details>
 </section></main><footer><div class="wrap"><a href="index.html#settlement">Back to Charu’s profile</a><a href="https://github.com/charuBancapp/charubancapp.github.io/blob/main/settlement-signoff-lab.html">Read the source on GitHub</a></div></footer>
-<script>function decide(c){
- const sum=rows=>rows.reduce((n,r)=>n+r.paise,0);
- const checks=c.deliveries.filter(b=>b.cycle===c.cycle);
- const accepted=checks[0]||null, replays=[], conflicts=[];
- const key=rows=>JSON.stringify(rows.map(r=>[r.ref,r.paise]).sort((a,b)=>a[0].localeCompare(b[0])||a[1]-b[1]));
- for(const next of checks.slice(1)) {
-   if(next.batch===accepted.batch && key(next.rows)===key(accepted.rows)) replays.push(next.source);
-   else conflicts.push(next.source);
- }
- const actual=accepted?.rows??[], seen=new Set(), duplicates=new Set();
- for(const row of actual){if(seen.has(row.ref)) duplicates.add(row.ref);seen.add(row.ref);}
- const expectedMap=new Map(c.expected.map(row=>[row.ref,row.paise]));
- const actualMap=new Map(actual.map(row=>[row.ref,row.paise]));
- const breaks=[];
- for(const [ref,amount] of expectedMap){
-   if(!actualMap.has(ref)) breaks.push(ref+" expected; not received");
-   else if(actualMap.get(ref)!==amount) breaks.push(ref+" has a different amount");
- }
- for(const ref of actualMap.keys()) if(!expectedMap.has(ref)) breaks.push(ref+" received; not expected");
- for(const ref of duplicates) breaks.push(ref+" appears more than once");
- const status=!accepted ? "Awaiting required feed" : conflicts.length||breaks.length ? "Review before close" : !actual.length ? "No activity confirmed" : "Ready for sign-off";
- return {status,actual:accepted?actual:null,expectedTotal:sum(c.expected),actualTotal:accepted?sum(actual):null,breaks,replays,conflicts,ignored:c.deliveries.length-checks.length};
-}
-const row=(ref,paise)=>({ref,paise});
-const cycle="2026-11-19 / evening", prior="2026-11-18 / evening";
-const feed=(source,rows,batch="B-001",deliveryCycle=cycle)=>({source,rows,batch,cycle:deliveryCycle});
-const left=[row("0001",120000),row("0002",120000)];
-const cases={
- control:{label:"Clean control",why:"The required feed arrived and both references match in the selected cycle.",expected:left,deliveries:[feed("Scheduled file",[...left].reverse())]},
- same:{label:"Equal totals, wrong references",why:"The same two amounts arrive with duplicate reference 0001. Matching by value alone can hide the missing 0002.",expected:left,deliveries:[feed("Scheduled file",[row("0001",120000),row("0001",120000)])]},
- cutoff:{label:"Credit belongs to yesterday",why:"Yesterday's equal-value credit does not establish today's settlement.",expected:[left[0]],deliveries:[feed("Prior cycle",[left[0]],"B-000",prior)]},
- missing:{label:"Missing required feed",why:"There is no current-cycle evidence. Do not display a received total of zero.",expected:[],deliveries:[]},
- zero:{label:"Confirmed zero activity",why:"The source explicitly delivered a valid zero-row batch for this cycle.",expected:[],deliveries:[feed("Confirmed zero-row file",[])]},
- replay:{label:"Identical replay after manual intake",why:"The matching batch ID and payload are unchanged. Acknowledge the later copy without adding any rows.",expected:left,deliveries:[feed("Reviewed manual file",left),feed("Later scheduled copy",[...left].reverse())]},
- conflict:{label:"Changed replay needs review",why:"The same batch ID arrived with different content. Hold for review rather than silently replacing or appending.",expected:left,deliveries:[feed("Reviewed manual file",left),feed("Changed scheduled copy",[left[0],row("0002",119500)])]}
-};
-for(const c of Object.values(cases)) c.cycle=cycle;
-const sel=document.getElementById("scenario");
-const field=id=>document.getElementById(id);
-const money=n=>n===null?"Not received":new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR"}).format(n/100);
-function putRows(id,rows){
- const target=field(id); target.replaceChildren();
- for(const r of rows??[]){
-  const li=document.createElement("li");li.textContent=r.ref+" · "+money(r.paise);target.append(li);
- }
- if(!rows?.length){const li=document.createElement("li");li.textContent=rows===null?"Awaiting feed":"No rows";target.append(li);}
-}
-function render(){
- const c=cases[sel.value],out=decide(c);
- field("decision").textContent=out.status;
- field("why").textContent=c.why;
- field("expected").textContent=money(out.expectedTotal);
- field("actual").textContent=money(out.actualTotal);
- putRows("expected-rows",c.expected);putRows("actual-rows",out.actual);
- field("evidence").textContent=[
- ...out.breaks,
- ...out.replays.map(x=>"Duplicate ignored: "+x+"."),
- ...out.conflicts.map(x=>"Conflicting delivery held: "+x+"."),
- ...(out.ignored?[out.ignored+" delivery outside the selected cycle."]:[])
- ].join(" ")||"No additional breaks in the selected evidence.";
-}
-for(const [value,c] of Object.entries(cases)){
- const el=document.createElement("option");el.value=value;el.textContent=c.label;sel.append(el);
-}
-sel.value="same";sel.addEventListener("change",render);render();</script><script>(()=>{
+<script>(()=>{
 const flows={
  bank:{name:"Bank statement to GL",sources:["Bank statement","Cash GL"],kind:"brs"},
  gl:{name:"GL to GL",sources:["Control GL","Settlement / subledger GL"],kind:"brs"},
@@ -344,62 +283,109 @@ function narrative(a,b){
  const risky=(A.includes("refund")&&B.includes("reversal"))||(A.includes("reversal")&&B.includes("refund"));
  return {common,score:common.length/(new Set([...A,...B]).size||1),risky};
 }
-const $=id=>document.getElementById(id);
-const money=n=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR"}).format(n/100);
-function put(id,str){$(id).textContent=str;}
-function fill(id,rows,tag="td"){const el=$(id);el.replaceChildren();for(const row of rows){const tr=document.createElement("tr");for(const val of row){const td=document.createElement(tag);if(tag==="th")td.scope="col";td.textContent=val;tr.append(td);}el.append(tr);}}
-function options(id,opts){$(id).replaceChildren();for(const [value,text] of opts){const option=document.createElement("option");option.value=value;option.textContent=text;$(id).append(option);}}
-const brsScenarios=[["base","Balanced bridge with book adjustments"],["timing","Review unresolved timing and book items"],["break","Unexplained difference remains"]];
-const fmt={
- TTUM:{name:"Finacle TTUM",headers:["Proposal reference","Demo account","D/C","Amount INR","Narration"],sides:{DR:"D",CR:"C"}},
- GEFU:{name:"Oracle FLEXCUBE GEFU",headers:["External reference","Demo account","DR/CR","Amount INR","Transaction description"],sides:{DR:"DR",CR:"CR"}}
-};
-function render(){
- const key=$("wb-flow").value, scenario=$("wb-case").value, flow=flows[key];if(!flow||!scenario)return;
- const asOf=$("wb-cycle").value;
- put("wb-sources",flow.sources.join(" ↔ "));
- $("wb-date-box").hidden=flow.kind!=="payment"||scenario!=="late";
- let delta=0, proposalID="", original="";
- if(flow.kind==="brs"){
-   const r=brs(key,scenario);
-   put("wb-caption",key==="bank"?"Bank reconciliation statement":"Balance reconciliation statement");
-   put("wb-state",r.status);put("wb-note",r.note);
-   put("wb-balances","Adjusted A "+money(r.adjustedA)+" · Adjusted B "+money(r.adjustedB)+" · Unexplained A minus B "+money(r.diff));
-   put("wb-keys","Scope: INR, same business date, signed debits and credits shown as balance effects.");
-   fill("wb-head",[[flow.sources[0], "Balance effect / total",flow.sources[1],"Balance effect / total"]],"th");
-   const A=[["Closing balance",money(r.a)],...r.adjustmentsA.map(x=>[x.name,money(x.paise)]),["Adjusted balance",money(r.adjustedA)]];
-   const B=[["Closing balance",money(r.baseB)],...r.adjustmentsB.map(x=>[x.name,money(x.paise)]),["Adjusted balance",money(r.adjustedB)]];
-   const n=Math.max(A.length,B.length);fill("wb-body",Array.from({length:n},(_,i)=>[...(A[i]||["",""]),...(B[i]||["",""])]));
-   if(!r.diff){
-     delta=key==="bank"?-bridgeSets[key].fee:bridgeSets[key].fee;
-     original=key==="bank"?"Verified bank-fee line, not the timing items":"Verified fee reclassification, not the in-transit settlement";
-     proposalID="DEMO-"+key.toUpperCase()+"-FEE-001";
-   }
- }else{
-   const r=lifecycle(key,scenario,asOf);delta=r.delta; original=r.original; proposalID="DEMO-"+key.toUpperCase()+"-"+scenario.toUpperCase()+"-001";
-   put("wb-caption","Transaction lifecycle and evidence");
-   put("wb-state",r.status);put("wb-note",r.note);
-   put("wb-balances","Expected settlement "+money(r.net)+" · CBS booked "+money(r.actual)+" · Open movement "+money(r.delta));
-   put("wb-keys","Example matching keys: "+flow.refs.join(" → ")+". For network/UPI/IMPS, “authorization” is the original payment instruction, not a card hold.");
-   fill("wb-head",[["Reference","Stage","Amount","Cycle","Evidence"]],"th");
-   fill("wb-body",r.records.map(x=>[x.id,x.leg,money(x.amount),x.when,x.note]));
+
+function decide(c){
+ const sum=rows=>rows.reduce((n,r)=>n+r.paise,0);
+ const checks=c.deliveries.filter(b=>b.cycle===c.cycle);
+ const accepted=checks[0]||null, replays=[], conflicts=[];
+ const key=rows=>JSON.stringify(rows.map(r=>[r.ref,r.paise]).sort((a,b)=>a[0].localeCompare(b[0])||a[1]-b[1]));
+ for(const next of checks.slice(1)) {
+   if(next.batch===accepted.batch && key(next.rows)===key(accepted.rows)) replays.push(next.source);
+   else conflicts.push(next.source);
  }
- const adapter=fmt[$("wb-format").value];
- const lines=journal(delta,proposalID);
- put("wb-post-caption",adapter.name+" conceptual mapping preview (not an uploadable file)");
- fill("wb-post-head",[adapter.headers],"th");
- fill("wb-post",lines.map(x=>[x.id,x.account,adapter.sides[x.side],money(x.amount),original]));
- put("wb-post-summary",lines.length?"Draft only · "+proposalID+" · DR "+money(lines[0].amount)+" = CR "+money(lines[1].amount)+" · No CBS acknowledgment.":"No draft for this scenario. An unexplained BRS difference or timing-only item is not a posting instruction.");
+ const actual=accepted?.rows??[], seen=new Set(), duplicates=new Set();
+ for(const row of actual){if(seen.has(row.ref)) duplicates.add(row.ref);seen.add(row.ref);}
+ const expectedMap=new Map(c.expected.map(row=>[row.ref,row.paise]));
+ const actualMap=new Map(actual.map(row=>[row.ref,row.paise]));
+ const breaks=[];
+ for(const [ref,amount] of expectedMap){
+   if(!actualMap.has(ref)) breaks.push(ref+" expected; not received");
+   else if(actualMap.get(ref)!==amount) breaks.push(ref+" has a different amount");
+ }
+ for(const ref of actualMap.keys()) if(!expectedMap.has(ref)) breaks.push(ref+" received; not expected");
+ for(const ref of duplicates) breaks.push(ref+" appears more than once");
+ const status=!accepted ? "Awaiting required feed" : conflicts.length||breaks.length ? "Review before close" : !actual.length ? "No activity confirmed" : "Ready for sign-off";
+ return {status,actual:accepted?actual:null,expectedTotal:sum(c.expected),actualTotal:accepted?sum(actual):null,breaks,replays,conflicts,ignored:c.deliveries.length-checks.length};
 }
-function selectFlow(){
- const f=flows[$("wb-flow").value];options("wb-case",f.kind==="brs"?brsScenarios:Object.entries(paymentScenarios).map(([id,x])=>[id,x.label]));
- $("wb-case").value=f.kind==="brs"?"base":"split";$("wb-cycle").value="now";render();
+const row=(ref,paise)=>({ref,paise});
+const cycle="2026-11-19 / evening", prior="2026-11-18 / evening";
+const feed=(source,rows,batch="B-001",deliveryCycle=cycle)=>({source,rows,batch,cycle:deliveryCycle});
+const left=[row("0001",120000),row("0002",120000)];
+const cases={
+ control:{label:"Clean control",why:"The required feed arrived and both references match in the selected cycle.",expected:left,deliveries:[feed("Scheduled file",[...left].reverse())]},
+ same:{label:"Equal totals, wrong references",why:"The same two amounts arrive with duplicate reference 0001. Matching by value alone can hide the missing 0002.",expected:left,deliveries:[feed("Scheduled file",[row("0001",120000),row("0001",120000)])]},
+ cutoff:{label:"Credit belongs to yesterday",why:"Yesterday's equal-value credit does not establish today's settlement.",expected:[left[0]],deliveries:[feed("Prior cycle",[left[0]],"B-000",prior)]},
+ missing:{label:"Missing required feed",why:"There is no current-cycle evidence. Do not display a received total of zero.",expected:[],deliveries:[]},
+ zero:{label:"Confirmed zero activity",why:"The source explicitly delivered a valid zero-row batch for this cycle.",expected:[],deliveries:[feed("Confirmed zero-row file",[])]},
+ replay:{label:"Identical replay after manual intake",why:"The matching batch ID and payload are unchanged. Acknowledge the later copy without adding any rows.",expected:left,deliveries:[feed("Reviewed manual file",left),feed("Later scheduled copy",[...left].reverse())]},
+ conflict:{label:"Changed replay needs review",why:"The same batch ID arrived with different content. Hold for review rather than silently replacing or appending.",expected:left,deliveries:[feed("Reviewed manual file",left),feed("Changed scheduled copy",[left[0],row("0002",119500)])]}
+};
+for(const c of Object.values(cases)) c.cycle=cycle;
+
+const $=id=>document.getElementById(id);
+const put=(id,value)=>{$(id).textContent=value;};
+const money=n=>n===null?"Not received":new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR"}).format(n/100);
+function opts(id,values){const select=$(id);select.replaceChildren();for(const [value,label] of values){const option=document.createElement("option");option.value=value;option.textContent=label;select.append(option);}}
+function display(side,title,total,rows){
+ put("wb-"+side+"-title",title);put("wb-"+side+"-total",money(total));
+ const list=$("wb-"+side+"-rows");list.replaceChildren();
+ for(const [label,val,note] of rows){const li=document.createElement("li"),name=document.createElement("strong"),amount=document.createElement("span");
+ name.textContent=label;amount.textContent=val;li.append(name,amount);
+ if(note){const small=document.createElement("small");small.textContent=note;li.append(small);}list.append(li);}
+}
+const brsOptions=[["base","Balance bridge with book adjustments"],["timing","Outstanding timing items"],["break","Unexplained balance difference"]];
+function render(){
+ const selected=$("wb-flow").value, key=selected==="network"?$("wb-rail").value:selected;
+ const sc=$("wb-case").value,flow=flows[key];if(!flow||!sc)return;
+ const asOf=$("wb-cycle").value, format=$("wb-format").value;let delta=0,id="",context="";
+ $("wb-date-box").hidden=sc!=="late";
+ if(flow.kind==="brs"){
+   const r=brs(key,sc);
+   put("wb-keys",key==="bank"?"Bank reconciliation statement (BRS) · INR · same business date.":"Balance reconciliation statement (BRS) · two ledgers in INR · same business date.");
+   const side=(base,items,adjusted)=>[["Closing balance",money(base)],...items.map(x=>[x.name,money(x.paise)]),["Adjusted closing balance",money(adjusted)]];
+   display("left",flow.sources[0],r.adjustedA,side(r.a,r.adjustmentsA,r.adjustedA));display("right",flow.sources[1],r.adjustedB,side(r.baseB,r.adjustmentsB,r.adjustedB));
+   put("wb-state",r.status);put("wb-note",r.note);put("wb-diff","Unexplained balance (left minus right): "+money(r.diff));
+   if(!r.diff){delta=key==="bank"?-bridgeSets[key].fee:bridgeSets[key].fee;id="DEMO-"+key.toUpperCase()+"-FEE-001";context="One illustrative fee item; the timing rows are not posted.";}
+ }else if(sc.startsWith("ctrl/")){
+   const c=cases[sc.slice(5)],r=decide(c),formatRows=(rows,empty)=>rows?.length?rows.map(x=>[x.ref,money(x.paise)]):[[empty,""]];
+   put("wb-keys","Cycle evidence · exact reference within the selected business cycle.");
+   display("left",flow.sources[0]+" · expected",r.expectedTotal,formatRows(c.expected,"No expected rows"));
+   display("right",flow.sources[1]+" · accepted",r.actualTotal,formatRows(r.actual,r.actual===null?"Required feed not received":"Source explicitly confirmed zero rows"));
+   put("wb-state",r.status);put("wb-note",c.why);
+   put("wb-diff",[...r.breaks,...r.replays.map(x=>"Duplicate ignored: "+x),...r.conflicts.map(x=>"Conflicting replacement held: "+x),...(r.ignored?["Prior-cycle evidence excluded."]:[])].join(" · ")||"No additional breaks in the accepted evidence.");
+ }else{
+   const r=lifecycle(key,sc,asOf);
+   put("wb-keys","Match evidence: "+flow.refs.join(" → ")+". A payment instruction or authorization is not itself a posting.");
+   const row=x=>[x.leg,money(x.amount),x.id+" · "+x.when+" · "+x.note];
+   const left=r.records.filter(x=>!x.leg.startsWith("CBS")).map(row),right=r.records.filter(x=>x.leg.startsWith("CBS")).map(row);
+   display("left",flow.sources[0]+" · expected settlement",r.net,left);
+   display("right",flow.sources[1]+" · booked",r.actual,right);
+   put("wb-state",r.status);put("wb-note",r.note);put("wb-diff","Open movement (left minus right): "+money(r.delta));
+   delta=r.delta;id="DEMO-"+key.toUpperCase()+"-"+sc.toUpperCase()+"-001";context="Original reference "+r.original+".";
+ }
+ const j=journal(delta,id);const formatName=format==="TTUM"?"Finacle TTUM":"Oracle FLEXCUBE GEFU";
+ put("wb-post-summary",j.length?formatName+" mapping preview · "+id+" · "+context+" Draft only; no bank file or acknowledgment.":"No posting draft for this case. Missing evidence and unexplained balances stay open for review.");
+ for(const [side,name] of [["DR","dr"],["CR","cr"]]){
+  const x=j.find(row=>row.side===side);
+  put("wb-"+name+"-label",(side==="DR"?"Debit":"Credit")+" · "+(format==="TTUM"?side[0]:side));
+  put("wb-"+name,x?x.account+" · "+money(x.amount):"Not applicable");
+ }
+}
+function chooseFlow(){
+ const selected=$("wb-flow").value;
+ $("wb-rail-box").hidden=selected!=="network";
+ const flow=flows[selected];
+ opts("wb-case",flow.kind==="brs"?brsOptions:[...Object.entries(paymentScenarios).map(([k,x])=>[k,x.label]),...Object.entries(cases).map(([k,x])=>["ctrl/"+k,"Cycle evidence: "+x.label])]);
+ $("wb-case").value=flow.kind==="brs"?"base":"split";$("wb-cycle").value="now";render();
 }
 function narr(){const {common,score,risky}=narrative($("wb-narr-a").value,$("wb-narr-b").value);
- put("wb-narr-result",(risky?"Conflicting event types. Do not suggest a match.":score>=.6?"Candidate for review, not a match.":"Weak candidate.")+" Vocabulary overlap: "+Math.round(score*100)+"%. Shared terms: "+(common.join(", ")||"none")+".");}
-options("wb-flow",Object.entries(flows).map(([id,x])=>[id,x.name]));$("wb-flow").value="bank";
-$("wb-flow").addEventListener("change",selectFlow);
+ put("wb-narr-result",(risky?"Conflicting event types; do not propose a match.":score>=.6?"Candidate for review, not a match.":"Weak candidate.")+" Vocabulary overlap: "+Math.round(score*100)+"%. Shared terms: "+(common.join(", ")||"none")+".");}
+opts("wb-flow",Object.entries(flows).map(([k,v])=>[k,k==="network"?"Network to CBS (any rail)":v.name]));
+opts("wb-rail",[["network","Generic network / payment feed"],["ctf","Visa card network (CTF)"],["ipm","Mastercard card network (IPM)"],["upi","UPI payment rail"],["imps","IMPS payment rail"]]);
+$("wb-flow").value="bank";$("wb-rail").value="network";
+$("wb-flow").addEventListener("change",chooseFlow);
 $("wb-case").addEventListener("change",()=>{$("wb-cycle").value="now";render();});
-for(const k of ["wb-cycle","wb-format"])$(k).addEventListener("change",render);
-for(const k of ["wb-narr-a","wb-narr-b"])$(k).addEventListener("input",narr);
-selectFlow();narr();})();</script></body></html>
+for(const id of ["wb-rail","wb-cycle","wb-format"])$(id).addEventListener("change",render);
+for(const id of ["wb-narr-a","wb-narr-b"])$(id).addEventListener("input",narr);
+chooseFlow();narr();
+})();</script></body></html>
