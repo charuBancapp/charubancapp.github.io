@@ -174,7 +174,35 @@ button:hover { background: var(--accent); color: #0b1420; }
 <p class="kicker">Portfolio lab / Reconciliation controls</p><h1>Can we sign off?</h1>
 <p class="lead">Totals can agree while transactions are missing. Test what a finance team can conclude from references, cycle cutoffs and evidence of delivery.</p>
 <p>Independent browser demo with fictional inputs. It does not use client data, production code or a live banking connection, and it does not post transactions.</p>
-</section><section class="section" aria-labelledby="test-title"><h2 id="test-title">Review the evening cycle</h2>
+</section><section class="section" aria-labelledby="workbench-title" id="workbench">
+<div class="section-heading"><p class="kicker">Silicon to Settlement / Interactive workbench</p><h2 id="workbench-title">Follow the money, not just the total.</h2>
+<p>Select a reconciliation and inspect the evidence behind the result. All records, accounts and amounts are synthetic.</p></div>
+<div class="project-grid">
+<div><label for="wb-flow"><strong>Reconciliation</strong></label><select class="lab-select" id="wb-flow"></select></div>
+<div><label for="wb-case"><strong>Scenario</strong></label><select class="lab-select" id="wb-case"></select></div>
+<div id="wb-date-box" hidden><label for="wb-cycle"><strong>As of</strong></label><select class="lab-select" id="wb-cycle"><option value="now">Original cycle</option><option value="later">Later cycle</option></select></div>
+</div>
+<p id="wb-sources"></p><p id="wb-keys"></p>
+<div class="lab-status" role="status" aria-atomic="true"><h3 id="wb-state"></h3><p id="wb-note"></p><p id="wb-balances"></p></div>
+<div class="matrix-scroll" role="region" aria-label="Reconciliation detail" tabindex="0"><table class="example">
+<caption id="wb-caption"></caption><thead id="wb-head"></thead><tbody id="wb-body"></tbody></table></div>
+<h3>Posting proposal / TTUM and GEFU</h3>
+<p>Preview a balanced draft for one verified-looking break in the fixture. A real workflow must verify the accounts and amounts, record maker-checker approval, map to the bank’s accepted schema, and confirm the CBS acknowledgment. This demo never sends or posts anything.</p>
+<label for="wb-format"><strong>Target adapter</strong></label><select class="lab-select" id="wb-format"><option value="TTUM">Finacle TTUM</option><option value="GEFU">Oracle FLEXCUBE GEFU</option></select>
+<p id="wb-post-summary"></p><div class="matrix-scroll" role="region" aria-label="Posting preview" tabindex="0"><table class="example"><caption id="wb-post-caption"></caption><thead id="wb-post-head"></thead><tbody id="wb-post"></tbody></table></div>
+<details><summary><strong>What keeps a rerun from posting twice?</strong></summary><p>Keep a stable proposal ID for the original evidence and business event. Replaying the same inputs returns the same proposal. If its state is approved, exported or acknowledged, look up the existing record rather than issuing another adjustment. A different payload for the same event needs review. The preview does not persist state or enforce this outside the browser.</p></details>
+</section>
+<section class="section" aria-labelledby="narration-title" id="narration-lab">
+<p class="kicker">Probable matching / Explainable evidence</p><h2 id="narration-title">The narration rarely arrives in the same language.</h2>
+<p>For this synthetic candidate set, amount, currency and business date are already equal. Try aliases such as “trf” and “transfer,” or “rev” and “reversal.” The browser shows an explainable vocabulary-overlap baseline; mismatched financial event types go to review, not to posting.</p>
+<div class="project-grid">
+<label for="wb-narr-a"><strong>Narration A</strong><input id="wb-narr-a" class="lab-select" value="NEFT trf rent"></label>
+<label for="wb-narr-b"><strong>Narration B</strong><input id="wb-narr-b" class="lab-select" value="NEFT transfer rent"></label>
+</div><p id="wb-narr-result" role="status"></p>
+<p><a href="splink-narration-demo.py">Download the Python Splink example</a> · <a href="https://moj-analytical-services.github.io/splink/getting_started.html">Splink documentation</a></p>
+<p>The Python example uses Splink for probabilistic candidate ranking. A separate vocabulary step maps known aliases to an intent; it is not a meaning-aware embedding model. Run locally after installing <code>splink&gt;=4,&lt;5</code> and <code>pandas</code>. Its synthetic comparison weights are not calibrated for production.</p>
+</section>
+<section class="section" aria-labelledby="test-title"><h2 id="test-title">Review the evening cycle</h2>
 <label for="scenario"><strong>Choose a test case</strong></label><select class="lab-select" id="scenario"></select>
 <noscript><p>Enable JavaScript to run the sample scenarios.</p></noscript>
 <div class="project-grid">
@@ -247,4 +275,131 @@ function render(){
 for(const [value,c] of Object.entries(cases)){
  const el=document.createElement("option");el.value=value;el.textContent=c.label;sel.append(el);
 }
-sel.value="same";sel.addEventListener("change",render);render();</script></body></html>
+sel.value="same";sel.addEventListener("change",render);render();</script><script>(()=>{
+const flows={
+ bank:{name:"Bank statement to GL",sources:["Bank statement","Cash GL"],kind:"brs"},
+ gl:{name:"GL to GL",sources:["Control GL","Settlement / subledger GL"],kind:"brs"},
+ ctf:{name:"Card: Visa CTF to CBS",sources:["Visa CTF clearing","CBS card ledger"],refs:["Authorization code + token + date","Clearing reference / ARN","CBS posting reference"],kind:"payment"},
+ ipm:{name:"Card: Mastercard IPM to CBS",sources:["Mastercard IPM clearing","CBS card ledger"],refs:["Authorization code + token + date","IPM clearing reference","CBS posting reference"],kind:"payment"},
+ network:{name:"Network to CBS",sources:["Network settlement feed","CBS settlement ledger"],refs:["Original network transaction ID","Settlement reference + cycle","CBS posting reference"],kind:"payment"},
+ upi:{name:"UPI",sources:["UPI switch + NPCI settlement","CBS UPI ledger"],refs:["Original UPI reference + participant","RRN + settlement cycle","CBS posting reference"],kind:"payment"},
+ imps:{name:"IMPS",sources:["IMPS switch + network settlement","CBS IMPS ledger"],refs:["Original IMPS reference + participant","RRN + settlement cycle","CBS posting reference"],kind:"payment"}
+};
+const opening=(name,paise)=>({name,paise});
+const bridgeSets={
+ bank:{base:[10000000,9995000],timing:[opening("Deposit recorded in books; not yet credited by bank",30000),opening("Outgoing payment recorded in books; not yet debited", -10000)],books:[opening("Bank interest credited; not yet recorded in GL",30000),opening("Bank fee debited; not yet recorded in GL",-5000)],fee:5000},
+ gl:{base:[10000000,10036000],timing:[opening("In-transit settlement expected on control GL",40000)],books:[opening("Fee reclassification missing from settlement GL",4000)],fee:4000}
+};
+function brs(key,scenario){
+ const s=bridgeSets[key], [a,b]=s.base;
+ const adjustmentsA=scenario==="timing"?s.timing:[...s.timing];
+ const adjustmentsB=[...s.books];
+ const baseB=b+(scenario==="break"?12000:0);
+ const sum=x=>x.reduce((n,r)=>n+r.paise,0);
+ const adjustedA=a+sum(adjustmentsA), adjustedB=baseB+sum(adjustmentsB);
+ return {a,baseB,adjustmentsA,adjustmentsB,adjustedA,adjustedB,diff:adjustedA-adjustedB,
+ status:adjustedA!==adjustedB?"Out of balance":scenario==="timing"?"Bridge balances; book entries pending":"Bridge balances; review evidence",
+ note:key==="gl"?"A balance reconciliation statement for two ledgers, not a bank statement. Include only differences supported by the source ledger and cutoff.":"Bank reconciliation statement: timing items stay on the statement side. Verified bank-only items explain proposed book adjustments. A balanced bridge is not approval to post."};
+}
+const paymentScenarios={
+ split:{label:"Split clearing + partial reversal",auth:125000,rev:25000,parts:[65000,35000],ledger:100000,reason:"Two clearing records settle the remaining amount. The authorization reversal releases an unused hold; it is not a cash refund."},
+ late:{label:"Late presentment after cutoff",auth:90000,rev:0,parts:[90000],ledger:0,late:true,reason:"No clearing accepted in the selected cycle. Keep the item open; use the later cycle when the presentment arrives."},
+ duplicate:{label:"Duplicate clearing delivery",auth:80000,rev:0,parts:[80000,80000],ledger:80000,dupe:true,reason:"Two deliveries carry the same clearing ID and payload. Count one financial event."},
+ reversed:{label:"Failed payment / full reversal",auth:100000,rev:100000,parts:[],ledger:0,reason:"Release the authorization or reservation; no clearing or CBS cash posting is expected in this model."},
+ contra:{label:"Posted transaction reversed; CBS contra missing",auth:210000,rev:0,parts:[210000],contra:210000,ledger:210000,reason:"The original financial posting was already booked. The linked reversal is separately accepted by the network; the CBS contra is absent. Reversing an authorization would not correct this ledger."},
+ refund:{label:"Settled refund, CBS credit missing",auth:150000,rev:0,parts:[150000],refund:35000,ledger:150000,reason:"The refund is a new linked financial event, not an authorization reversal. Check original reference and currency before drafting the correction."},
+ exception:{label:"Settlement present; CBS posting missing",auth:175000,rev:0,parts:[175000],ledger:0,reason:"The external clearing or confirmed settlement is in cycle, but the ledger has not posted it. Check CBS before approving any correction."}
+};
+function lifecycle(key,scenario,cycle){
+ const s=paymentScenarios[scenario],p=key.toUpperCase();
+ const records=[{id:p+"-A0001",leg:"Authorization / original instruction",amount:s.auth,when:"Selected cycle",note:"Original reference retained"}];
+ if(s.rev) records.push({id:p+"-R0001",leg:"Authorization / reservation reversal",amount:-s.rev,when:"Selected cycle",note:"No cash posting"});
+ if(key==="upi"||key==="imps") records.push({id:p+"-W0001",leg:"Switch confirms original instruction",amount:s.auth,when:"Selected cycle",note:"Switch evidence; not added to clearing totals"});
+ const seen=new Set();
+ let net=0;
+ s.parts.forEach((amount,i)=>{
+   const id=p+"-S"+String(s.dupe?1:i+1).padStart(4,"0"),dup=seen.has(id);
+   if(!dup&&!s.late) net+=amount;
+   if(!dup&&s.late&&cycle==="later") net+=amount;
+   seen.add(id);
+   records.push({id,leg:"Clearing / network settlement",amount,when:s.late?"Later cycle":"Selected cycle",note:dup?"Duplicate ignored":s.late&&cycle!=="later"?"Outside selected cutoff":"Counted once"});
+ });
+ if(s.refund){net-=s.refund;records.push({id:p+"-F0001",leg:"Linked financial refund",amount:-s.refund,when:"Selected cycle",note:"Separate financial event"});}
+ if(s.contra){net-=s.contra;records.push({id:p+"-C0001",leg:"Linked financial reversal",amount:-s.contra,when:"Selected cycle",note:"Contra to original financial posting"});}
+ const actual=s.late&&cycle==="later"?s.auth:s.ledger;
+ records.push({id:p+"-L0001",leg:"CBS booked net movement",amount:actual,when:cycle==="later"&&s.late?"Later cycle":"Selected cycle",note:actual?"CBS evidence in this fixture":"No booked movement in this fixture"});
+ const delta=net-actual;
+ const status=s.late&&cycle!=="later"?"Open: clearing not yet in cycle":delta?"Open: CBS differs":s.rev===s.auth?"Released: no settlement due":"Matched in selected cycle";
+ return {records,net,actual,delta,status,note:s.late&&cycle==="later"?"The later-cycle fixture includes both clearing and CBS evidence. The earlier cycle remains open in its own view.":s.reason,original:p+"-A0001"};
+}
+function journal(delta,caseID){
+ if(!delta)return [];
+ const amt=Math.abs(delta);
+ return [{id:caseID,side:delta>0?"DR":"CR",account:"DEMO-CLEARING",amount:amt},{id:caseID,side:delta>0?"CR":"DR",account:"DEMO-CONTROL",amount:amt}];
+}
+const syn={"rev":"reversal","reversed":"reversal","refunds":"refund","credited":"credit","chrg":"charge","chg":"charge","fees":"fee","charges":"charge","trf":"transfer","xfer":"transfer","neft":"neft"};
+function tokens(x){return [...new Set((x.toLowerCase().match(/[a-z0-9]+/g)||[]).map(w=>syn[w]||w))];}
+function narrative(a,b){
+ const A=tokens(a),B=tokens(b),common=A.filter(x=>B.includes(x));
+ const risky=(A.includes("refund")&&B.includes("reversal"))||(A.includes("reversal")&&B.includes("refund"));
+ return {common,score:common.length/(new Set([...A,...B]).size||1),risky};
+}
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR"}).format(n/100);
+function put(id,str){$(id).textContent=str;}
+function fill(id,rows,tag="td"){const el=$(id);el.replaceChildren();for(const row of rows){const tr=document.createElement("tr");for(const val of row){const td=document.createElement(tag);if(tag==="th")td.scope="col";td.textContent=val;tr.append(td);}el.append(tr);}}
+function options(id,opts){$(id).replaceChildren();for(const [value,text] of opts){const option=document.createElement("option");option.value=value;option.textContent=text;$(id).append(option);}}
+const brsScenarios=[["base","Balanced bridge with book adjustments"],["timing","Review unresolved timing and book items"],["break","Unexplained difference remains"]];
+const fmt={
+ TTUM:{name:"Finacle TTUM",headers:["Proposal reference","Demo account","D/C","Amount INR","Narration"],sides:{DR:"D",CR:"C"}},
+ GEFU:{name:"Oracle FLEXCUBE GEFU",headers:["External reference","Demo account","DR/CR","Amount INR","Transaction description"],sides:{DR:"DR",CR:"CR"}}
+};
+function render(){
+ const key=$("wb-flow").value, scenario=$("wb-case").value, flow=flows[key];if(!flow||!scenario)return;
+ const asOf=$("wb-cycle").value;
+ put("wb-sources",flow.sources.join(" ↔ "));
+ $("wb-date-box").hidden=flow.kind!=="payment"||scenario!=="late";
+ let delta=0, proposalID="", original="";
+ if(flow.kind==="brs"){
+   const r=brs(key,scenario);
+   put("wb-caption",key==="bank"?"Bank reconciliation statement":"Balance reconciliation statement");
+   put("wb-state",r.status);put("wb-note",r.note);
+   put("wb-balances","Adjusted A "+money(r.adjustedA)+" · Adjusted B "+money(r.adjustedB)+" · Unexplained A minus B "+money(r.diff));
+   put("wb-keys","Scope: INR, same business date, signed debits and credits shown as balance effects.");
+   fill("wb-head",[[flow.sources[0], "Balance effect / total",flow.sources[1],"Balance effect / total"]],"th");
+   const A=[["Closing balance",money(r.a)],...r.adjustmentsA.map(x=>[x.name,money(x.paise)]),["Adjusted balance",money(r.adjustedA)]];
+   const B=[["Closing balance",money(r.baseB)],...r.adjustmentsB.map(x=>[x.name,money(x.paise)]),["Adjusted balance",money(r.adjustedB)]];
+   const n=Math.max(A.length,B.length);fill("wb-body",Array.from({length:n},(_,i)=>[...(A[i]||["",""]),...(B[i]||["",""])]));
+   if(!r.diff){
+     delta=key==="bank"?-bridgeSets[key].fee:bridgeSets[key].fee;
+     original=key==="bank"?"Verified bank-fee line, not the timing items":"Verified fee reclassification, not the in-transit settlement";
+     proposalID="DEMO-"+key.toUpperCase()+"-FEE-001";
+   }
+ }else{
+   const r=lifecycle(key,scenario,asOf);delta=r.delta; original=r.original; proposalID="DEMO-"+key.toUpperCase()+"-"+scenario.toUpperCase()+"-001";
+   put("wb-caption","Transaction lifecycle and evidence");
+   put("wb-state",r.status);put("wb-note",r.note);
+   put("wb-balances","Expected settlement "+money(r.net)+" · CBS booked "+money(r.actual)+" · Open movement "+money(r.delta));
+   put("wb-keys","Example matching keys: "+flow.refs.join(" → ")+". For network/UPI/IMPS, “authorization” is the original payment instruction, not a card hold.");
+   fill("wb-head",[["Reference","Stage","Amount","Cycle","Evidence"]],"th");
+   fill("wb-body",r.records.map(x=>[x.id,x.leg,money(x.amount),x.when,x.note]));
+ }
+ const adapter=fmt[$("wb-format").value];
+ const lines=journal(delta,proposalID);
+ put("wb-post-caption",adapter.name+" conceptual mapping preview (not an uploadable file)");
+ fill("wb-post-head",[adapter.headers],"th");
+ fill("wb-post",lines.map(x=>[x.id,x.account,adapter.sides[x.side],money(x.amount),original]));
+ put("wb-post-summary",lines.length?"Draft only · "+proposalID+" · DR "+money(lines[0].amount)+" = CR "+money(lines[1].amount)+" · No CBS acknowledgment.":"No draft for this scenario. An unexplained BRS difference or timing-only item is not a posting instruction.");
+}
+function selectFlow(){
+ const f=flows[$("wb-flow").value];options("wb-case",f.kind==="brs"?brsScenarios:Object.entries(paymentScenarios).map(([id,x])=>[id,x.label]));
+ $("wb-case").value=f.kind==="brs"?"base":"split";$("wb-cycle").value="now";render();
+}
+function narr(){const {common,score,risky}=narrative($("wb-narr-a").value,$("wb-narr-b").value);
+ put("wb-narr-result",(risky?"Conflicting event types. Do not suggest a match.":score>=.6?"Candidate for review, not a match.":"Weak candidate.")+" Vocabulary overlap: "+Math.round(score*100)+"%. Shared terms: "+(common.join(", ")||"none")+".");}
+options("wb-flow",Object.entries(flows).map(([id,x])=>[id,x.name]));$("wb-flow").value="bank";
+$("wb-flow").addEventListener("change",selectFlow);
+$("wb-case").addEventListener("change",()=>{$("wb-cycle").value="now";render();});
+for(const k of ["wb-cycle","wb-format"])$(k).addEventListener("change",render);
+for(const k of ["wb-narr-a","wb-narr-b"])$(k).addEventListener("input",narr);
+selectFlow();narr();})();</script></body></html>
