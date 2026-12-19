@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A synthetic settlement sign-off lab: reference-level controls, cutoff, required evidence and replay.">
+<title>Settlement sign-off lab | Silicon to Settlement</title><style>
+:root {
+  color-scheme: light;
+  --bg: #f5f8f7;
+  --panel: #fff;
+  --ink: #172522;
+  --muted: #465b55;
+  --line: #c9d7d1;
+  --accent: #155d50;
+  --serif: Georgia, serif;
+  --mono: ui-monospace, Consolas, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; }
+a { color: var(--accent); text-underline-offset: .28em; }
+a:hover { color: var(--ink); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.skip { position: absolute; left: .75rem; top: .75rem; transform: translateY(-220%); background: var(--panel); padding: .5rem 1rem; z-index: 2; }
+.skip:focus { transform: none; }
+.wrap { width: min(1080px, calc(100% - 3.5rem)); margin-inline: auto; }
+header, footer { border-block-end: 1px solid var(--line); }
+header .wrap, footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; padding-block: 1rem; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 700; }
+.brand span { color: var(--accent); font: 700 .875rem var(--mono); padding-right: .7rem; }
+nav, .contact-links { display: flex; flex-wrap: wrap; gap: .5rem 1.35rem; }
+nav a { text-decoration: none; font-size: .9375rem; }
+nav a:hover { text-decoration: underline; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, .75fr); align-items: end; gap: 2rem 4rem; padding-block: clamp(3rem, 8vw, 7.5rem); }
+.kicker, .period { color: var(--accent); font: .875rem/1.5 var(--mono); margin: 0 0 .9rem; }
+.kicker { letter-spacing: .09em; text-transform: uppercase; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.045em; }
+h1 { font-size: clamp(2.95rem, 7.8vw, 6.65rem); line-height: .95; margin-bottom: 1.45rem; }
+h2 { font-size: clamp(2.15rem, 4.25vw, 3.8rem); line-height: 1.03; margin-bottom: .85rem; }
+h3, dt { font-size: 1.075rem; line-height: 1.4; font-weight: 670; margin-bottom: .3rem; }
+p, dd { color: var(--muted); }
+.lead { max-width: 49ch; font-size: clamp(1.075rem, 1.8vw, 1.22rem); margin-bottom: 0; }
+.hero-aside { border-top: 2px solid var(--accent); padding-top: 1.15rem; }
+.hero-aside h2 { font: 670 1.05rem/1.4 system-ui, sans-serif; letter-spacing: normal; margin-bottom: .5rem; }
+.hero-aside p { margin-bottom: 0; }
+.section { padding-block: clamp(2.5rem, 5.5vw, 4.25rem); border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+.split { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.45fr); gap: 1.1rem 4.6rem; }
+.timeline li { border-top: 1px solid var(--line); padding: .9rem 0; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { display: grid; grid-template-columns: 7.25rem 1fr; gap: 1rem; }
+.timeline p { margin-bottom: 0; }
+.period { margin: .1rem 0 0; }
+.demo { background: var(--panel); border: 1px solid var(--line); padding: clamp(.75rem, 3vw, 1.5rem); }
+table { width: 100%; border-collapse: collapse; text-align: left; margin-bottom: 1rem; }
+th, td { border-bottom: 1px solid var(--line); padding: .5rem .25rem; font-variant-numeric: tabular-nums; }
+thead th { font-size: .875rem; font-weight: 600; color: var(--muted); }
+.matched, .review { font-weight: 670; }
+.matched { color: var(--accent); }
+.review { color: #884714; }
+button { background: var(--panel); color: var(--accent); border: 1px solid var(--accent); padding: .52rem .8rem; font: 650 .9375rem/1.5 system-ui, sans-serif; cursor: pointer; }
+button:hover { background: var(--accent); color: #fff; }
+.demo-output { min-height: 1.65em; margin: .75rem 0 0; }
+.contact { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.contact h2 { margin: 0; }
+.action { font-weight: 650; }
+footer { border-block-start: 1px solid var(--line); border-block-end: 0; color: var(--muted); font-size: .9375rem; }
+@media (max-width: 740px) {
+  .hero, .split { grid-template-columns: 1fr; }
+  .hero-aside { max-width: 39rem; }
+}
+@media (max-width: 420px) {
+  .wrap { width: calc(100% - 1.75rem); }
+  .timeline li { grid-template-columns: 1fr; gap: .25rem; }
+  th, td { font-size: .875rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.section-heading { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: .8rem 3rem; margin-bottom: 1.5rem; }
+.section-heading p { max-width: 50ch; margin-bottom: 0; }
+.platform-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1.6rem; margin: 0; }
+.platform-grid > div { padding: 1.1rem 0 1.3rem; border-top: 2px solid var(--accent); }
+.platform-grid dd { margin: 0; }
+.platform-grid dt { margin-bottom: .55rem; }
+.matrix-scroll { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); }
+.matrix-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.matrix { min-width: 760px; margin: 0; line-height: 1.52; }
+.matrix thead { background: #e8efec; }
+.matrix th, .matrix td { padding: .9rem 1rem; vertical-align: top; }
+.matrix thead th { color: var(--ink); }
+.matrix tbody th { width: 23%; text-align: left; }
+.matrix tbody th span { display: block; margin-top: .35rem; color: var(--muted); font-size: .91rem; font-weight: 500; }
+.matrix td { width: 38.5%; color: var(--muted); }
+.matrix tr:nth-child(even) { background: #f6f9f7; }
+.matrix tbody tr:last-child > * { border-bottom: 0; }
+.table-guide { display: none; margin: 0 0 .5rem; }
+.references { display: flex; flex-wrap: wrap; column-gap: 1rem; row-gap: .35rem; margin: .95rem 0 0; font-size: .9375rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.example-scroll { overflow-x: auto; }
+.example-formula { margin-bottom: .6rem; }
+.process-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0; margin: 0 0 1.75rem; list-style: none; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.process-flow li { background: #e8efec; padding: .62rem .7rem; font-size: .92rem; font-weight: 650; color: var(--accent); }
+.demo-controls { display: flex; align-items: flex-start; flex-wrap: wrap; gap: .65rem 1.1rem; }
+.demo-controls details { padding: .43rem 0; font-size: .9375rem; }
+.demo-controls summary { cursor: pointer; color: var(--accent); }
+@media (max-width: 740px) { .process-flow { grid-template-columns: repeat(auto-fit, minmax(119px, 1fr)); } }
+@media (max-width: 820px) {
+  .platform-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .table-guide { display: block; }
+}
+@media (max-width: 600px) {
+  .section-heading, .platform-grid { grid-template-columns: 1fr; }
+  .section-heading h2 { margin-bottom: 0; }
+}
+
+.example { min-width: 760px; margin-block: .9rem 1rem; }
+.example th, .example td { padding: .72rem .55rem; vertical-align: top; }
+.example td:nth-child(n+2):nth-child(-n+4), .inputs td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.example .batch-status { width: 37%; }
+.batch-window, .status-detail { display: block; margin-top: .24rem; color: var(--muted); font-size: .91rem; line-height: 1.45; font-weight: 400; }
+.no-entry { color: var(--muted); }
+.waiting { color: #4b507c; font-weight: 670; }
+.example-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.demo-controls details { max-width: 100%; }
+.inputs { min-width: 300px; margin: .4rem 0 0; }
+.inputs th, .inputs td { padding-inline: .55rem; }
+
+:root {
+  color-scheme: dark;
+  --bg: #0b1420;
+  --panel: #111f2e;
+  --ink: #eff5fb;
+  --muted: #b2c1d0;
+  --line: #2b4155;
+  --accent: #82e3d4;
+  --serif: system-ui, sans-serif;
+}
+body > header { background: #0b1420; }
+.hero { align-items: center; padding-block: clamp(3rem, 7vw, 6rem); }
+.hero h1 { font-weight: 740; letter-spacing: -.065em; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; margin-top: 1.6rem; }
+.primary-link { background: var(--accent); color: #0b1420; padding: .55rem .9rem; border-radius: .35rem; text-decoration: none; }
+.primary-link:hover { background: #baf2e9; color: #0b1420; }
+.hero-aside { padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-top: 2px solid var(--accent); background: var(--panel); border-radius: .5rem; }
+.hero-portrait { display: block; width: min(100%, 10rem); height: auto; margin: 0 0 1rem; border-radius: .35rem; }
+.hero-aside ul { padding: 0; margin: .8rem 0 0; list-style: none; }
+.hero-aside li { padding: .55rem 0; border-top: 1px solid var(--line); }
+.hero-aside li:last-child { padding-bottom: 0; }
+.hero-aside li a { font-family: var(--mono); font-size: .875rem; }
+.platform-grid { gap: .8rem; }
+.platform-grid > div, .demo, .matrix-scroll { background: var(--panel); border: 1px solid var(--line); border-radius: .5rem; }
+.platform-grid > div { padding: 1.1rem; }
+.matrix thead, .process-flow li { background: #162638; }
+.matrix tr:nth-child(even) { background: #142334; }
+.process-flow { border-radius: .5rem; overflow: hidden; }
+.review { color: #ffc78e; }
+.waiting { color: #c2bbff; }
+button:hover { background: var(--accent); color: #0b1420; }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .8rem; }
+.project-card { padding: 1.2rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--panel); }
+.project-card p { margin-bottom: .8rem; }
+.project-links { display: flex; flex-wrap: wrap; gap: .45rem 1rem; }
+
+.lab-hero{padding-block:clamp(2rem,6vw,4.5rem)}
+.lab-hero h1{font-size:clamp(2.65rem,6.4vw,5.25rem)}
+.lab-select{display:block;max-width:100%;margin:.35rem 0 1.2rem;padding:.6rem;color:var(--ink);background:var(--panel);border:1px solid var(--accent);font:inherit}
+.lab-number{font:700 1.2rem var(--mono);color:var(--ink)}
+.lab-status{margin:1.4rem 0;padding:1rem;border-left:3px solid var(--accent);background:var(--panel)}
+.lab-status p:last-child{margin-bottom:0}
+.lab-rows{font-family:var(--mono);padding-inline-start:1.15rem;overflow-wrap:anywhere}
+</style></head><body><a class="skip" href="#main">Skip to main</a>
+<header><div class="wrap"><a class="brand" href="index.html#settlement"><span>01</span>Silicon to Settlement</a><nav aria-label="Portfolio navigation"><a href="portfolio-details.html#projects">All projects</a></nav></div></header>
+<main id="main" class="wrap"><section class="lab-hero">
+<p class="kicker">Portfolio lab / Reconciliation controls</p><h1>Can we sign off?</h1>
+<p class="lead">Totals can agree while transactions are missing. Test what a finance team can conclude from references, cycle cutoffs and evidence of delivery.</p>
+<p>Independent browser demo with fictional inputs. It does not use client data, production code or a live banking connection, and it does not post transactions.</p>
+</section><section class="section" aria-labelledby="test-title"><h2 id="test-title">Review the evening cycle</h2>
+<label for="scenario"><strong>Choose a test case</strong></label><select class="lab-select" id="scenario"></select>
+<noscript><p>Enable JavaScript to run the sample scenarios.</p></noscript>
+<div class="project-grid">
+<article class="project-card"><h3>Expected</h3><p class="lab-number" id="expected"></p><ul class="lab-rows" id="expected-rows"></ul></article>
+<article class="project-card"><h3>Accepted evidence</h3><p class="lab-number" id="actual"></p><ul class="lab-rows" id="actual-rows"></ul></article>
+</div><div class="lab-status" role="status" aria-atomic="true"><h3 id="decision"></h3><p id="why"></p><p id="evidence"></p></div>
+<p><strong>Design boundary:</strong> This sample uses a single mandatory feed, one currency, exact matches and an explicit cycle label. It tests readiness for review, not actual approval or ledger acceptance.</p>
+</section></main><footer><div class="wrap"><a href="index.html#settlement">Back to Charu’s profile</a><a href="https://github.com/charuBancapp/charubancapp.github.io/blob/main/settlement-signoff-lab.html">Read the source on GitHub</a></div></footer>
+<script>function decide(c){
+ const sum=rows=>rows.reduce((n,r)=>n+r.paise,0);
+ const checks=c.deliveries.filter(b=>b.cycle===c.cycle);
+ const accepted=checks[0]||null, replays=[], conflicts=[];
+ const key=rows=>JSON.stringify(rows.map(r=>[r.ref,r.paise]).sort((a,b)=>a[0].localeCompare(b[0])||a[1]-b[1]));
+ for(const next of checks.slice(1)) {
+   if(next.batch===accepted.batch && key(next.rows)===key(accepted.rows)) replays.push(next.source);
+   else conflicts.push(next.source);
+ }
+ const actual=accepted?.rows??[], seen=new Set(), duplicates=new Set();
+ for(const row of actual){if(seen.has(row.ref)) duplicates.add(row.ref);seen.add(row.ref);}
+ const expectedMap=new Map(c.expected.map(row=>[row.ref,row.paise]));
+ const actualMap=new Map(actual.map(row=>[row.ref,row.paise]));
+ const breaks=[];
+ for(const [ref,amount] of expectedMap){
+   if(!actualMap.has(ref)) breaks.push(ref+" expected; not received");
+   else if(actualMap.get(ref)!==amount) breaks.push(ref+" has a different amount");
+ }
+ for(const ref of actualMap.keys()) if(!expectedMap.has(ref)) breaks.push(ref+" received; not expected");
+ for(const ref of duplicates) breaks.push(ref+" appears more than once");
+ const status=!accepted ? "Awaiting required feed" : conflicts.length||breaks.length ? "Review before close" : !actual.length ? "No activity confirmed" : "Ready for sign-off";
+ return {status,actual:accepted?actual:null,expectedTotal:sum(c.expected),actualTotal:accepted?sum(actual):null,breaks,replays,conflicts,ignored:c.deliveries.length-checks.length};
+}
+const row=(ref,paise)=>({ref,paise});
+const cycle="2026-11-19 / evening", prior="2026-11-18 / evening";
+const feed=(source,rows,batch="B-001",deliveryCycle=cycle)=>({source,rows,batch,cycle:deliveryCycle});
+const left=[row("0001",120000),row("0002",120000)];
+const cases={
+ control:{label:"Clean control",why:"The required feed arrived and both references match in the selected cycle.",expected:left,deliveries:[feed("Scheduled file",[...left].reverse())]},
+ same:{label:"Equal totals, wrong references",why:"The same two amounts arrive with duplicate reference 0001. Matching by value alone can hide the missing 0002.",expected:left,deliveries:[feed("Scheduled file",[row("0001",120000),row("0001",120000)])]},
+ cutoff:{label:"Credit belongs to yesterday",why:"Yesterday's equal-value credit does not establish today's settlement.",expected:[left[0]],deliveries:[feed("Prior cycle",[left[0]],"B-000",prior)]},
+ missing:{label:"Missing required feed",why:"There is no current-cycle evidence. Do not display a received total of zero.",expected:[],deliveries:[]},
+ zero:{label:"Confirmed zero activity",why:"The source explicitly delivered a valid zero-row batch for this cycle.",expected:[],deliveries:[feed("Confirmed zero-row file",[])]},
+ replay:{label:"Identical replay after manual intake",why:"The matching batch ID and payload are unchanged. Acknowledge the later copy without adding any rows.",expected:left,deliveries:[feed("Reviewed manual file",left),feed("Later scheduled copy",[...left].reverse())]},
+ conflict:{label:"Changed replay needs review",why:"The same batch ID arrived with different content. Hold for review rather than silently replacing or appending.",expected:left,deliveries:[feed("Reviewed manual file",left),feed("Changed scheduled copy",[left[0],row("0002",119500)])]}
+};
+for(const c of Object.values(cases)) c.cycle=cycle;
+const sel=document.getElementById("scenario");
+const field=id=>document.getElementById(id);
+const money=n=>n===null?"Not received":new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR"}).format(n/100);
+function putRows(id,rows){
+ const target=field(id); target.replaceChildren();
+ for(const r of rows??[]){
+  const li=document.createElement("li");li.textContent=r.ref+" · "+money(r.paise);target.append(li);
+ }
+ if(!rows?.length){const li=document.createElement("li");li.textContent=rows===null?"Awaiting feed":"No rows";target.append(li);}
+}
+function render(){
+ const c=cases[sel.value],out=decide(c);
+ field("decision").textContent=out.status;
+ field("why").textContent=c.why;
+ field("expected").textContent=money(out.expectedTotal);
+ field("actual").textContent=money(out.actualTotal);
+ putRows("expected-rows",c.expected);putRows("actual-rows",out.actual);
+ field("evidence").textContent=[
+ ...out.breaks,
+ ...out.replays.map(x=>"Duplicate ignored: "+x+"."),
+ ...out.conflicts.map(x=>"Conflicting delivery held: "+x+"."),
+ ...(out.ignored?[out.ignored+" delivery outside the selected cycle."]:[])
+ ].join(" ")||"No additional breaks in the selected evidence.";
+}
+for(const [value,c] of Object.entries(cases)){
+ const el=document.createElement("option");el.value=value;el.textContent=c.label;sel.append(el);
+}
+sel.value="same";sel.addEventListener("change",render);render();</script></body></html>
