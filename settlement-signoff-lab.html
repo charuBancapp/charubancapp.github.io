@@ -177,6 +177,7 @@ button:hover { background: var(--accent); color: #0b1420; }
 #workbench summary{cursor:pointer;color:var(--accent)}
 #workbench summary+p{margin-top:1rem}
 @media(max-width:620px){.review-pair{grid-template-columns:1fr}}
+.bayesian-case{border-top:1px solid var(--line);margin-top:1.6rem;padding-top:1.2rem}
 </style></head><body><a class="skip" href="#main">Skip to main</a>
 <header><div class="wrap"><a class="brand" href="index.html#settlement"><span>01</span>Silicon to Settlement</a><nav aria-label="Portfolio navigation"><a href="portfolio-details.html#projects">All projects</a></nav></div></header>
 <main id="main" class="wrap"><section class="lab-hero">
@@ -212,7 +213,22 @@ button:hover { background: var(--accent); color: #0b1420; }
 <p>This synthetic pair has the same date, amount and currency. The browser shows vocabulary overlap, not a confirmed match. The separate <a href="splink-narration-demo.py">Splink Python example</a> ranks candidates with a transparent intent-normalization step; it does not use embeddings or post anything.</p>
 <div class="review-pair"><label for="wb-narr-a"><strong>Left narration</strong><input id="wb-narr-a" class="lab-select" value="NEFT trf rent"></label>
 <label for="wb-narr-b"><strong>Right narration</strong><input id="wb-narr-b" class="lab-select" value="NEFT transfer rent"></label></div>
-<p id="wb-narr-result" role="status"></p></details>
+<p id="wb-narr-result" role="status"></p><div id="bayesian-review" class="bayesian-case">
+<h3>Two plausible ₹1,250 refunds. Which one is ours?</h3>
+<p>The bank says <strong>RFD SHOP 0012</strong>. The ledger has two refund narrations and a loan instalment on the same date, amount and currency. Narration gets us to a candidate list; only independent structured evidence can corroborate a reference or require us to exclude it.</p>
+<label for="by-match"><strong>Independent bank evidence</strong></label> <select class="lab-select" id="by-match">
+<option value="ambiguous">No independent evidence</option><option value="corroborated">Source evidence corroborates G-01 only</option><option value="conflict">Authoritative reference conflicts with G-01</option><option value="absent">No eligible candidates in this block</option></select>
+<div class="review-pair"><article class="project-card"><h3>Left · bank statement</h3><p><strong>B-01</strong> · RFD SHOP 0012 · ₹1,250 INR</p><p id="by-none"></p><p id="by-action" role="status"></p></article>
+<article class="project-card"><h3>Right · ledger candidates</h3><ul id="by-rows" class="review-rows"></ul></article></div>
+<p><strong>Model boundary:</strong> This browser uses fixed, synthetic likelihood ratios. The <a href="splink-narration-demo.py">Python example</a> gets pairwise evidence from Splink. It removes Splink’s pair prior before comparing candidates with the possibility that none is correct. The independent reference check is not taken from the narration. Ties stay open; nothing is auto-closed or posted.</p>
+</div>
+</details>
+<details id="board-risk"><summary><strong>Board view · are material breaks increasing?</strong></summary>
+<p>Did a configuration change create a lasting control problem, or could the observed count be normal variation? This synthetic Beta-Binomial example uses independently reviewed batches, not match scores.</p>
+<label for="by-risk"><strong>Reviewed sample</strong></label> <select class="lab-select" id="by-risk"><option value="quiet">Routine: 0 breaks in 40</option><option value="rise">After change: 6 breaks in 40</option><option value="recover">Follow-up: 2 breaks in 160</option></select>
+<div class="review-pair"><article class="project-card"><h3>Observed evidence</h3><p id="by-sample"></p><p id="by-mean"></p></article><article class="project-card"><h3>Risk under the model</h3><p id="by-tail"></p><p id="by-risk-action" role="status"></p></article></div>
+<p><strong>Board decision:</strong> Ask for the value and age of unresolved breaks, the scope of the sample, any overrides, and a named remediation owner and retest. Each example starts from the same Beta(2,98) prior and assumes comparable batches. No loss forecast, release approval or production threshold is implied.</p>
+</details>
 </section></main><footer><div class="wrap"><a href="index.html#settlement">Back to Charu’s profile</a><a href="https://github.com/charuBancapp/charubancapp.github.io/blob/main/settlement-signoff-lab.html">Read the source on GitHub</a></div></footer>
 <script>(()=>{
 const flows={
@@ -388,4 +404,48 @@ $("wb-case").addEventListener("change",()=>{$("wb-cycle").value="now";render();}
 for(const id of ["wb-rail","wb-cycle","wb-format"])$(id).addEventListener("change",render);
 for(const id of ["wb-narr-a","wb-narr-b"])$(id).addEventListener("input",narr);
 chooseFlow();narr();
-})();</script></body></html>
+})();</script><script>(()=>{
+const LINK_PRIOR=.65;
+const indicators={
+ ambiguous:[{id:"G-01",intent:true,confirmation:"missing"},{id:"G-05",intent:true,confirmation:"missing"},{id:"G-02",intent:false,confirmation:"missing"}],
+ corroborated:[{id:"G-01",intent:true,confirmation:"confirmed"},{id:"G-05",intent:true,confirmation:"missing"},{id:"G-02",intent:false,confirmation:"missing"}],
+ conflict:[{id:"G-01",intent:true,confirmation:"conflict"},{id:"G-05",intent:true,confirmation:"missing"},{id:"G-02",intent:false,confirmation:"missing"}],
+ absent:[]
+};
+function linkPosterior(candidates){
+ const noMatch=1-LINK_PRIOR;
+ const weights=candidates.map(c=>{const intentLR=c.intent?.90/.20:.10/.80;
+ const evidenceLR={missing:1,confirmed:.80/.05,conflict:0}[c.confirmation];
+ return {...c,intentLR,evidenceLR,weight:LINK_PRIOR/candidates.length*intentLR*evidenceLR};});
+ const normalizer=noMatch+weights.reduce((s,c)=>s+c.weight,0);
+ const ranked=weights.map(c=>({...c,posterior:c.weight/normalizer})).sort((a,b)=>b.posterior-a.posterior);
+ const none=noMatch/normalizer, first=ranked[0]?.posterior??0, second=Math.max(ranked[1]?.posterior??0,none);
+ const action=!ranked.length?"Keep open: no candidate passed the evidence gates":
+ ranked.some(c=>c.confirmation==="conflict")?"Quarantine the conflict; keep the case open":
+ first>=.90&&first-second>=.15?"Prioritize for independent review; no closure":"Abstain: keep open and request corroboration";
+ return {ranked,none,action};
+}
+const cohorts={quiet:{n:40,k:0,label:"Routine quality sample"},rise:{n:40,k:6,label:"Breaks increased after a change"},recover:{n:160,k:2,label:"Follow-up evidence after remediation"}};
+function riskModel({n,k},next=50,threshold=3){
+ const a=2+k,b=98+n-k;
+ let p=1;
+ for(let i=0;i<next;i++)p*=(b+i)/(a+b+i);
+ let tail=0, check=0;
+ for(let j=0;j<=next;j++){
+  check+=p;if(j>=threshold)tail+=p;
+  p*=(next-j)/(j+1)*(a+j)/(b+next-j-1);
+ }
+ return {a,b,mean:a/(a+b),tail,check};
+}
+const $=id=>document.getElementById(id),pct=x=>(100*x).toFixed(1)+"%";
+const names={"G-01":"MERCHANT REFUND 0012","G-05":"MERCHANT REFUND 0099","G-02":"LOAN INSTLMT 0074"};
+function link(){
+ const r=linkPosterior(indicators[$("by-match").value]);$("by-none").textContent="None of the eligible candidates: "+pct(r.none);$("by-action").textContent=r.action;
+ const ul=$("by-rows");ul.replaceChildren();
+ for(const c of r.ranked){const row=document.createElement("li"),label=document.createElement("strong"),value=document.createElement("span"),why=document.createElement("small");label.textContent=c.id+" · "+names[c.id];value.textContent=pct(c.posterior);why.textContent=(c.intent?"Same mapped refund intent":"Different mapped intent")+" · independent evidence: "+c.confirmation;row.append(label,value,why);ul.append(row);}
+ if(!r.ranked.length){const row=document.createElement("li");row.textContent="No candidate in this date / currency / amount block. That does not rule out a counterpart outside the block.";ul.append(row);}
+}
+function monitor(){const c=cohorts[$("by-risk").value],r=riskModel(c);$("by-sample").textContent=c.k+" material breaks in "+c.n+" reviewed batches.";$("by-mean").textContent="Estimated break rate after the sample: "+pct(r.mean)+".";$("by-tail").textContent="Chance of 3 or more breaks in the next 50 comparable batches: "+pct(r.tail)+".";$("by-risk-action").textContent=r.tail>=.20?"Above the example watch limit; investigate root cause.":"Below the example watch limit. Continue sampling; this is not sign-off.";}
+function openLinkedDetails(){const id=window.location.hash;if(id==="#board-risk")$("board-risk").open=true;if(id==="#bayesian-review")$("narration-lab").open=true;}
+openLinkedDetails();window.addEventListener("hashchange",openLinkedDetails);
+$("by-match").addEventListener("change",link);$("by-risk").addEventListener("change",monitor);link();monitor();})();</script></body></html>
